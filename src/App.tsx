@@ -96,7 +96,10 @@ export default function App() {
             <QuizPanel quiz={quiz} onExit={() => changeMode('explore')} />
           )}
           {mode === 'explore' && auth.enabled && (
-            <TutorPanel tutor={tutor} structure={explore.selected} signedIn={signedIn} />
+            <TutorPanel tutor={tutor} structure={explore.selected}
+              signedIn={signedIn}
+              onSelectStructure={explore.select}
+            />
           )}
           <LoadingOverlay />
           {modelSource?.attribution && <p className="attribution">{modelSource.attribution}</p>}

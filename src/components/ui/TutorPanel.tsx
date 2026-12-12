@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { TutorController } from '../../state/useTutor'
 import type { AnatomyStructure } from '../../types/anatomy'
+import { linkStructures } from '../../utils/linkStructures'
 
 interface TutorPanelProps {
   tutor: TutorController
   /** Aktuell gewählte Struktur – dient dem Tutor als Kontext. */
   structure: AnatomyStructure | null
   signedIn: boolean
+  /** Wird aufgerufen, wenn in einer Antwort ein Strukturname angeklickt wird. */
+  onSelectStructure: (id: string) => void
 }
 
 /** Aufklappbarer Chat mit dem KI-Tutor (unten links über der 3D-Ansicht). */
-export function TutorPanel({ tutor, structure, signedIn }: TutorPanelProps) {
+export function TutorPanel({ tutor, structure, signedIn, onSelectStructure }: TutorPanelProps) {
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const listRef = useRef<HTMLDivElement>(null)
@@ -63,7 +66,23 @@ export function TutorPanel({ tutor, structure, signedIn }: TutorPanelProps) {
             )}
             {messages.map((m, i) => (
               <p key={i} className={`tutor-msg tutor-msg--${m.role}`}>
-                {m.content}
+                {m.role === 'assistant'
+                  ? linkStructures(m.content).map((seg, j) =>
+                      seg.structureId ? (
+                        <button
+                          key={j}
+                          type="button"
+                          className="tutor-msg__link"
+                          title="Im 3D-Modell zeigen"
+                          onClick={() => onSelectStructure(seg.structureId!)}
+                        >
+                          {seg.text}
+                        </button>
+                      ) : (
+                        seg.text
+                      ),
+                    )
+                  : m.content}
               </p>
             ))}
             {busy && <p className="tutor-msg tutor-msg--assistant tutor-msg--busy">Der Tutor überlegt …</p>}
