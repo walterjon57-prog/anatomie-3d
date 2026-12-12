@@ -44,7 +44,8 @@ public/models/          GLB-Modelle
 - Fehlt die Datei oder ein Knoten, zeigt die App automatisch `placeholderMeshes` (mit Konsolenwarnung).
 - Die Struktur-Farbe ersetzt die Materialien des Modells (für einheitliche Hervorhebung).
 - Lizenz beachten: Bei CC-BY-SA-Modellen `attribution` in `modelSource` setzen – sie wird in der Ansicht angezeigt.
-- Aktuell: Test-Modell `placeholder-body.glb`, erzeugt aus den Platzhaltern.
+- Aktuell: `bodyparts3d.glb` (BodyParts3D, CC BY 4.0, Namensnennung steht in `modelSource`), erzeugt mit `npm run models:bodyparts3d -- <obj-ordner> <partof_element_parts.txt>`. Quelle: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html (partof_BP3D_4.0_obj_99.zip + partof_element_parts.txt). Zuordnung Struktur → FMA-Konzept steht in `scripts/build-bodyparts3d-glb.ts`. Die Lunge besteht dort nur aus Bronchial-/Gefäßbaum (kein Lungengewebe).
+- Fallback/Test: `placeholder-body.glb` (`npm run models:placeholder`).
 
 ## Hervorhebung in der 3D-Szene
 Die Szene bekommt eine Map `ID → 'selected' | 'correct' | 'wrong'` plus `dimOthers`.
@@ -60,6 +61,7 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 - `npm run build` – Typprüfung + Produktions-Build
 - `npm run lint` – oxlint
 - `npm run models:placeholder` – Test-GLB aus den Platzhalter-Daten neu erzeugen
+- `npm run models:bodyparts3d -- <obj-ordner> <tabelle>` – GLB aus BodyParts3D-Teilen bauen
 
 ## Roadmap
 1. ✅ Grundgerüst: 3D-Szene, Kamera-Steuerung, anklickbares Platzhaltermodell mit Infopanel

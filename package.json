@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "models:placeholder": "node scripts/build-placeholder-glb.ts"
+    "models:placeholder": "node scripts/build-placeholder-glb.ts",
+    "models:bodyparts3d": "node scripts/build-bodyparts3d-glb.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
