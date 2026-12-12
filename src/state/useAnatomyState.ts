@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { initiallyHiddenIds, structures } from '../data/structures'
-import type { AnatomySystem } from '../types/anatomy'
+import type { AnatomySystem, MuscleLayer } from '../types/anatomy'
 
 /** Zentraler UI-Zustand: ausgewählte und ausgeblendete Strukturen. */
 export function useAnatomyState() {
@@ -29,6 +29,26 @@ export function useAnatomyState() {
       setVisibility(structures.filter((s) => s.system === system).map((s) => s.id), visible),
     [setVisibility],
   )
+
+  /** Eine Muskelschicht ein- oder ausblenden. */
+  const setLayerVisibility = useCallback(
+    (layer: MuscleLayer, visible: boolean) =>
+      setVisibility(structures.filter((s) => s.muscleLayer === layer).map((s) => s.id), visible),
+    [setVisibility],
+  )
+
+  /** Nur eine Muskelschicht zeigen: die andere Schicht wird ausgeblendet, alle übrigen Systeme bleiben unverändert. */
+  const showOnlyLayer = useCallback((layer: MuscleLayer) => {
+    const other = structures.filter((s) => s.muscleLayer && s.muscleLayer !== layer).map((s) => s.id)
+    const mine = structures.filter((s) => s.muscleLayer === layer).map((s) => s.id)
+    setHiddenIds((prev) => {
+      const next = new Set(prev)
+      other.forEach((id) => next.add(id))
+      mine.forEach((id) => next.delete(id))
+      return next
+    })
+    setSelectedId((cur) => (cur && other.includes(cur) ? null : cur))
+  }, [])
 
   /** Nur ein System zeigen, alle anderen ausblenden. */
   const showOnlySystem = useCallback((system: AnatomySystem) => {
@@ -65,6 +85,8 @@ export function useAnatomyState() {
     select,
     toggleVisibility,
     setSystemVisibility,
+    setLayerVisibility,
+    showOnlyLayer,
     showOnlySystem,
     showAll,
     isolate,

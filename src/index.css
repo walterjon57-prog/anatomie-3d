@@ -1154,6 +1154,19 @@ canvas {
   padding: 0.5rem 0.75rem 0;
 }
 
+.layers--muscle {
+  padding-top: 0.3rem;
+}
+
+.layers--muscle::before {
+  content: 'Muskelschichten';
+  flex-basis: 100%;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
 .layers__chip {
   display: inline-flex;
   border: 1px solid var(--border);

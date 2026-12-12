@@ -131,17 +131,43 @@ const MAPPING: Record<string, Mapping> = {
   gastrocnemius: { source: 'isa', fma: ['FMA45956', 'FMA45959'] },
   soleus: { source: 'isa', fma: ['FMA22542'] },
   tibialis_anterior: { source: 'isa', fma: ['FMA22532'] },
-  // Unterarm, Hand und Fuß (jeweils beide Körperseiten)
+  // Unterarm: oberflächliche und tiefe Schicht getrennt (jeweils beide Körperseiten)
   flexores_antebrachii: {
     source: 'isa',
-    fma: ['FMA38459', 'FMA38462', 'FMA38469', 'FMA38478', 'FMA38481', 'FMA38453', 'FMA38558', 'FMA38559'],
+    fma: ['FMA38459', 'FMA38462', 'FMA38469', 'FMA38558', 'FMA38559', 'FMA38615', 'FMA38616'], // FCR, Palmaris longus, FDS, Pronator teres, FCU
   },
   extensores_antebrachii: {
     source: 'isa',
-    fma: [
-      'FMA38485', 'FMA38494', 'FMA38497', 'FMA38500', 'FMA38503', 'FMA38506', 'FMA38512', 'FMA38515', 'FMA38518', 'FMA38521', 'FMA38524', 'FMA37704',
-    ],
+    fma: ['FMA38485', 'FMA38494', 'FMA38497', 'FMA38500', 'FMA38503', 'FMA38506', 'FMA37704'], // Brachioradialis, ECRL/ECRB, ED, EDM, ECU, Anconeus
   },
+  flexores_profundi_antebrachii: { source: 'isa', fma: ['FMA38478', 'FMA38481', 'FMA38453'] }, // FDP, FPL, Pronator quadratus
+  extensores_profundi_antebrachii: { source: 'isa', fma: ['FMA38512', 'FMA38515', 'FMA38518', 'FMA38521', 'FMA38524'] }, // Supinator, APL, EPB, EPL, Extensor indicis
+  // ── Tiefe Muskulatur (jeweils beide Körperseiten) ──
+  pectoralis_minor: { source: 'isa', fma: ['FMA13109'] },
+  subclavius: { source: 'isa', fma: ['FMA13410'] },
+  levator_scapulae: { source: 'isa', fma: ['FMA32519'] },
+  teres_major: { source: 'isa', fma: ['FMA32549'] },
+  coracobrachialis: { source: 'isa', fma: ['FMA37664'] },
+  musculi_intercostales: { source: 'isa', fma: ['FMA9756', 'FMA9757', 'FMA9758', 'FMA9760'] }, // äußere, innere, innerste + Transversus thoracis
+  serratus_posterior: { source: 'isa', fma: ['FMA13400'] },
+  splenius: { source: 'isa', fma: ['FMA77180'] },
+  semispinalis: { source: 'isa', fma: ['FMA22823'] },
+  musculi_breves_dorsi: {
+    source: 'isa',
+    fma: ['FMA23081', 'FMA22841', 'FMA22846', 'FMA71309', 'FMA71307', 'FMA22848', 'FMA22849', 'FMA22850', 'FMA22851', 'FMA71442', 'FMA71443', 'FMA71313', 'FMA71314'],
+  }, // Rotatoren, Interspinales, Intertransversarii, Levatores costarum
+  musculi_suboccipitales: { source: 'isa', fma: ['FMA32582'] },
+  musculi_praevertebrales: { source: 'isa', fma: ['FMA32514', 'FMA46279'], exclude: ['FJ1431', 'FJ1431M'] }, // Longus colli/capitis, Recti capitis; ohne Psoas (gehört zu iliopsoas)
+  scaleni: { source: 'isa', fma: ['FMA64829'] },
+  musculi_infrahyoidei: { source: 'isa', fma: ['FMA13338'] },
+  musculi_suprahyoidei: { source: 'isa', fma: ['FMA46290'] },
+  rotatores_coxae: { source: 'isa', fma: ['FMA19082', 'FMA22319', 'FMA22298', 'FMA22299', 'FMA22321'] }, // Piriformis, Gemelli, Obturatoren, Quadratus femoris
+  gluteus_minimus: { source: 'isa', fma: ['FMA22317'] },
+  tensor_fasciae_latae: { source: 'isa', fma: ['FMA22423'] },
+  beckenboden: { source: 'isa', fma: ['FMA19088', 'FMA19090', 'FMA19091', 'FMA19092'] }, // Coccygeus + Levator ani
+  musculi_profundi_cruris: { source: 'isa', fma: ['FMA51099', 'FMA51071', 'FMA22593', 'FMA22590'] }, // Tibialis posterior, FDL, FHL, Popliteus
+  fibulares: { source: 'isa', fma: ['FMA22539', 'FMA22540'] },
+  extensores_cruris: { source: 'isa', fma: ['FMA22534', 'FMA22533', 'FMA22538'] }, // EDL, EHL, Fibularis tertius
   musculi_manus: {
     source: 'isa',
     fma: [

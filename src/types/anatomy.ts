@@ -23,6 +23,9 @@ export type AnatomySystem =
   | 'Nervensystem'
   | 'Gelenke und Bänder'
 
+/** Schicht der Muskulatur: oberflächlich (direkt unter Haut/Faszie) oder tief (von anderen Muskeln überdeckt). */
+export type MuscleLayer = 'superficial' | 'deep'
+
 /** Eine anklickbare anatomische Struktur mit Lerninhalt. */
 export interface AnatomyStructure {
   id: string
@@ -42,6 +45,8 @@ export interface AnatomyStructure {
    * verdecken) und nicht Teil des Quiz.
    */
   exploreOnly?: boolean
+  /** Nur bei Muskeln: Schicht für die Steuerung „Oberflächliche/Tiefe Muskulatur“. */
+  muscleLayer?: MuscleLayer
   /** Ersatzgeometrie, falls das GLB-Modell fehlt oder den Knoten nicht enthält. */
   placeholderMeshes: PrimitiveMesh[]
 }

@@ -239,6 +239,7 @@ const entries: ModelOnly[] = [
     name: 'Großer Brustmuskel',
     latinName: 'Musculus pectoralis major',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     description:
       'Der große Brustmuskel ist ein fächerförmiger Muskel an der Vorderseite des Brustkorbs. Er führt den Arm nach vorn und innen und dreht ihn nach innen.',
     facts: [
@@ -253,6 +254,7 @@ const entries: ModelOnly[] = [
     name: 'Zwerchfell',
     latinName: 'Diaphragma',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     description:
       'Das Zwerchfell ist ein kuppelförmiger Muskel zwischen Brust- und Bauchraum. Es ist der wichtigste Atemmuskel.',
     facts: [
@@ -269,6 +271,7 @@ const entries: ModelOnly[] = [
     name: 'Deltamuskel',
     latinName: 'Musculus deltoideus',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Deltamuskel bildet die Rundung der Schulter und hebt den Arm zur Seite. Er ist dreigeteilt und kann den Arm je nach Anteil nach vorn, seitlich oder nach hinten führen.',
@@ -284,6 +287,7 @@ const entries: ModelOnly[] = [
     name: 'Kapuzenmuskel',
     latinName: 'Musculus trapezius',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Kapuzenmuskel ist ein großer, dreieckiger Muskel vom Hinterkopf über Nacken und Schultern bis in die mittlere Brustwirbelsäule. Er bewegt und fixiert das Schulterblatt.',
@@ -299,6 +303,7 @@ const entries: ModelOnly[] = [
     name: 'Zweiköpfiger Oberarmmuskel',
     latinName: 'Musculus biceps brachii',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Bizeps liegt an der Vorderseite des Oberarms. Er beugt den Ellenbogen und dreht den Unterarm nach außen (Supination).',
@@ -314,6 +319,7 @@ const entries: ModelOnly[] = [
     name: 'Dreiköpfiger Oberarmmuskel',
     latinName: 'Musculus triceps brachii',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Trizeps bedeckt die Rückseite des Oberarms und ist der einzige Strecker des Ellenbogengelenks.',
@@ -329,6 +335,7 @@ const entries: ModelOnly[] = [
     name: 'Oberarmmuskel',
     latinName: 'Musculus brachialis',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     exploreOnly: true,
     description:
       'Der Oberarmmuskel liegt unter dem Bizeps und beugt den Ellenbogen – unabhängig von der Stellung des Unterarms.',
@@ -344,6 +351,7 @@ const entries: ModelOnly[] = [
     name: 'Rautenmuskeln',
     latinName: 'Musculi rhomboidei',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     exploreOnly: true,
     description:
       'Die beiden Rautenmuskeln (major und minor) liegen unter dem Kapuzenmuskel und ziehen das Schulterblatt zur Wirbelsäule.',
@@ -359,6 +367,7 @@ const entries: ModelOnly[] = [
     name: 'Vorderer Sägemuskel',
     latinName: 'Musculus serratus anterior',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der vordere Sägemuskel zieht von den oberen Rippen zur Innenseite des Schulterblatts und hält es am Brustkorb.',
@@ -374,6 +383,7 @@ const entries: ModelOnly[] = [
     name: 'Äußerer schräger Bauchmuskel',
     latinName: 'Musculus obliquus externus abdominis',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der äußere schräge Bauchmuskel ist die oberflächlichste der seitlichen Bauchmuskelschichten. Er beugt und dreht den Rumpf und bildet die Bauchpresse.',
@@ -389,6 +399,7 @@ const entries: ModelOnly[] = [
     name: 'Rotatorenmanschette',
     latinName: 'Musculi supraspinatus, infraspinatus, teres minor und subscapularis',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     exploreOnly: true,
     description:
       'Die Rotatorenmanschette besteht aus vier Muskeln, die den Oberarmkopf in der flachen Schultergelenkpfanne zentrieren und den Arm drehen.',
@@ -404,6 +415,7 @@ const entries: ModelOnly[] = [
     name: 'Rückenstrecker',
     latinName: 'Musculus erector spinae',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     exploreOnly: true,
     description:
       'Der Rückenstrecker ist ein kräftiger Muskelstrang beiderseits der Wirbelsäule. Er richtet den Rumpf auf und hält ihn aufrecht.',
@@ -419,6 +431,7 @@ const entries: ModelOnly[] = [
     name: 'Kopfwender',
     latinName: 'Musculus sternocleidomastoideus',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Kopfwender zieht schräg vom Brustbein und Schlüsselbein zum Warzenfortsatz hinter dem Ohr und dreht und neigt den Kopf.',
@@ -434,6 +447,7 @@ const entries: ModelOnly[] = [
     name: 'Lenden-Darmbein-Muskel',
     latinName: 'Musculus iliopsoas',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     exploreOnly: true,
     description:
       'Der Lenden-Darmbein-Muskel besteht aus Psoas major und Iliacus. Er ist der stärkste Hüftbeuger und liegt tief in Bauch und Becken.',
@@ -449,6 +463,7 @@ const entries: ModelOnly[] = [
     name: 'Großer Gesäßmuskel',
     latinName: 'Musculus gluteus maximus',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der große Gesäßmuskel ist der massigste Muskel des Körpers. Er streckt die Hüfte und dreht das Bein nach außen.',
@@ -464,6 +479,7 @@ const entries: ModelOnly[] = [
     name: 'Mittlerer Gesäßmuskel',
     latinName: 'Musculus gluteus medius',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     exploreOnly: true,
     description:
       'Der mittlere Gesäßmuskel spreizt das Bein zur Seite und stabilisiert beim Gehen das Becken.',
@@ -479,6 +495,7 @@ const entries: ModelOnly[] = [
     name: 'Vierköpfiger Oberschenkelstrecker',
     latinName: 'Musculus quadriceps femoris',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Quadrizeps bedeckt die Vorderseite des Oberschenkels und ist der kräftigste Kniestrecker.',
@@ -494,6 +511,7 @@ const entries: ModelOnly[] = [
     name: 'Schneidermuskel',
     latinName: 'Musculus sartorius',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Schneidermuskel ist der längste Muskel des Körpers. Er verläuft schräg über die Vorderseite des Oberschenkels.',
@@ -509,6 +527,7 @@ const entries: ModelOnly[] = [
     name: 'Ischiokrurale Muskeln',
     latinName: 'Musculi ischiocrurales',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Die hintere Oberschenkelmuskulatur beugt das Knie und streckt die Hüfte.',
@@ -524,6 +543,7 @@ const entries: ModelOnly[] = [
     name: 'Adduktoren',
     latinName: 'Musculi adductores',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Die Adduktoren an der Innenseite des Oberschenkels ziehen das Bein zur Körpermitte.',
@@ -539,6 +559,7 @@ const entries: ModelOnly[] = [
     name: 'Zwillingswadenmuskel',
     latinName: 'Musculus gastrocnemius',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der Zwillingswadenmuskel formt die Wade. Seine zwei Köpfe entspringen oberhalb des Kniegelenks am Oberschenkelknochen.',
@@ -554,6 +575,7 @@ const entries: ModelOnly[] = [
     name: 'Schollenmuskel',
     latinName: 'Musculus soleus',
     system: 'Muskelsystem',
+    muscleLayer: 'deep',
     exploreOnly: true,
     description:
       'Der Schollenmuskel liegt unter dem Zwillingswadenmuskel und ist ein wichtiger Fußsenker.',
@@ -569,6 +591,7 @@ const entries: ModelOnly[] = [
     name: 'Vorderer Schienbeinmuskel',
     latinName: 'Musculus tibialis anterior',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Der vordere Schienbeinmuskel liegt an der Vorderseite des Unterschenkels und hebt den Fuß.',
@@ -582,14 +605,15 @@ const entries: ModelOnly[] = [
 
   {
     id: 'flexores_antebrachii',
-    name: 'Unterarmbeuger',
-    latinName: 'Musculi flexores antebrachii',
+    name: 'Oberflächliche Unterarmbeuger',
+    latinName: 'Musculi flexores antebrachii superficiales',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Die Unterarmbeuger liegen an der Beugeseite (Handflächenseite) des Unterarms. Sie beugen Handgelenk und Finger und drehen den Unterarm nach innen (Pronation).',
     facts: [
-      'Dazu gehören Musculus flexor carpi radialis, palmaris longus, flexor digitorum superficialis und profundus, flexor pollicis longus sowie Musculus pronator teres und quadratus.',
+      'Oberflächliche und mittlere Schicht: Musculus pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris und flexor digitorum superficialis. Die tiefe Schicht steht unter „Tiefe Unterarmbeuger“.',
       'Die meisten entspringen am medialen Epicondylus des Oberarmknochens („Beugerursprung“) – dort sitzt beim „Golferellenbogen“ der Schmerz.',
       'Der Nervus medianus und der Nervus ulnaris versorgen die Gruppe; der Medianus verläuft im Karpaltunnel zur Hand.',
     ],
@@ -597,14 +621,15 @@ const entries: ModelOnly[] = [
   },
   {
     id: 'extensores_antebrachii',
-    name: 'Unterarmstrecker',
-    latinName: 'Musculi extensores antebrachii',
+    name: 'Oberflächliche Unterarmstrecker',
+    latinName: 'Musculi extensores antebrachii superficiales',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Die Unterarmstrecker liegen an der Streckseite (Handrückenseite) des Unterarms. Sie strecken Handgelenk und Finger und drehen den Unterarm nach außen (Supination).',
     facts: [
-      'Dazu gehören Musculus brachioradialis, extensor carpi radialis longus und brevis, extensor digitorum, extensor digiti minimi, extensor carpi ulnaris, supinator, abductor pollicis longus, extensor pollicis longus und brevis, extensor indicis sowie Musculus anconeus.',
+      'Oberflächliche Schicht: Musculus brachioradialis, extensor carpi radialis longus und brevis, extensor digitorum, extensor digiti minimi, extensor carpi ulnaris sowie Musculus anconeus. Die tiefe Schicht steht unter „Tiefe Unterarmstrecker“.',
       'Die meisten entspringen am lateralen Epicondylus des Oberarmknochens – beim „Tennisellenbogen“ ist dieser Ursprung gereizt.',
       'Der Nervus radialis versorgt die Gruppe; bei Ausfall hängt die Hand herab (Fallhand).',
     ],
@@ -615,6 +640,7 @@ const entries: ModelOnly[] = [
     name: 'Handmuskeln',
     latinName: 'Musculi manus',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Die kurzen Handmuskeln liegen in der Hohlhand und ermöglichen feine Bewegungen von Daumen und Fingern.',
@@ -630,6 +656,7 @@ const entries: ModelOnly[] = [
     name: 'Fußmuskeln',
     latinName: 'Musculi pedis',
     system: 'Muskelsystem',
+    muscleLayer: 'superficial',
     exploreOnly: true,
     description:
       'Die kurzen Fußmuskeln liegen vor allem an der Fußsohle. Sie spannen das Fußgewölbe und bewegen die Zehen.',
@@ -1100,6 +1127,391 @@ const entries: ModelOnly[] = [
       'Überdehnung trägt zum Knick-Senkfuß bei.',
     ],
     color: '#f2c879',
+  },
+  // ── Muskulatur: oberflächliche und tiefe Schicht ──
+  {
+    id: 'flexores_profundi_antebrachii',
+    name: 'Tiefe Unterarmbeuger',
+    latinName: 'Musculi flexores antebrachii profundi',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die tiefe Beugerschicht des Unterarms liegt direkt auf Elle, Speiche und Zwischenknochenmembran. Sie beugt die Endglieder der Finger und des Daumens und dreht den Unterarm nach innen.',
+    facts: [
+      'Dazu gehören Musculus flexor digitorum profundus, flexor pollicis longus und pronator quadratus.',
+      'Der Flexor digitorum profundus ist der einzige Muskel, der die Fingerendglieder beugt.',
+      'Die Sehnen laufen gemeinsam mit denen des oberflächlichen Fingerbeugers durch den Karpaltunnel.',
+    ],
+    color: '#8f2d2d',
+  },
+  {
+    id: 'extensores_profundi_antebrachii',
+    name: 'Tiefe Unterarmstrecker',
+    latinName: 'Musculi extensores antebrachii profundi',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die tiefe Streckerschicht liegt unter den oberflächlichen Streckern auf Elle, Speiche und Zwischenknochenmembran. Sie bewegt vor allem Daumen und Zeigefinger und supiniert den Unterarm.',
+    facts: [
+      'Dazu gehören Musculus supinator, abductor pollicis longus, extensor pollicis brevis und longus sowie extensor indicis.',
+      'Abductor pollicis longus und extensor pollicis brevis bilden die radiale Begrenzung der „Tabatière“ (Schnupftabakgrube).',
+      'Alle werden vom Nervus radialis (tiefer Ast) versorgt.',
+    ],
+    color: '#7e2a30',
+  },
+  {
+    id: 'pectoralis_minor',
+    name: 'Kleiner Brustmuskel',
+    latinName: 'Musculus pectoralis minor',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der kleine Brustmuskel liegt unter dem großen Brustmuskel und zieht vom Rabenschnabelfortsatz des Schulterblatts zu den Rippen 3–5.',
+    facts: [
+      'Senkt das Schulterblatt und zieht es nach vorn; hebt bei fixiertem Schulterblatt die Rippen (Hilfsatemmuskel).',
+      'Die Gefäß-Nerven-Straße der Achselhöhle zieht unter seiner Sehne zum Arm (Pectoralis-minor-Syndrom).',
+      'Dient als Leitstruktur zur Einteilung der Achsellymphknoten in Level I–III.',
+    ],
+    color: '#8a2b36',
+  },
+  {
+    id: 'subclavius',
+    name: 'Unterschlüsselbeinmuskel',
+    latinName: 'Musculus subclavius',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der kleine Unterschlüsselbeinmuskel liegt zwischen Schlüsselbein und 1. Rippe und stabilisiert das Schlüsselbein im Brustbein-Schlüsselbein-Gelenk.',
+    facts: [
+      'Zieht das Schlüsselbein nach unten und zum Brustbein.',
+      'Schützt Plexus brachialis und Vena subclavia vor Druck bei Schlüsselbeinbrüchen.',
+      'Wird vom Nervus subclavius (C5–C6) versorgt.',
+    ],
+    color: '#962f3a',
+  },
+  {
+    id: 'levator_scapulae',
+    name: 'Schulterblattheber',
+    latinName: 'Musculus levator scapulae',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der Schulterblattheber zieht von den Querfortsätzen der oberen Halswirbel zum oberen Schulterblattwinkel. Er liegt unter dem Kapuzenmuskel.',
+    facts: [
+      'Hebt das Schulterblatt und neigt es nach unten innen; bei fixiertem Schulterblatt neigt er die Halswirbelsäule zur Seite.',
+      'Häufige Quelle von Nackenverspannungen („Schulter-Nacken-Schmerz“).',
+      'Wird vom Nervus dorsalis scapulae und Ästen des Plexus cervicalis versorgt.',
+    ],
+    color: '#8c3030',
+  },
+  {
+    id: 'teres_major',
+    name: 'Großer Rundmuskel',
+    latinName: 'Musculus teres major',
+    system: 'Muskelsystem',
+    muscleLayer: 'superficial',
+    exploreOnly: true,
+    description:
+      'Der große Rundmuskel verläuft vom unteren Schulterblattwinkel zur Oberarmvorderseite. Er bildet zusammen mit dem breiten Rückenmuskel die hintere Achselfalte.',
+    facts: [
+      'Innenrotation, Adduktion und Retroversion des Arms („Sekretärsmuskel“).',
+      'Bildet mit Teres minor, Trizepslangkopf und Humerus die mediale und laterale Achsellücke.',
+      'Gehört nicht zur Rotatorenmanschette.',
+    ],
+    color: '#b04a3c',
+  },
+  {
+    id: 'coracobrachialis',
+    name: 'Hakenarmmuskel',
+    latinName: 'Musculus coracobrachialis',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der Hakenarmmuskel zieht vom Rabenschnabelfortsatz des Schulterblatts zur Innenseite des Oberarms. Er liegt tief unter dem Bizeps.',
+    facts: [
+      'Führt den Arm nach vorn (Anteversion) und an den Körper heran (Adduktion).',
+      'Der Nervus musculocutaneus durchbohrt den Muskel – Leitstruktur in der Achselhöhle.',
+      'Wird vom Nervus musculocutaneus versorgt.',
+    ],
+    color: '#93302f',
+  },
+  {
+    id: 'musculi_intercostales',
+    name: 'Zwischenrippenmuskeln',
+    latinName: 'Musculi intercostales und Musculus transversus thoracis',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die Zwischenrippenmuskeln füllen die Räume zwischen den Rippen in drei Schichten und halten die Brustwand beweglich und stabil.',
+    facts: [
+      'Äußere Zwischenrippenmuskeln heben die Rippen (Einatmung), innere und innerste senken sie (Ausatmung).',
+      'In der Rinne unter jeder Rippe verlaufen Vene, Arterie und Nerv (Merkwort „VAN“ von oben nach unten).',
+      'Der Musculus transversus thoracis auf der Innenseite der vorderen Brustwand zieht die Rippenknorpel nach unten.',
+    ],
+    color: '#9b3e3a',
+  },
+  {
+    id: 'serratus_posterior',
+    name: 'Hintere Sägemuskeln',
+    latinName: 'Musculi serratus posterior superior et inferior',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die beiden hinteren Sägemuskeln liegen unter den Rautenmuskeln und dem breiten Rückenmuskel und setzen an den Rippen an.',
+    facts: [
+      'Der obere hebt die oberen Rippen, der untere senkt die unteren Rippen und fixiert sie bei der Ausatmung.',
+      'Beide sind schwache Atemhilfsmuskeln.',
+      'Werden von den Interkostalnerven versorgt.',
+    ],
+    color: '#873035',
+  },
+  {
+    id: 'splenius',
+    name: 'Riemenmuskel',
+    latinName: 'Musculus splenius capitis et cervicis',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der Riemenmuskel zieht von den Dornfortsätzen der unteren Hals- und oberen Brustwirbel schräg nach oben zum Schädel und zu den oberen Halswirbeln.',
+    facts: [
+      'Streckt Kopf und Halswirbelsäule; einseitig dreht und neigt er den Kopf zur gleichen Seite.',
+      'Bedeckt wie ein Verband („Splenium“) die tieferen Nackenmuskeln.',
+      'Wird von hinteren Ästen der Spinalnerven C2–C5 versorgt.',
+    ],
+    color: '#8f3b32',
+  },
+  {
+    id: 'semispinalis',
+    name: 'Halbdornmuskel',
+    latinName: 'Musculus semispinalis',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der Halbdornmuskel gehört zur autochthonen Rückenmuskulatur und zieht von den Querfortsätzen zu den Dornfortsätzen weiter oben; sein Kopfanteil reicht bis zum Hinterhaupt.',
+    facts: [
+      'Gliedert sich in Semispinalis capitis, cervicis und thoracis.',
+      'Streckt Hals- und Brustwirbelsäule und den Kopf; einseitig dreht er zur Gegenseite.',
+      'Der Semispinalis capitis bildet den kräftigen Wulst beiderseits der Nackenmitte.',
+    ],
+    color: '#7f2c2c',
+  },
+  {
+    id: 'musculi_breves_dorsi',
+    name: 'Kurze Rückenmuskeln',
+    latinName: 'Musculi rotatores, interspinales, intertransversarii und levatores costarum',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die kurzen tiefen Rückenmuskeln überspannen nur ein bis zwei Wirbelsegmente und sind für Feinbewegungen und Stabilisierung der Wirbelsäule wichtig.',
+    facts: [
+      'Rotatoren drehen die Wirbel, Interspinales strecken, Intertransversarii neigen zur Seite, Levatores costarum heben die Rippen.',
+      'Sie sind reich an Muskelspindeln und melden die Stellung der Wirbelsäule an das Gehirn.',
+      'Der Musculus multifidus gehört funktionell dazu, ist im Quelldatensatz aber nicht enthalten.',
+    ],
+    color: '#76282d',
+  },
+  {
+    id: 'musculi_suboccipitales',
+    name: 'Subokzipitale Muskeln',
+    latinName: 'Musculi suboccipitales',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die kurzen Nackenmuskeln zwischen Hinterhaupt, Atlas und Axis stellen die Kopfgelenke fein ein und halten den Kopf im Gleichgewicht.',
+    facts: [
+      'Dazu gehören Musculus rectus capitis posterior major und minor sowie obliquus capitis superior und inferior.',
+      'Sie umgrenzen das Trigonum arteriae vertebralis, durch das die Vertebralarterie zieht.',
+      'Enthalten besonders viele Muskelspindeln; Verspannungen können Spannungskopfschmerz auslösen.',
+    ],
+    color: '#822a33',
+  },
+  {
+    id: 'musculi_praevertebrales',
+    name: 'Prävertebrale Halsmuskeln',
+    latinName: 'Musculi longus colli, longus capitis, rectus capitis anterior et lateralis',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die tiefen vorderen Halsmuskeln liegen direkt vor der Halswirbelsäule hinter Rachen und Speiseröhre. Sie beugen Kopf und Halswirbelsäule.',
+    facts: [
+      'Der Musculus longus colli beugt und rotiert die Halswirbelsäule, der Longus capitis beugt den Kopf.',
+      'Sie liegen in der Lamina prevertebralis der Halsfaszie.',
+      'Werden von Ästen des Plexus cervicalis und brachialis versorgt.',
+    ],
+    color: '#8b3338',
+  },
+  {
+    id: 'scaleni',
+    name: 'Treppenmuskeln',
+    latinName: 'Musculi scaleni (anterior, medius, posterior)',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die drei Treppenmuskeln ziehen von den Querfortsätzen der Halswirbel zu den obersten Rippen.',
+    facts: [
+      'Heben die oberen Rippen (Atemhilfsmuskeln) und neigen die Halswirbelsäule zur Seite.',
+      'Zwischen Scalenus anterior und medius (Skalenuslücke) ziehen der Plexus brachialis und die Arteria subclavia – Engstelle beim Skalenus-Syndrom.',
+      'Die Vena subclavia verläuft vor dem Scalenus anterior; der Nervus phrenicus liegt auf ihm.',
+    ],
+    color: '#903a3a',
+  },
+  {
+    id: 'musculi_infrahyoidei',
+    name: 'Untere Zungenbeinmuskeln',
+    latinName: 'Musculi infrahyoidei',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die vier Muskeln unterhalb des Zungenbeins (Musculus sternohyoideus, omohyoideus, sternothyroideus und thyrohyoideus) liegen als dünne Bänder vor Kehlkopf und Schilddrüse.',
+    facts: [
+      'Ziehen das Zungenbein und den Kehlkopf nach unten, etwa beim Schlucken und Sprechen.',
+      'Werden von der Ansa cervicalis des Plexus cervicalis versorgt.',
+      'Die Schilddrüse liegt unter diesen „Zungenbeinmuskeln“, ein wichtiger Zugang bei Operationen.',
+    ],
+    color: '#833037',
+  },
+  {
+    id: 'musculi_suprahyoidei',
+    name: 'Obere Zungenbeinmuskeln',
+    latinName: 'Musculi suprahyoidei',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die Muskeln oberhalb des Zungenbeins bilden den Mundboden: Musculus digastricus, mylohyoideus, geniohyoideus und stylohyoideus.',
+    facts: [
+      'Heben das Zungenbein beim Schlucken und senken bei fixiertem Zungenbein den Unterkiefer (Mundöffnung).',
+      'Der Musculus mylohyoideus bildet das Diaphragma oris, den muskulären Mundboden.',
+      'Versorgung: Nervus mylohyoideus (Trigeminus), Nervus facialis und Plexus cervicalis.',
+    ],
+    color: '#8a2f40',
+  },
+  {
+    id: 'rotatores_coxae',
+    name: 'Tiefe Hüftrotatoren',
+    latinName: 'Musculi piriformis, obturatorius internus et externus, gemelli, quadratus femoris',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die tiefen Hüftmuskeln liegen unter dem großen Gesäßmuskel und drehen den Oberschenkel nach außen. Sie zentrieren außerdem den Hüftkopf in der Pfanne.',
+    facts: [
+      'Der Musculus piriformis ist Leitstruktur: Der Nervus ischiadicus verläuft meist darunter (Piriformis-Syndrom).',
+      'Dazu gehören obturatorius internus und externus, gemellus superior und inferior sowie quadratus femoris.',
+      'Stabilisieren das Becken beim Einbeinstand.',
+    ],
+    color: '#7d2a2f',
+  },
+  {
+    id: 'gluteus_minimus',
+    name: 'Kleiner Gesäßmuskel',
+    latinName: 'Musculus gluteus minimus',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der kleine Gesäßmuskel liegt unter dem mittleren Gesäßmuskel und entspringt der Außenfläche des Darmbeins. Er setzt am großen Rollhügel an.',
+    facts: [
+      'Spreizt (Abduktion) das Bein und stabilisiert gemeinsam mit dem Gluteus medius das Becken beim Gehen.',
+      'Bei Ausfall kommt es zum Trendelenburg-Hinken (Absinken des Beckens zur gesunden Seite).',
+      'Wird vom Nervus gluteus superior versorgt.',
+    ],
+    color: '#8c2f33',
+  },
+  {
+    id: 'tensor_fasciae_latae',
+    name: 'Schenkelbindenspanner',
+    latinName: 'Musculus tensor fasciae latae',
+    system: 'Muskelsystem',
+    muscleLayer: 'superficial',
+    exploreOnly: true,
+    description:
+      'Der Schenkelbindenspanner entspringt an der Spina iliaca anterior superior und spannt den Tractus iliotibialis an der Außenseite des Oberschenkels.',
+    facts: [
+      'Beugt und spreizt die Hüfte und stabilisiert das Knie über den Tractus iliotibialis.',
+      'Überlastung des Tractus iliotibialis führt zum „Läuferknie“ (ITB-Syndrom).',
+      'Wird vom Nervus gluteus superior versorgt.',
+    ],
+    color: '#b04d3d',
+  },
+  {
+    id: 'beckenboden',
+    name: 'Beckenbodenmuskeln',
+    latinName: 'Musculus levator ani und Musculus coccygeus',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Der Beckenboden verschließt das Becken nach unten wie eine muskuläre Schale und trägt die Beckenorgane.',
+    facts: [
+      'Der Levator ani besteht aus Musculus puborectalis, pubococcygeus und iliococcygeus.',
+      'Der Puborectalis bildet eine Schlinge um das Rektum und ist wichtig für die Stuhlkontinenz.',
+      'Schwäche (z. B. nach Geburten) kann zu Inkontinenz oder Organsenkung führen.',
+    ],
+    color: '#7a2b34',
+  },
+  {
+    id: 'musculi_profundi_cruris',
+    name: 'Tiefe Wadenmuskeln',
+    latinName: 'Musculi tibialis posterior, flexor digitorum longus, flexor hallucis longus et popliteus',
+    system: 'Muskelsystem',
+    muscleLayer: 'deep',
+    exploreOnly: true,
+    description:
+      'Die tiefe Beugergruppe des Unterschenkels liegt unter Gastrocnemius und Soleus an Schienbein, Wadenbein und Zwischenknochenmembran.',
+    facts: [
+      'Musculus tibialis posterior supiniert und senkt den Fuß und stützt das Längsgewölbe.',
+      'Flexor digitorum longus und flexor hallucis longus beugen die Zehen; ihre Sehnen laufen hinter dem Innenknöchel in der Fußsohle.',
+      'Der Musculus popliteus „entriegelt“ das gestreckte Knie durch leichte Innenrotation.',
+    ],
+    color: '#84282e',
+  },
+  {
+    id: 'fibulares',
+    name: 'Wadenbeinmuskeln',
+    latinName: 'Musculi fibulares (peronei) longus et brevis',
+    system: 'Muskelsystem',
+    muscleLayer: 'superficial',
+    exploreOnly: true,
+    description:
+      'Die beiden Wadenbeinmuskeln liegen an der Außenseite des Unterschenkels und führen ihre Sehnen hinter dem Außenknöchel zum Fuß.',
+    facts: [
+      'Heben den äußeren Fußrand (Pronation) und senken den Fuß (Plantarflexion).',
+      'Der Fibularis longus kreuzt unter der Fußsohle und stützt das Quergewölbe.',
+      'Werden vom Nervus fibularis superficialis versorgt; bei Umknickverletzungen oft mitbetroffen.',
+    ],
+    color: '#b34e3e',
+  },
+  {
+    id: 'extensores_cruris',
+    name: 'Zehenstrecker des Unterschenkels',
+    latinName: 'Musculi extensor digitorum longus, extensor hallucis longus et fibularis tertius',
+    system: 'Muskelsystem',
+    muscleLayer: 'superficial',
+    exploreOnly: true,
+    description:
+      'Zusammen mit dem vorderen Schienbeinmuskel bilden sie die Streckergruppe an der Vorderseite des Unterschenkels.',
+    facts: [
+      'Strecken Zehen bzw. Großzehe und heben den Fuß (Dorsalextension).',
+      'Der Fibularis tertius pronatiert den Fuß leicht.',
+      'Werden vom Nervus fibularis profundus versorgt; bei Lähmung droht ein Fallfuß.',
+    ],
+    color: '#a94b3d',
   },
   // ── Lungengewebe ───────────────────────────────────────────────
   {

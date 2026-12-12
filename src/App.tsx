@@ -112,6 +112,8 @@ export default function App() {
             onToggleVisibility={explore.toggleVisibility}
             onSetSystemVisibility={explore.setSystemVisibility}
             onShowOnlySystem={explore.showOnlySystem}
+            onSetLayerVisibility={explore.setLayerVisibility}
+            onShowOnlyLayer={explore.showOnlyLayer}
             onShowAll={explore.showAll}
           />
         )}

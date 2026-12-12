@@ -5,8 +5,8 @@
 /** Schwierigkeitsstufe: 1 = Einsteiger, 2 = Fortgeschritten, 3 = Experte. */
 export type Difficulty = 1 | 2 | 3
 
-/** Welche Strukturen das Quiz abfragt: der Körper (ohne Muskeln) oder nur die Muskeln. */
-export type QuizScope = 'body' | 'muscles'
+/** Welche Strukturen das Quiz abfragt: der Körper (ohne Muskeln), die oberflächlichen oder die tiefen Muskeln. */
+export type QuizScope = 'body' | 'muscles' | 'muscles_deep'
 
 export type QuestionKind = 'locate' | 'identify'
 

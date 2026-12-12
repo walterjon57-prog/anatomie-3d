@@ -25,6 +25,24 @@ describe('Strukturdaten', () => {
   })
 })
 
+describe('Muskelschichten', () => {
+  const muscles = structures.filter((s) => s.system === 'Muskelsystem')
+
+  it('ordnet jeden Muskel genau einer Schicht zu', () => {
+    for (const m of muscles) expect(['superficial', 'deep'], m.id).toContain(m.muscleLayer)
+  })
+
+  it('verwendet Schichten nur bei Muskeln', () => {
+    expect(structures.filter((s) => s.system !== 'Muskelsystem' && s.muscleLayer)).toEqual([])
+  })
+
+  it('hat in beiden Schichten genug Muskeln', () => {
+    for (const layer of ['superficial', 'deep'] as const) {
+      expect(muscles.filter((m) => m.muscleLayer === layer).length).toBeGreaterThanOrEqual(10)
+    }
+  })
+})
+
 describe('Quiz-Bereiche und Schwierigkeit', () => {
   const levels: Difficulty[] = [1, 2, 3]
 
@@ -44,8 +62,22 @@ describe('Quiz-Bereiche und Schwierigkeit', () => {
     expect(getQuizStructures('muscles').every((s) => s.system === 'Muskelsystem')).toBe(true)
   })
 
+  it('trennt Muskel-Quiz in oberflächliche und tiefe Schicht ohne Überschneidung', () => {
+    const superficial = getQuizStructures('muscles')
+    const deep = getQuizStructures('muscles_deep')
+    expect(deep.length).toBeGreaterThanOrEqual(4)
+    expect(deep.every((s) => s.muscleLayer === 'deep')).toBe(true)
+    expect(superficial.every((s) => s.muscleLayer === 'superficial')).toBe(true)
+    const ids = new Set(superficial.map((s) => s.id))
+    expect(deep.some((s) => ids.has(s.id))).toBe(false)
+  })
+
   it('erzeugt für jeden Bereich ein Quiz, dessen Optionen im Bereich liegen', () => {
-    const scopes = [...levels.map((l) => getQuizStructures('body', l)), getQuizStructures('muscles')]
+    const scopes = [
+      ...levels.map((l) => getQuizStructures('body', l)),
+      getQuizStructures('muscles'),
+      getQuizStructures('muscles_deep'),
+    ]
     for (const pool of scopes) {
       const allowed = new Set(pool.map((s) => s.id))
       const quiz = createQuiz(pool)

@@ -38,7 +38,7 @@ export function QuizPanel(props: QuizPanelProps) {
         </ul>
         <fieldset className="quiz-difficulty">
           <legend>Bereich</legend>
-          {(['body', 'muscles'] as const).map((value) => (
+          {(['body', 'muscles', 'muscles_deep'] as const).map((value) => (
             <label key={value}>
               <input type="radio" name="scope" checked={scope === value} onChange={() => setScope(value)} />{' '}
               <strong>{SCOPE_LABELS[value].name}</strong> – {SCOPE_LABELS[value].hint}
