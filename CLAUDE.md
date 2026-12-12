@@ -63,11 +63,12 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 - `npm run lint` – oxlint
 - `npm run models:placeholder` – Test-GLB aus den Platzhalter-Daten neu erzeugen
 - `npm run models:bodyparts3d -- <obj-ordner> <tabelle>` – GLB aus BodyParts3D-Teilen bauen
+- `npm run models:compress` – GLB mit Meshopt komprimieren (36 MB → 7 MB); danach jedes Mal nach dem Neubau ausführen. drei/drei-drei dekodieren Meshopt automatisch.
 
 ## Roadmap
 1. ✅ Grundgerüst: 3D-Szene, Kamera-Steuerung, anklickbares Platzhaltermodell mit Infopanel
 2. ✅ GLB-Ladestrecke mit Platzhalter-Fallback, Strukturen ein-/ausblenden, Suche
-   - offen: echte anatomische Modelle einbinden (Quelle/Lizenz noch zu klären)
+   - erledigt: echte anatomische Modelle (BodyParts3D, CC BY 4.0) eingebunden, siehe „3D-Modelle“
 3. ✅ Quiz-Modus: „Finde die Struktur“ (Klick im Modell) und „Was ist das?“ (Multiple Choice), Rückmeldung, Auswertung
 4. ✅ Supabase: Konten & Lernfortschritt (E-Mail/Passwort, Quiz-Antworten werden gespeichert)
    - Einrichtung: `supabase/schema.sql` im Supabase-SQL-Editor ausführen, `.env.example` → `.env.local` füllen; ohne Zugangsdaten läuft die App ohne Konten

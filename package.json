@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "models:placeholder": "node scripts/build-placeholder-glb.ts",
-    "models:bodyparts3d": "node scripts/build-bodyparts3d-glb.ts"
+    "models:bodyparts3d": "node scripts/build-bodyparts3d-glb.ts",
+    "models:compress": "npx --yes @gltf-transform/cli@latest optimize public/models/bodyparts3d.glb public/models/bodyparts3d.glb --compress meshopt --texture-compress false --simplify false --palette false --flatten false --join false"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
