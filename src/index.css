@@ -889,3 +889,46 @@ body,
   font-size: 0.9rem;
   cursor: pointer;
 }
+
+/* Systemebenen: Chips zum Ein-/Ausblenden ganzer Systeme */
+.layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem 0;
+}
+
+.layers__chip {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  opacity: 0.55;
+}
+
+.layers__chip.is-on {
+  opacity: 1;
+  border-color: var(--accent, #4c8bf5);
+}
+
+.layers__chip button {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.layers__chip small {
+  color: var(--muted);
+}
+
+.layers__solo {
+  color: var(--muted) !important;
+  border-left: 1px solid var(--border) !important;
+}
+
+.layers__chip button:hover {
+  background: rgba(127, 127, 127, 0.15);
+}

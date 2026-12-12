@@ -93,6 +93,7 @@ export default function App() {
             onFocus={explore.focus}
             onToggleVisibility={explore.toggleVisibility}
             onSetSystemVisibility={explore.setSystemVisibility}
+            onShowOnlySystem={explore.showOnlySystem}
             onShowAll={explore.showAll}
           />
         )}

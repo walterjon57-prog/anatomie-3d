@@ -9,6 +9,7 @@ interface StructureSidebarProps {
   onFocus: (id: string) => void
   onToggleVisibility: (id: string) => void
   onSetSystemVisibility: (system: AnatomySystem, visible: boolean) => void
+  onShowOnlySystem: (system: AnatomySystem) => void
   onShowAll: () => void
 }
 
@@ -20,9 +21,22 @@ export function StructureSidebar({
   onFocus,
   onToggleVisibility,
   onSetSystemVisibility,
+  onShowOnlySystem,
   onShowAll,
 }: StructureSidebarProps) {
   const [query, setQuery] = useState('')
+
+  // Ebenen: alle Systeme mit Anzahl sichtbarer Strukturen (unabhängig von der Suche)
+  const layers = useMemo(() => {
+    const map = new Map<AnatomySystem, { total: number; visible: number }>()
+    for (const s of structures) {
+      const entry = map.get(s.system) ?? { total: 0, visible: 0 }
+      entry.total += 1
+      if (!hiddenIds.has(s.id)) entry.visible += 1
+      map.set(s.system, entry)
+    }
+    return [...map.entries()]
+  }, [structures, hiddenIds])
   const results = useMemo(() => searchStructures(structures, query), [structures, query])
 
   const groups = useMemo(() => {
@@ -44,6 +58,31 @@ export function StructureSidebar({
             if (e.key === 'Enter' && results.length > 0) onFocus(results[0].id)
           }}
         />
+      </div>
+
+      <div className="layers" role="group" aria-label="Systemebenen">
+        {layers.map(([system, { total, visible }]) => (
+          <div key={system} className={`layers__chip${visible > 0 ? ' is-on' : ''}`}>
+            <button
+              type="button"
+              className="layers__toggle"
+              aria-pressed={visible > 0}
+              title={visible > 0 ? `${system} ausblenden` : `${system} einblenden`}
+              onClick={() => onSetSystemVisibility(system, visible === 0)}
+            >
+              {system.replace(/system$/, '')} <small>{visible}/{total}</small>
+            </button>
+            <button
+              type="button"
+              className="layers__solo"
+              title={`Nur ${system} zeigen`}
+              aria-label={`Nur ${system} zeigen`}
+              onClick={() => onShowOnlySystem(system)}
+            >
+              Nur
+            </button>
+          </div>
+        ))}
       </div>
 
       <div className="sidebar__toolbar">

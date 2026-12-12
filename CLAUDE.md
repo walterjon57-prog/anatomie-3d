@@ -76,3 +76,4 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
    - Backend: Supabase Edge Function `supabase/functions/tutor` ruft die Claude-API auf; Key nur als Secret
    - Einrichtung: `supabase functions deploy tutor` und `supabase secrets set ANTHROPIC_API_KEY=…` (optional `TUTOR_MODEL`)
 6. ✅ Schwächen üben: Quiz gewichtet Strukturen nach Lernfortschritt (`computeStructureWeights` in `utils/progress.ts`, `weights` in `createQuiz`); Schalter im Quiz-Panel und Button „Schwächen üben“ im Dashboard (nur angemeldet)
+7. ✅ Systemebenen: Chip-Leiste oben in der Seitenleiste (System ein-/ausblenden mit Zähler, „Nur“ = nur dieses System zeigen; `showOnlySystem` in `useAnatomyState`)
