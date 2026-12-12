@@ -1,11 +1,11 @@
 import { useCallback, useReducer } from 'react'
-import { filterByDifficulty } from '../data/difficulty'
-import { quizStructures } from '../data/structures'
-import type { Difficulty, QuizAnswer, QuizQuestion, QuizStatus } from '../types/quiz'
+import { getQuizStructures } from '../data/quizScope'
+import type { Difficulty, QuizAnswer, QuizQuestion, QuizScope, QuizStatus } from '../types/quiz'
 import { createQuiz } from '../utils/quiz'
 
 interface QuizState {
   status: QuizStatus
+  scope: QuizScope
   questions: QuizQuestion[]
   /** Index der aktuellen Frage. */
   index: number
@@ -13,17 +13,17 @@ interface QuizState {
 }
 
 type QuizAction =
-  | { type: 'start'; questions: QuizQuestion[] }
+  | { type: 'start'; questions: QuizQuestion[]; scope: QuizScope }
   | { type: 'answer'; chosenId: string }
   | { type: 'next' }
   | { type: 'reset' }
 
-const initialState: QuizState = { status: 'idle', questions: [], index: 0, answers: [] }
+const initialState: QuizState = { status: 'idle', scope: 'body', questions: [], index: 0, answers: [] }
 
 function quizReducer(state: QuizState, action: QuizAction): QuizState {
   switch (action.type) {
     case 'start':
-      return { status: 'running', questions: action.questions, index: 0, answers: [] }
+      return { status: 'running', scope: action.scope, questions: action.questions, index: 0, answers: [] }
 
     case 'answer': {
       const question = state.questions[state.index]
@@ -53,8 +53,8 @@ export function useQuiz() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
 
   const start = useCallback(
-    (weights?: ReadonlyMap<string, number>, difficulty: Difficulty = 3) =>
-      dispatch({ type: 'start', questions: createQuiz(filterByDifficulty(quizStructures, difficulty), { weights }) }),
+    (weights?: ReadonlyMap<string, number>, difficulty: Difficulty = 3, scope: QuizScope = 'body') =>
+      dispatch({ type: 'start', scope, questions: createQuiz(getQuizStructures(scope, difficulty), { weights }) }),
     [],
   )
   const answer = useCallback((chosenId: string) => dispatch({ type: 'answer', chosenId }), [])
@@ -67,6 +67,7 @@ export function useQuiz() {
 
   return {
     status: state.status,
+    scope: state.scope,
     questions: state.questions,
     answers: state.answers,
     index: state.index,

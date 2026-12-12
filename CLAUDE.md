@@ -45,7 +45,7 @@ public/models/          GLB-Modelle
 - Die Struktur-Farbe ersetzt die Materialien des Modells (für einheitliche Hervorhebung).
 - Lizenz beachten: Bei CC-BY-SA-Modellen `attribution` in `modelSource` setzen – sie wird in der Ansicht angezeigt.
 - Aktuell: `bodyparts3d.glb` (BodyParts3D, CC BY 4.0, Namensnennung steht in `modelSource`), erzeugt mit `npm run models:bodyparts3d -- <obj-ordner> <partof_element_parts.txt> [<isa-obj-ordner> <isa_element_parts.txt>]` (die beiden isa-Argumente liefern die Muskeln; ohne sie werden diese übersprungen). Quelle: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html (partof_BP3D_4.0_obj_99.zip + partof_element_parts.txt; für Muskeln zusätzlich isa_BP3D_4.0_obj_99.zip + isa_element_parts.txt, ca. 143 MB). Zuordnung Struktur → FMA-Konzept steht in `scripts/build-bodyparts3d-glb.ts`. Die Lunge besteht dort nur aus Bronchial-/Gefäßbaum (kein Lungengewebe).
-  Strukturen ohne Platzhalter (nur im Modell, z. B. Rippen, Hand-/Fußknochen (je Wurzel/Mittel/Glieder), Leber, Gehirn) stehen in `src/data/structuresModelOnly.ts`. Muskeln (21 große Gruppen wie Deltamuskel, Quadrizeps, Rückenstrecker) haben `exploreOnly: true`: im Erkunden-Modus anfangs ausgeblendet (sie verdecken sonst alles), nicht im Quiz/Lernfortschritt (`quizStructures` in `structures.ts`); Quelle `source: 'isa'` in `MAPPING`. Das GLB ist unkomprimiert ca. 51 MB (komprimiert ca. 10 MB; 55 Strukturen; Hand und Fuß sind in je drei Gruppen mit Knochen beider Seiten geteilt).
+  Strukturen ohne Platzhalter (nur im Modell, z. B. Rippen, Hand-/Fußknochen (je Wurzel/Mittel/Glieder), Leber, Gehirn) stehen in `src/data/structuresModelOnly.ts`. Muskeln (21 große Gruppen wie Deltamuskel, Quadrizeps, Rückenstrecker) haben `exploreOnly: true`: im Erkunden-Modus anfangs ausgeblendet (sie verdecken sonst alles), nicht im Körper-Quiz (`quizStructures` in `structures.ts`), aber im Muskel-Quiz; Quelle `source: 'isa'` in `MAPPING`. Das GLB ist unkomprimiert ca. 51 MB (komprimiert ca. 10 MB; 55 Strukturen; Hand und Fuß sind in je drei Gruppen mit Knochen beider Seiten geteilt).
 - Fallback/Test: `placeholder-body.glb` (`npm run models:placeholder`).
 
 ## Hervorhebung in der 3D-Szene
@@ -66,6 +66,7 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 - `npm run models:compress` – GLB mit Meshopt komprimieren (36 MB → 7 MB); danach jedes Mal nach dem Neubau ausführen. drei/drei-drei dekodieren Meshopt automatisch.
 
 ## Roadmap
+0b. ✅ Muskel-Quiz: Bereich „Körper“/„Muskeln“ im Quiz-Panel (`QuizScope`, `getQuizStructures` in `data/quizScope.ts`); im Muskel-Quiz zeigt die Szene nur das Muskelsystem (alle 23 Muskeln), ohne Schwierigkeitsstufen
 0. ✅ Muskelmodelle: 21 Muskelgruppen aus BodyParts3D (isa-Satz), anfangs ausgeblendet; über Systemebene „Muskel“ → „Nur“ sichtbar
 1. ✅ Grundgerüst: 3D-Szene, Kamera-Steuerung, anklickbares Platzhaltermodell mit Infopanel
 2. ✅ GLB-Ladestrecke mit Platzhalter-Fallback, Strukturen ein-/ausblenden, Suche

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { DIFFICULTY_LABELS, filterByDifficulty } from '../../data/difficulty'
-import { getStructure, structures } from '../../data/structures'
+import { DIFFICULTY_LABELS } from '../../data/difficulty'
+import { SCOPE_LABELS, getQuizStructures } from '../../data/quizScope'
+import { getStructure } from '../../data/structures'
 import type { QuizController } from '../../state/useQuiz'
-import type { Difficulty, QuizQuestion } from '../../types/quiz'
+import type { Difficulty, QuizQuestion, QuizScope } from '../../types/quiz'
 
 interface QuizPanelProps {
   quiz: QuizController
@@ -18,7 +19,8 @@ export function QuizPanel(props: QuizPanelProps) {
   const { quiz, weights, practiceWeak, onPracticeWeakChange } = props
   useQuizKeyboard(quiz)
   const [difficulty, setDifficulty] = useState<Difficulty>(3)
-  const startQuiz = () => quiz.start(practiceWeak && weights ? weights : undefined, difficulty)
+  const [scope, setScope] = useState<QuizScope>('body')
+  const startQuiz = () => quiz.start(practiceWeak && weights ? weights : undefined, difficulty, scope)
 
   if (quiz.status === 'idle') {
     return (
@@ -35,6 +37,16 @@ export function QuizPanel(props: QuizPanelProps) {
           </li>
         </ul>
         <fieldset className="quiz-difficulty">
+          <legend>Bereich</legend>
+          {(['body', 'muscles'] as const).map((value) => (
+            <label key={value}>
+              <input type="radio" name="scope" checked={scope === value} onChange={() => setScope(value)} />{' '}
+              <strong>{SCOPE_LABELS[value].name}</strong> – {SCOPE_LABELS[value].hint}
+            </label>
+          ))}
+        </fieldset>
+        {scope === 'body' && (
+        <fieldset className="quiz-difficulty">
           <legend>Schwierigkeit</legend>
           {([1, 2, 3] as const).map((level) => (
             <label key={level}>
@@ -45,10 +57,11 @@ export function QuizPanel(props: QuizPanelProps) {
                 onChange={() => setDifficulty(level)}
               />{' '}
               <strong>{DIFFICULTY_LABELS[level].name}</strong> – {DIFFICULTY_LABELS[level].hint} (
-              {filterByDifficulty(structures, level).length} Strukturen)
+              {getQuizStructures('body', level).length} Strukturen)
             </label>
           ))}
         </fieldset>
+        )}
         {weights && (
           <label className="quiz-panel__option">
             <input

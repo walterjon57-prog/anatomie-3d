@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { quizStructures as structures } from '../../data/structures'
+import { structures } from '../../data/structures'
 import { fetchAnswerRecords } from '../../services/progress'
 import type { AnswerRecord, Tally } from '../../types/progress'
 import { computeProgressStats } from '../../utils/progress'

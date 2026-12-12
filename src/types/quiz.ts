@@ -5,6 +5,9 @@
 /** Schwierigkeitsstufe: 1 = Einsteiger, 2 = Fortgeschritten, 3 = Experte. */
 export type Difficulty = 1 | 2 | 3
 
+/** Welche Strukturen das Quiz abfragt: der Körper (ohne Muskeln) oder nur die Muskeln. */
+export type QuizScope = 'body' | 'muscles'
+
 export type QuestionKind = 'locate' | 'identify'
 
 export interface QuizQuestion {
