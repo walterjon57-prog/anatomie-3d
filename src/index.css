@@ -631,8 +631,19 @@ canvas {
   .app-header__hint {
     display: none;
   }
+  .app-header__brand {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  /* Fünf Reiter passen nicht neben den Titel: eigene Zeile, bei Bedarf seitlich wischbar. */
+  .mode-switch {
+    flex: 1 1 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
   .mode-switch button {
-    padding: 0.4rem 0.7rem;
+    padding: 0.4rem 0.6rem;
+    white-space: nowrap;
   }
   .auth__form {
     right: auto;
