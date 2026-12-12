@@ -1,15 +1,17 @@
 import { useEffect } from 'react'
-import { learningPaths } from '../../data/learningPaths'
+import { getPathStructures, learningPaths } from '../../data/learningPaths'
 import { getStructure } from '../../data/structures'
+import type { AnatomyStructure } from '../../types/anatomy'
 import type { PathController } from '../../state/usePath'
 
 interface PathPanelProps {
   paths: PathController
+  onQuiz: (structures: AnatomyStructure[]) => void
   onExit: () => void
 }
 
 /** Lernpfade: Auswahl einer geführten Tour, danach Schritt für Schritt durch die Strukturen. */
-export function PathPanel({ paths, onExit }: PathPanelProps) {
+export function PathPanel({ paths, onQuiz, onExit }: PathPanelProps) {
   const { path, step, index, completedIds, start, next, prev, goTo, reset } = paths
   usePathKeyboard(paths)
 
@@ -82,6 +84,11 @@ export function PathPanel({ paths, onExit }: PathPanelProps) {
         )}
       </div>
       <div className="quiz-panel__actions">
+        {last && (
+          <button type="button" className="btn" onClick={() => onQuiz(getPathStructures(path))}>
+            Pfad abfragen
+          </button>
+        )}
         <button type="button" className="btn" onClick={reset}>
           Anderer Pfad
         </button>

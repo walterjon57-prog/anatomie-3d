@@ -22,7 +22,7 @@ import { useFlashcards } from './state/useFlashcards'
 import { usePath } from './state/usePath'
 import { useQuiz } from './state/useQuiz'
 import { useTutor } from './state/useTutor'
-import type { PartHighlight } from './types/anatomy'
+import type { AnatomyStructure, PartHighlight } from './types/anatomy'
 import { computeDueWeights, computeReviewSchedule } from './utils/learning'
 import { CLIP_RANGE, type ClipAxis, type ExplodeScope } from './utils/sectionView'
 import { SectionControls } from './components/ui/SectionControls'
@@ -122,10 +122,16 @@ export default function App() {
     setMode(next)
   }
 
+  /** Nach einem Lernpfad: Quiz nur über dessen Strukturen. */
+  const quizPath = (list: AnatomyStructure[]) => {
+    changeMode('quiz')
+    quiz.startWith(list)
+  }
+
   const scene = useMemo(() => {
     if (mode === 'quiz') {
       // Im Quiz sind immer alle Strukturen sichtbar.
-      return { structures: getQuizStructures(quiz.scope), ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
+      return { structures: quiz.custom ?? getQuizStructures(quiz.scope), ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
     }
     const highlights = new Map<string, PartHighlight>()
     if (mode === 'paths') {
@@ -141,7 +147,7 @@ export default function App() {
     }
     if (explore.selectedId) highlights.set(explore.selectedId, 'selected')
     return { structures: explore.visibleStructures, highlights, dimOthers: explore.selectedId !== null }
-  }, [mode, paths.path, paths.step, cards.scope, cards.cardId, quiz.scope, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
+  }, [mode, paths.path, paths.step, cards.scope, cards.cardId, quiz.scope, quiz.custom, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
 
   const handleSelect = (id: string) => {
     if (mode === 'explore') explore.select(id)
@@ -262,7 +268,7 @@ export default function App() {
               onToggleIsolation={toggleIsolation}
             />
           ) : mode === 'paths' ? (
-            <PathPanel paths={paths} onExit={() => changeMode('explore')} />
+            <PathPanel paths={paths} onQuiz={quizPath} onExit={() => changeMode('explore')} />
           ) : mode === 'cards' ? (
             <FlashcardPanel cards={cards} onExit={() => changeMode('explore')} />
           ) : (
