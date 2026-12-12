@@ -1,4 +1,5 @@
 import type { AnatomyStructure, PrimitiveMesh } from '../types/anatomy'
+import { modelOnlyStructures } from './structuresModelOnly.ts'
 
 /** Wirbelsäule aus gestapelten Wirbelkörpern erzeugen. */
 function buildSpine(): PrimitiveMesh[] {
@@ -106,4 +107,5 @@ export const structures: AnatomyStructure[] = [
       { shape: 'torus', args: [0.38, 0.1, 16, 40], position: [0, 0.05, -0.12], rotation: [Math.PI / 2.4, 0, 0], scale: [1.25, 1, 1] },
     ],
   },
+  ...modelOnlyStructures,
 ]

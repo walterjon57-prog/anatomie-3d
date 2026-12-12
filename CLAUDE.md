@@ -45,6 +45,7 @@ public/models/          GLB-Modelle
 - Die Struktur-Farbe ersetzt die Materialien des Modells (für einheitliche Hervorhebung).
 - Lizenz beachten: Bei CC-BY-SA-Modellen `attribution` in `modelSource` setzen – sie wird in der Ansicht angezeigt.
 - Aktuell: `bodyparts3d.glb` (BodyParts3D, CC BY 4.0, Namensnennung steht in `modelSource`), erzeugt mit `npm run models:bodyparts3d -- <obj-ordner> <partof_element_parts.txt>`. Quelle: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html (partof_BP3D_4.0_obj_99.zip + partof_element_parts.txt). Zuordnung Struktur → FMA-Konzept steht in `scripts/build-bodyparts3d-glb.ts`. Die Lunge besteht dort nur aus Bronchial-/Gefäßbaum (kein Lungengewebe).
+  Strukturen ohne Platzhalter (nur im Modell, z. B. Rippen, Leber, Gehirn) stehen in `src/data/structuresModelOnly.ts`. Das GLB ist ca. 36 MB groß (28 Strukturen).
 - Fallback/Test: `placeholder-body.glb` (`npm run models:placeholder`).
 
 ## Hervorhebung in der 3D-Szene

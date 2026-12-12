@@ -13,7 +13,14 @@ export interface PrimitiveMesh {
   scale?: Vec3
 }
 
-export type AnatomySystem = 'Skelettsystem' | 'Herz-Kreislauf-System' | 'Atmungssystem' | 'Nervensystem'
+export type AnatomySystem =
+  | 'Skelettsystem'
+  | 'Muskelsystem'
+  | 'Herz-Kreislauf-System'
+  | 'Atmungssystem'
+  | 'Verdauungssystem'
+  | 'Harnsystem'
+  | 'Nervensystem'
 
 /** Eine anklickbare anatomische Struktur mit Lerninhalt. */
 export interface AnatomyStructure {

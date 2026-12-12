@@ -21,12 +21,35 @@ import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferG
 import { structures } from '../src/data/structures.ts'
 
 /** Zuordnung: Struktur-ID → FMA-Konzepte (Teile werden vereinigt) und auszuschließende Teile. */
-const MAPPING: Record<string, { fma: string[]; exclude?: string[] }> = {
+const MAPPING: Record<string, { fma: string[]; exclude?: string[]; excludeFma?: string[] }> = {
   cranium: { fma: ['FMA46565'] }, // Schädel
   columna: { fma: ['FMA13478'], exclude: ['FJ3393'] }, // Wirbelsäule ohne Kreuzbein (gehört zum Becken)
   cor: { fma: ['FMA7088'] }, // Herz
   pulmo: { fma: ['FMA7309', 'FMA7310'] }, // rechte + linke Lunge (in BodyParts3D: Bronchial- und Gefäßbaum)
   pelvis: { fma: ['FMA16580'] }, // knöchernes Becken
+  sternum: { fma: ['FMA7485'] }, // Brustbein
+  costae: { fma: ['FMA7480'], excludeFma: ['FMA7485'] }, // Brustkorb ohne Brustbein
+  clavicula: { fma: ['FMA13322', 'FMA13323'] },
+  scapula: { fma: ['FMA13395', 'FMA13396'] },
+  humerus: { fma: ['FMA23130', 'FMA23131'] },
+  radius: { fma: ['FMA23464', 'FMA23465'] },
+  ulna: { fma: ['FMA23467', 'FMA23468'] },
+  femur: { fma: ['FMA24474', 'FMA24475'] },
+  tibia: { fma: ['FMA24477', 'FMA24478'] },
+  fibula: { fma: ['FMA24480', 'FMA24481'] },
+  pectoralis_major: { fma: ['FMA13373', 'FMA13374'] },
+  diaphragma: { fma: ['FMA13295'] },
+  aorta: { fma: ['FMA3734'] },
+  trachea: { fma: ['FMA7394'] },
+  oesophagus: { fma: ['FMA7131'] },
+  gaster: { fma: ['FMA7148'] },
+  hepar: { fma: ['FMA7197'] },
+  pancreas: { fma: ['FMA7198'] },
+  intestinum_tenue: { fma: ['FMA7200'] },
+  intestinum_crassum: { fma: ['FMA7201'] },
+  ren: { fma: ['FMA7204', 'FMA7205'] },
+  vesica_urinaria: { fma: ['FMA15900'] },
+  cerebrum: { fma: ['FMA50801'] }, // Gehirn
 }
 
 /** Zielhöhe der Szene – passt zu den Platzhaltern (Fuß ≈ 0, Scheitel ≈ 3,5). */
@@ -71,8 +94,9 @@ const loader = new OBJLoader()
 
 /** Lädt alle OBJ-Teile einer Struktur und führt sie zu einer Geometrie zusammen. */
 function loadStructureGeometry(id: string): BufferGeometry {
-  const { fma, exclude = [] } = MAPPING[id]
-  const files = [...new Set(fma.flatMap((f) => partsByConcept.get(f) ?? []))].filter((f) => !exclude.includes(f))
+  const { fma, exclude = [], excludeFma = [] } = MAPPING[id]
+  const excluded = new Set([...exclude, ...excludeFma.flatMap((f) => partsByConcept.get(f) ?? [])])
+  const files = [...new Set(fma.flatMap((f) => partsByConcept.get(f) ?? []))].filter((f) => !excluded.has(f))
   if (files.length === 0) throw new Error(`Keine Teile für ${id} gefunden`)
 
   const geometries: BufferGeometry[] = []
