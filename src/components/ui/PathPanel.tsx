@@ -10,7 +10,7 @@ interface PathPanelProps {
 
 /** Lernpfade: Auswahl einer geführten Tour, danach Schritt für Schritt durch die Strukturen. */
 export function PathPanel({ paths, onExit }: PathPanelProps) {
-  const { path, step, index, start, next, prev, goTo, reset } = paths
+  const { path, step, index, completedIds, start, next, prev, goTo, reset } = paths
   usePathKeyboard(paths)
 
   if (!path || !step) {
@@ -19,11 +19,17 @@ export function PathPanel({ paths, onExit }: PathPanelProps) {
         <span className="info-panel__system">Lernmodus</span>
         <h2>Lernpfade</h2>
         <p>Geführte Touren durch zusammengehörige Strukturen: Die Kamera fährt von Schritt zu Schritt mit.</p>
+        <p className="path-list__count">
+          {learningPaths.filter((p) => completedIds.includes(p.id)).length} von {learningPaths.length} Pfaden abgeschlossen
+        </p>
         <ul className="path-list">
           {learningPaths.map((p) => (
             <li key={p.id}>
               <button type="button" className="btn path-list__item" onClick={() => start(p.id)}>
-                <strong>{p.title}</strong>
+                <strong>
+                  {p.title}
+                  {completedIds.includes(p.id) && <span className="path-list__done"> ✓ abgeschlossen</span>}
+                </strong>
                 <span>
                   {p.summary} ({p.steps.length} Schritte)
                 </span>

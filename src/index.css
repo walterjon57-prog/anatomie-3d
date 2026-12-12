@@ -1330,3 +1330,12 @@ canvas {
 .path-dots button.is-active {
   background: #60a5fa;
 }
+
+.path-list__done {
+  color: #3fa56b;
+  font-weight: 600;
+}
+.path-list__count {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
