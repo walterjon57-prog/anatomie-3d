@@ -18,6 +18,11 @@ interface CameraFocusProps {
   explode?: number
 }
 
+/** Auf schmalen Bildschirmen liegt das Panel als Karte am unteren Rand (siehe Breakpoint in index.css). */
+const MOBILE_QUERY = '(max-width: 720px)'
+/** Anteil der halben Bildhöhe, um den die Struktur nach oben rückt, damit sie nicht unter der Karte liegt. */
+const MOBILE_LIFT = 0.45
+
 const box = new Box3()
 const size = new Vector3()
 
@@ -47,6 +52,11 @@ export function CameraFocus({ focusId, refocusKey = 0, explode = 0 }: CameraFocu
     const fov = MathUtils.degToRad(camera.fov)
     // Etwas Rand lassen; nicht näher als minDistance heranfahren.
     const distance = Math.max((radius / Math.sin(fov / 2)) * 1.3, controls?.minDistance ?? 0)
+    if (window.matchMedia(MOBILE_QUERY).matches) {
+      // Ziel entlang der Kamera-„unten“-Richtung verschieben → Struktur erscheint weiter oben im Bild.
+      const down = new Vector3(0, -1, 0).applyQuaternion(camera.quaternion)
+      target.addScaledVector(down, Math.tan(fov / 2) * distance * MOBILE_LIFT)
+    }
     goal.current = { target, distance }
   }, [focusId, refocusKey, explode, scene, camera, controls])
 
