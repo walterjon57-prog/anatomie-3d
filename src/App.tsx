@@ -6,6 +6,7 @@ import { Header, type AppMode } from './components/ui/Header'
 import { InfoPanel } from './components/ui/InfoPanel'
 import { LoadingOverlay } from './components/ui/LoadingOverlay'
 import { ProgressDashboard } from './components/ui/ProgressDashboard'
+import { FlashcardPanel } from './components/ui/FlashcardPanel'
 import { QuizPanel } from './components/ui/QuizPanel'
 import { StructureSidebar } from './components/ui/StructureSidebar'
 import { TutorPanel } from './components/ui/TutorPanel'
@@ -15,6 +16,7 @@ import { structures } from './data/structures'
 import { fetchAnswerRecords, saveQuizAnswers } from './services/progress'
 import { useAnatomyState } from './state/useAnatomyState'
 import { useAuth } from './state/useAuth'
+import { useFlashcards } from './state/useFlashcards'
 import { useQuiz } from './state/useQuiz'
 import { useTutor } from './state/useTutor'
 import type { PartHighlight } from './types/anatomy'
@@ -28,6 +30,7 @@ export default function App() {
   const [requestedMode, setMode] = useState<AppMode>('explore')
   const explore = useAnatomyState()
   const quiz = useQuiz()
+  const cards = useFlashcards()
   const auth = useAuth()
   const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
@@ -105,6 +108,7 @@ export default function App() {
 
   const changeMode = (next: AppMode, weak = false, due = false) => {
     quiz.reset()
+    cards.reset()
     explore.exitIsolation()
     explore.select(null)
     setPracticeWeak(weak || due)
@@ -119,9 +123,14 @@ export default function App() {
       return { structures: getQuizStructures(quiz.scope), ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
     }
     const highlights = new Map<string, PartHighlight>()
+    if (mode === 'cards') {
+      // Karteikarten: nur der Bereich ist sichtbar, die aktuelle Karte hervorgehoben.
+      if (cards.cardId) highlights.set(cards.cardId, 'selected')
+      return { structures: getQuizStructures(cards.scope), highlights, dimOthers: cards.cardId !== null }
+    }
     if (explore.selectedId) highlights.set(explore.selectedId, 'selected')
     return { structures: explore.visibleStructures, highlights, dimOthers: explore.selectedId !== null }
-  }, [mode, quiz.scope, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
+  }, [mode, cards.scope, cards.cardId, quiz.scope, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
 
   const handleSelect = (id: string) => {
     if (mode === 'explore') explore.select(id)
@@ -167,7 +176,7 @@ export default function App() {
             highlights={scene.highlights}
             dimOthers={scene.dimOthers}
             onSelect={handleSelect}
-            focusId={mode === 'explore' ? explore.selectedId : null}
+            focusId={mode === 'explore' ? explore.selectedId : mode === 'cards' ? cards.cardId : null}
             onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
             showLabels={mode === 'explore' && showLabels}
             opacity={mode === 'explore' ? opacity : 1}
@@ -241,6 +250,8 @@ export default function App() {
               isolated={singleView}
               onToggleIsolation={toggleIsolation}
             />
+          ) : mode === 'cards' ? (
+            <FlashcardPanel cards={cards} onExit={() => changeMode('explore')} />
           ) : (
             <QuizPanel
               quiz={quiz}

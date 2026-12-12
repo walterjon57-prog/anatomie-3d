@@ -1,0 +1,44 @@
+import { useCallback, useState } from 'react'
+import { getQuizStructures } from '../data/quizScope'
+import type { Difficulty, QuizScope } from '../types/quiz'
+import { createSession, currentCard, isFinished, rateCurrent, type FlashcardSession } from '../utils/flashcards'
+
+/** Ablauf einer Karteikarten-Runde: starten, umdrehen, bewerten. Nichts davon wird gespeichert. */
+export function useFlashcards() {
+  const [session, setSession] = useState<FlashcardSession | null>(null)
+  const [scope, setScope] = useState<QuizScope>('body')
+  const [revealed, setRevealed] = useState(false)
+
+  const start = useCallback((nextScope: QuizScope, difficulty: Difficulty) => {
+    const ids = getQuizStructures(nextScope, difficulty).map((s) => s.id)
+    setScope(nextScope)
+    setRevealed(false)
+    setSession(createSession(ids))
+  }, [])
+
+  const reveal = useCallback(() => setRevealed(true), [])
+
+  const rate = useCallback((knew: boolean) => {
+    setSession((s) => (s ? rateCurrent(s, knew) : s))
+    setRevealed(false)
+  }, [])
+
+  const reset = useCallback(() => {
+    setSession(null)
+    setRevealed(false)
+  }, [])
+
+  return {
+    session,
+    scope,
+    revealed,
+    cardId: session ? currentCard(session) : null,
+    finished: session !== null && isFinished(session),
+    start,
+    reveal,
+    rate,
+    reset,
+  }
+}
+
+export type FlashcardController = ReturnType<typeof useFlashcards>
