@@ -81,7 +81,7 @@ export function AnatomyScene({
       {/* Maus: Drehen links · Zoomen Mausrad · Verschieben rechts. Touch: ein Finger dreht, zwei Finger zoomen/verschieben (OrbitControls-Standard). */}
       <OrbitControls makeDefault target={[0, 1.5, 0]} minDistance={1.5} maxDistance={10} enableDamping />
       <SectionClip section={section} />
-      <CameraFocus focusId={focusId} refocusKey={refocusKey} />
+      <CameraFocus focusId={focusId} refocusKey={refocusKey} explode={explode} />
       <LabelProjector ids={labelIds} elements={labelElements} enabled={showLabels} priorityId={focusId} />
     </Canvas>
     {showLabels && <StructureLabels structures={structures} register={registerLabel} selectedId={focusId} />}
