@@ -17,7 +17,8 @@ export function InfoPanel({ structure, onClose, onIsolate, onShowAll, hasHidden 
     return (
       <aside className="info-panel info-panel--empty">
         <h2>Struktur auswählen</h2>
-        <p>Klicke auf ein Objekt im 3D-Modell, um mehr darüber zu erfahren.</p>
+        <p>Klicke bzw. tippe auf ein Objekt im 3D-Modell, um mehr darüber zu erfahren.</p>
+        <p className="info-panel__touch-hint">Ein Finger dreht das Modell, zwei Finger zoomen und verschieben.</p>
       </aside>
     )
   }

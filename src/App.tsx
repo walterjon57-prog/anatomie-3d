@@ -29,6 +29,8 @@ export default function App() {
   const [progressVersion, setProgressVersion] = useState(0)
   const [showLabels, setShowLabels] = useState(false)
   const [opacity, setOpacity] = useState(1)
+  // Mobil: Seitenleiste als ausklappbare Schublade (auf großen Bildschirmen ohne Wirkung).
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   // Nach Abmeldung nicht im Fortschritt-Reiter hängen bleiben.
   const mode: AppMode = requestedMode === 'progress' && auth.user === null ? 'explore' : requestedMode
 
@@ -61,6 +63,7 @@ export default function App() {
     quiz.reset()
     explore.select(null)
     setPracticeWeak(weak)
+    setSidebarOpen(false)
     setMode(next)
   }
 
@@ -93,12 +96,19 @@ export default function App() {
             structures={structures}
             selectedId={explore.selectedId}
             hiddenIds={explore.hiddenIds}
-            onFocus={explore.focus}
+            open={sidebarOpen}
+            onFocus={(id) => {
+              explore.focus(id)
+              setSidebarOpen(false)
+            }}
             onToggleVisibility={explore.toggleVisibility}
             onSetSystemVisibility={explore.setSystemVisibility}
             onShowOnlySystem={explore.showOnlySystem}
             onShowAll={explore.showAll}
           />
+        )}
+        {mode === 'explore' && sidebarOpen && (
+          <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} aria-hidden="true" />
         )}
         {mode === 'progress' ? (
           <ProgressDashboard progressVersion={progressVersion} onStartQuiz={(weak) => changeMode('quiz', weak)} />
@@ -114,6 +124,16 @@ export default function App() {
             showLabels={mode === 'explore' && showLabels}
             opacity={mode === 'explore' ? opacity : 1}
           />
+          {mode === 'explore' && (
+            <button
+              type="button"
+              className="sidebar-toggle"
+              aria-expanded={sidebarOpen}
+              onClick={() => setSidebarOpen((v) => !v)}
+            >
+              ☰ Strukturen
+            </button>
+          )}
           {mode === 'explore' && (
             <button
               type="button"

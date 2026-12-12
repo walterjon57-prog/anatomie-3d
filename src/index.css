@@ -19,6 +19,25 @@ body,
 #root {
   margin: 0;
   height: 100%;
+  height: 100dvh; /* mobil: Adressleiste nicht mitrechnen */
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+canvas {
+  touch-action: none; /* Gesten gehen an die Kamerasteuerung, nicht an den Browser */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hint-touch,
+.sidebar-toggle,
+.sidebar-backdrop,
+.info-panel__touch-hint {
+  display: none;
 }
 
 .app {
@@ -598,14 +617,171 @@ body,
 }
 
 @media (max-width: 720px) {
+  .app-header {
+    padding: 0.5rem 0.75rem;
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+  }
+  .app-header h1 {
+    font-size: 1.05rem;
+  }
+  .app-header__brand {
+    gap: 0.75rem;
+  }
+  .app-header__hint {
+    display: none;
+  }
+  .mode-switch button {
+    padding: 0.4rem 0.7rem;
+  }
+  .auth__form {
+    right: auto;
+    left: 0;
+    width: min(18rem, calc(100vw - 1.5rem));
+  }
+
+  /* Seitenleiste wird zur Schublade über der 3D-Ansicht */
   .app-main {
-    flex-direction: column;
+    position: relative;
   }
   .sidebar {
-    width: 100%;
-    max-height: 35%;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    width: min(88vw, 340px);
+    border-right: 1px solid var(--border);
+    box-shadow: 0 0 30px rgb(0 0 0 / 0.5);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  .sidebar--open {
+    transform: none;
+    visibility: visible;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    background: rgb(0 0 0 / 0.5);
+  }
+  .sidebar-toggle {
+    display: block;
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .labels-toggle {
+    top: 0.5rem;
+    left: 9rem;
+    padding: 0.5rem 0.7rem;
+  }
+  .opacity-control {
+    top: 3.4rem;
+    left: 0.5rem;
+  }
+  .opacity-control input {
+    width: 7rem;
+  }
+
+  /* Info- und Quiz-Panel als Karte am unteren Rand */
+  .info-panel {
+    top: auto;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    max-height: 45%;
+    padding: 0.9rem 1rem;
+  }
+  .info-panel__touch-hint {
+    display: block;
+  }
+  .attribution {
+    display: none;
+  }
+
+  /* KI-Tutor: Knopf oben rechts, Chat als Karte am unteren Rand */
+  .tutor-toggle {
+    top: 0.5rem;
+    right: 0.5rem;
+    bottom: auto;
+    left: auto;
+  }
+  .tutor-panel {
+    z-index: 5;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    max-height: 60%;
+  }
+
+  .dash {
+    padding: 1rem;
+  }
+}
+
+/* Touchgeräte: größere Trefferflächen */
+@media (pointer: coarse) {
+  .hint-mouse {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
+  .sidebar__toggle {
+    padding: 0.7rem 0.4rem 0.7rem 0.6rem;
+  }
+  .sidebar__toggle input {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .sidebar__item {
+    padding: 0.65rem 0.4rem;
+  }
+  .sidebar__search input,
+  .tutor-panel__form input,
+  .auth__form input {
+    font-size: 16px; /* verhindert Zoomen beim Fokussieren (iOS) */
+  }
+  .sidebar__toolbar button,
+  .sidebar__group header button,
+  .layers__chip button {
+    min-height: 2.25rem;
+    padding-inline: 0.7rem;
+  }
+  .btn,
+  .info-panel__isolate,
+  .quiz-options button,
+  .tutor-toggle,
+  .labels-toggle {
+    min-height: 2.75rem;
+  }
+  .quiz-difficulty label,
+  .quiz-panel__option {
+    padding: 0.3rem 0;
+  }
+  .quiz-difficulty input,
+  .quiz-panel__option input {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .info-panel__close {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .opacity-control input {
+    height: 1.75rem;
   }
 }
 

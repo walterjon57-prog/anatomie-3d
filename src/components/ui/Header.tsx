@@ -39,10 +39,13 @@ export function Header({ mode, onModeChange, trailing, showProgress }: HeaderPro
         </div>
       </div>
       <p className="app-header__hint">
-        <span>Ziehen: drehen</span>
-        <span>Mausrad: zoomen</span>
-        <span>Rechtsklick + Ziehen: verschieben</span>
-        <span>Klick: Struktur auswählen</span>
+        <span className="hint-mouse">Ziehen: drehen</span>
+        <span className="hint-mouse">Mausrad: zoomen</span>
+        <span className="hint-mouse">Rechtsklick + Ziehen: verschieben</span>
+        <span className="hint-mouse">Klick: Struktur auswählen</span>
+        <span className="hint-touch">Ziehen: drehen</span>
+        <span className="hint-touch">Zwei Finger: zoomen und verschieben</span>
+        <span className="hint-touch">Tippen: Struktur auswählen</span>
       </p>
       {trailing}
     </header>

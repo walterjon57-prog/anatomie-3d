@@ -47,6 +47,7 @@ export function AnatomyScene({
     <>
     <Canvas
       shadows
+      dpr={[1, 2]}
       camera={{ position: [2.5, 2.2, 4.5], fov: 45 }}
       onPointerMissed={() => onBackgroundClick?.()}
     >
@@ -61,7 +62,7 @@ export function AnatomyScene({
         <ContactShadows position={[0, -0.25, 0]} opacity={0.5} scale={6} blur={2.5} far={4} />
       </group>
 
-      {/* Drehen: linke Maustaste · Zoomen: Mausrad · Verschieben: rechte Maustaste */}
+      {/* Maus: Drehen links · Zoomen Mausrad · Verschieben rechts. Touch: ein Finger dreht, zwei Finger zoomen/verschieben (OrbitControls-Standard). */}
       <OrbitControls makeDefault target={[0, 1.5, 0]} minDistance={1.5} maxDistance={10} enableDamping />
       <CameraFocus focusId={focusId} />
       <LabelProjector ids={labelIds} elements={labelElements} enabled={showLabels} priorityId={focusId} />

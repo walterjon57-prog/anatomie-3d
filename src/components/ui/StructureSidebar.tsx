@@ -11,6 +11,8 @@ interface StructureSidebarProps {
   onSetSystemVisibility: (system: AnatomySystem, visible: boolean) => void
   onShowOnlySystem: (system: AnatomySystem) => void
   onShowAll: () => void
+  /** Nur mobil relevant: Schublade geöffnet. */
+  open?: boolean
 }
 
 /** Seitenleiste: Suche und Ein-/Ausblenden der Strukturen, gruppiert nach System. */
@@ -23,6 +25,7 @@ export function StructureSidebar({
   onSetSystemVisibility,
   onShowOnlySystem,
   onShowAll,
+  open = false,
 }: StructureSidebarProps) {
   const [query, setQuery] = useState('')
 
@@ -46,7 +49,7 @@ export function StructureSidebar({
   }, [results])
 
   return (
-    <nav className="sidebar" aria-label="Strukturen">
+    <nav className={`sidebar${open ? ' sidebar--open' : ''}`} aria-label="Strukturen">
       <div className="sidebar__search">
         <input
           type="search"
