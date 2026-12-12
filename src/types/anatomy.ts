@@ -21,6 +21,7 @@ export type AnatomySystem =
   | 'Verdauungssystem'
   | 'Harnsystem'
   | 'Nervensystem'
+  | 'Gelenke und Bänder'
 
 /** Eine anklickbare anatomische Struktur mit Lerninhalt. */
 export interface AnatomyStructure {

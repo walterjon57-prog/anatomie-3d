@@ -16,6 +16,9 @@ const LEVEL_BY_ID: Record<string, Difficulty> = {
   // Stufe 3: kleine oder schwer zu unterscheidende Strukturen
   carpi_manus: 3, metacarpi: 3, phalanges_manus: 3, tarsi: 3, metatarsi: 3, phalanges_pedis: 3,
   clavicula: 3, scapula: 3, radius: 3, ulna: 3, fibula: 3, oesophagus: 3, diaphragma: 3,
+  arteriae_coronariae: 3, arteria_subclavia: 3, arteriae_brachii: 3, arteriae_iliacae: 3, arteriae_membri_inferioris: 3,
+  venae_iliacae: 3, venae_colli: 3, vena_azygos: 3, truncus_encephali: 3, cartilagines_costales: 3,
+  retinaculum_flexorum: 3, ligamentum_plantare_longum: 3,
 }
 
 export function getDifficulty(id: string): Difficulty {

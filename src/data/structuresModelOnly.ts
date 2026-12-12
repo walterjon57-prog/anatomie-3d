@@ -792,17 +792,330 @@ const entries: ModelOnly[] = [
   // ── Nervensystem ───────────────────────────────────────────────
   {
     id: 'cerebrum',
-    name: 'Gehirn',
-    latinName: 'Encephalon',
+    name: 'Großhirn',
+    latinName: 'Cerebrum',
     system: 'Nervensystem',
     description:
-      'Das Gehirn ist die Steuerzentrale des Körpers. Es verarbeitet Sinneseindrücke, steuert Bewegungen und ist Sitz von Denken, Gedächtnis und Emotionen.',
+      'Das Großhirn ist der größte Teil des Gehirns und die Steuerzentrale des Körpers. Es verarbeitet Sinneseindrücke, steuert Bewegungen und ist Sitz von Denken, Gedächtnis und Emotionen.',
     facts: [
-      'Wiegt beim Erwachsenen etwa 1,3–1,5 kg.',
-      'Gliedert sich in Großhirn, Zwischenhirn, Hirnstamm und Kleinhirn.',
+      'Das gesamte Gehirn wiegt beim Erwachsenen etwa 1,3–1,5 kg und besteht aus Großhirn, Zwischenhirn, Hirnstamm und Kleinhirn.',
+      'Zwei Hemisphären, getrennt durch die Längsspalte, sind über den Balken (Corpus callosum) verbunden.',
       'Verbraucht rund 20 % des Sauerstoffs des Körpers, obwohl es nur etwa 2 % der Körpermasse ausmacht.',
     ],
     color: '#d8a5b3',
+  },
+  // ── Gefäße ─────────────────────────────────────────────────────
+  {
+    id: 'vena_cava_superior',
+    name: 'Obere Hohlvene',
+    latinName: 'Vena cava superior',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die obere Hohlvene sammelt das sauerstoffarme Blut aus Kopf, Hals, Armen und oberem Brustkorb und führt es in den rechten Vorhof des Herzens.',
+    facts: [
+      'Entsteht hinter der ersten Rippe aus dem Zusammenfluss der beiden Vv. brachiocephalicae.',
+      'Ist nur etwa 7 cm lang und besitzt keine Venenklappen.',
+      'Die V. azygos mündet kurz vor dem Herzen von hinten in sie ein.',
+    ],
+    color: '#3b6ea8',
+  },
+  {
+    id: 'vena_cava_inferior',
+    name: 'Untere Hohlvene',
+    latinName: 'Vena cava inferior',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die untere Hohlvene ist die größte Vene des Körpers. Sie führt das Blut aus Beinen, Becken und Bauchorganen zum rechten Vorhof.',
+    facts: [
+      'Entsteht auf Höhe des 5. Lendenwirbels aus den beiden Vv. iliacae communes.',
+      'Zieht rechts der Wirbelsäule nach oben, durch eine Furche der Leber und das Zwerchfell.',
+      'Das Blut aus dem Magen-Darm-Trakt erreicht sie erst nach der Leberpassage über die Lebervenen.',
+    ],
+    color: '#2f5f99',
+  },
+  {
+    id: 'truncus_pulmonalis',
+    name: 'Lungenschlagader-Stamm',
+    latinName: 'Truncus pulmonalis',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Der Truncus pulmonalis entspringt der rechten Herzkammer und teilt sich in die rechte und linke Lungenarterie. Er bringt sauerstoffarmes Blut zur Lunge.',
+    facts: [
+      'Die Pulmonalarterien sind die einzigen Arterien, die sauerstoffarmes Blut führen.',
+      'Am Abgang aus der Kammer sitzt die Pulmonalklappe.',
+      'Beim Ungeborenen verbindet der Ductus arteriosus Botalli ihn mit der Aorta und umgeht die Lunge.',
+    ],
+    color: '#5a7fb5',
+  },
+  {
+    id: 'arteriae_coronariae',
+    name: 'Herzkranzarterien',
+    latinName: 'Arteriae coronariae',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die rechte und linke Herzkranzarterie entspringen direkt oberhalb der Aortenklappe und versorgen den Herzmuskel selbst mit Blut.',
+    facts: [
+      'Die linke Koronararterie teilt sich in den R. interventricularis anterior (RIVA) und den R. circumflexus.',
+      'Die rechte Koronararterie versorgt vor allem die rechte Kammer und die Hinterwand.',
+      'Ein Verschluss führt zum Herzinfarkt; Verengungen nennt man koronare Herzkrankheit (KHK).',
+    ],
+    color: '#d1495b',
+  },
+  {
+    id: 'arteria_carotis_communis',
+    name: 'Halsschlagader',
+    latinName: 'Arteria carotis communis',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die gemeinsame Halsschlagader versorgt Kopf und Hals. Sie teilt sich in die innere Halsschlagader (Gehirn, Auge) und die äußere Halsschlagader (Gesicht, Hals).',
+    facts: [
+      'Rechts entspringt sie dem Truncus brachiocephalicus, links direkt dem Aortenbogen.',
+      'Am Hals ist ihr Puls seitlich des Kehlkopfs tastbar.',
+      'An der Teilungsstelle liegt der Karotissinus, ein Druckfühler für die Blutdruckregulation.',
+    ],
+    color: '#c0392b',
+  },
+  {
+    id: 'arteria_subclavia',
+    name: 'Schlüsselbeinarterie',
+    latinName: 'Arteria subclavia',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die Schlüsselbeinarterie zieht unter dem Schlüsselbein zum Arm. Von ihr gehen auch Äste zu Gehirn, Hals und Brustwand ab.',
+    facts: [
+      'Aus ihr entspringt die A. vertebralis, die zusammen mit der A. carotis interna das Gehirn versorgt.',
+      'Setzt sich in der Achselhöhle als A. axillaris und am Oberarm als A. brachialis fort.',
+      'Ihr Ast A. thoracica interna dient bei Bypass-Operationen als Gefäßersatz.',
+    ],
+    color: '#b83a2e',
+  },
+  {
+    id: 'arteriae_brachii',
+    name: 'Armarterien',
+    latinName: 'Arteria brachialis, radialis et ulnaris',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die A. brachialis versorgt den Oberarm und teilt sich in der Ellenbeuge in die A. radialis (Speichenseite) und die A. ulnaris (Ellenseite) für Unterarm und Hand.',
+    facts: [
+      'Der Puls der A. radialis wird am Handgelenk auf der Daumenseite getastet.',
+      'Der Blutdruck wird meist über der A. brachialis in der Ellenbeuge gemessen.',
+      'Beide Unterarmarterien verbinden sich in der Hand zu den arteriellen Handbögen.',
+    ],
+    color: '#cf4b3d',
+  },
+  {
+    id: 'arteriae_iliacae',
+    name: 'Beckenarterien',
+    latinName: 'Arteriae iliacae',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die Aorta teilt sich in die beiden Aa. iliacae communes. Jede gabelt sich in die A. iliaca interna (Beckenorgane) und die A. iliaca externa (Bein).',
+    facts: [
+      'Die Aortengabel (Bifurcatio aortae) liegt auf Höhe des 4. Lendenwirbels.',
+      'Die A. iliaca externa wird unter dem Leistenband zur A. femoralis.',
+      'Die A. iliaca interna versorgt Beckenorgane, Gesäß- und Beckenwandmuskulatur.',
+    ],
+    color: '#a93226',
+  },
+  {
+    id: 'arteriae_membri_inferioris',
+    name: 'Beinarterien',
+    latinName: 'Arteria femoralis, poplitea et tibiales',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die A. femoralis versorgt den Oberschenkel, wird in der Kniekehle zur A. poplitea und teilt sich dann in die vordere und hintere Schienbeinarterie für Unterschenkel und Fuß.',
+    facts: [
+      'Der Puls der A. femoralis ist in der Leiste tastbar.',
+      'Die A. tibialis posterior ist hinter dem Innenknöchel, die A. dorsalis pedis auf dem Fußrücken tastbar.',
+      'Verengungen der Beinarterien verursachen die „Schaufensterkrankheit“ (pAVK).',
+    ],
+    color: '#d35447',
+  },
+  {
+    id: 'venae_iliacae',
+    name: 'Beckenvenen',
+    latinName: 'Venae iliacae',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die Beckenvenen sammeln das Blut aus Bein und Becken. Die V. iliaca externa und interna vereinigen sich zur V. iliaca communis; beide Seiten bilden die untere Hohlvene.',
+    facts: [
+      'Die linke V. iliaca communis wird von der rechten A. iliaca communis überkreuzt – dort entstehen häufiger Beinvenenthrombosen.',
+      'Die V. iliaca externa setzt sich im Bein als V. femoralis fort.',
+      'Die Venen laufen jeweils parallel zu den gleichnamigen Arterien.',
+    ],
+    color: '#3f79b8',
+  },
+  {
+    id: 'venae_colli',
+    name: 'Halsvenen',
+    latinName: 'Venae jugulares et brachiocephalicae',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die V. jugularis interna führt das Blut aus Gehirn und Hals ab. Zusammen mit der V. subclavia bildet sie jeweils die V. brachiocephalica; beide vereinen sich zur oberen Hohlvene.',
+    facts: [
+      'Der Zusammenfluss von V. jugularis interna und V. subclavia heißt Venenwinkel.',
+      'Hier mündet auch der Ductus thoracicus als Hauptlymphgang ein.',
+      'Die V. jugularis interna wird oft für zentrale Venenkatheter punktiert.',
+    ],
+    color: '#4a86c5',
+  },
+  {
+    id: 'vena_portae',
+    name: 'Pfortader',
+    latinName: 'Vena portae hepatis',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die Pfortader führt nährstoffreiches Blut aus Magen, Darm, Milz und Bauchspeicheldrüse zur Leber, wo es verstoffwechselt und entgiftet wird.',
+    facts: [
+      'Entsteht hinter dem Pankreaskopf aus V. mesenterica superior und V. splenica.',
+      'Liefert etwa 75 % des Blutzuflusses der Leber.',
+      'Bei Leberzirrhose staut sich das Blut zurück (portale Hypertonie), es entstehen z. B. Ösophagusvarizen.',
+    ],
+    color: '#6b5fa5',
+  },
+  {
+    id: 'vena_azygos',
+    name: 'Azygosvene',
+    latinName: 'Vena azygos et hemiazygos',
+    system: 'Herz-Kreislauf-System',
+    description:
+      'Die V. azygos (rechts) und die V. hemiazygos (links) verlaufen neben der Brustwirbelsäule. Sie sammeln das Blut der Brustwand und münden in die obere Hohlvene.',
+    facts: [
+      'Azygos bedeutet „unpaarig“ – die V. azygos hat auf der rechten Seite keine Entsprechung.',
+      'Sie verbindet obere und untere Hohlvene und dient als Umgehungskreislauf (kavokavale Anastomose).',
+      'Die Venen der Brustwand nehmen die Interkostalvenen auf.',
+    ],
+    color: '#34699f',
+  },
+  // ── Nervensystem ───────────────────────────────────────────────
+  {
+    id: 'medulla_spinalis',
+    name: 'Rückenmark',
+    latinName: 'Medulla spinalis',
+    system: 'Nervensystem',
+    description:
+      'Das Rückenmark verläuft geschützt im Wirbelkanal. Es leitet Signale zwischen Gehirn und Körper und steuert einfache Reflexe selbstständig.',
+    facts: [
+      'Ist beim Erwachsenen etwa 40–45 cm lang und endet auf Höhe des 1.–2. Lendenwirbels (Conus medullaris).',
+      'Aus ihm treten 31 Spinalnervenpaare aus.',
+      'Darunter liegt die Cauda equina („Pferdeschweif“), ein Bündel der Nervenwurzeln.',
+    ],
+    color: '#f2d15c',
+  },
+  {
+    id: 'cerebellum',
+    name: 'Kleinhirn',
+    latinName: 'Cerebellum',
+    system: 'Nervensystem',
+    description:
+      'Das Kleinhirn liegt unter dem Großhirn in der hinteren Schädelgrube. Es koordiniert Bewegungen, hält das Gleichgewicht und steuert die Körperhaltung.',
+    facts: [
+      'Enthält mehr als die Hälfte aller Nervenzellen des Gehirns.',
+      'Schädigungen führen zu unsicherem Gang, Zittern bei Zielbewegungen und Gleichgewichtsstörungen (Ataxie).',
+      'Besteht aus zwei Hemisphären und dem mittleren Wurm (Vermis).',
+    ],
+    color: '#c98fa0',
+  },
+  {
+    id: 'truncus_encephali',
+    name: 'Hirnstamm',
+    latinName: 'Truncus encephali',
+    system: 'Nervensystem',
+    description:
+      'Der Hirnstamm verbindet Großhirn und Rückenmark. Er besteht aus Mittelhirn, Brücke und verlängertem Mark und steuert lebenswichtige Funktionen.',
+    facts: [
+      'Regelt Atmung, Herz-Kreislauf-Funktion und Bewusstsein.',
+      'Hier entspringen die meisten der zwölf Hirnnerven.',
+      'Bei Ausfall aller Hirnstammfunktionen (Hirntod) ist ein Weiterleben ohne Maschinen nicht möglich.',
+    ],
+    color: '#b87d8f',
+  },
+  // ── Gelenke und Bänder ─────────────────────────────────────────
+  {
+    id: 'disci_intervertebrales',
+    name: 'Bandscheiben',
+    latinName: 'Disci intervertebrales',
+    system: 'Gelenke und Bänder',
+    description:
+      'Die Bandscheiben liegen als elastische Puffer zwischen den Wirbelkörpern. Sie dämpfen Stöße und ermöglichen Beweglichkeit der Wirbelsäule.',
+    facts: [
+      'Aufbau: äußerer Faserring (Anulus fibrosus) und innerer Gallertkern (Nucleus pulposus).',
+      'Ein Bandscheibenvorfall tritt am häufigsten im unteren Lendenbereich auf.',
+      'Bandscheiben haben keine eigenen Blutgefäße und werden über Diffusion ernährt.',
+    ],
+    color: '#6fb1c9',
+  },
+  {
+    id: 'cartilagines_costales',
+    name: 'Rippenknorpel',
+    latinName: 'Cartilagines costales',
+    system: 'Gelenke und Bänder',
+    description:
+      'Die Rippenknorpel verlängern die Rippen nach vorn zum Brustbein. Sie machen den Brustkorb elastisch, sodass er sich beim Atmen heben und senken kann.',
+    facts: [
+      'Rippen 1–7 setzen mit eigenem Knorpel direkt am Brustbein an.',
+      'Die Knorpel der Rippen 8–10 vereinigen sich zum Rippenbogen (Arcus costalis).',
+      'Mit dem Alter verkalken sie und der Brustkorb wird starrer.',
+    ],
+    color: '#8fd0c4',
+  },
+  {
+    id: 'patella',
+    name: 'Kniescheibe',
+    latinName: 'Patella',
+    system: 'Skelettsystem',
+    description:
+      'Die Kniescheibe ist ein in die Quadrizepssehne eingelagerter Knochen. Sie schützt das Kniegelenk von vorn und verbessert die Hebelwirkung der Oberschenkelstreckmuskeln.',
+    facts: [
+      'Größtes Sesambein des Körpers.',
+      'Gleitet in einer Rinne am Oberschenkelknochen (Facies patellaris).',
+      'Die Sehne unterhalb der Kniescheibe heißt Lig. patellae; hier wird der Patellarsehnenreflex ausgelöst.',
+    ],
+    color: '#eadfca',
+  },
+  {
+    id: 'retinaculum_flexorum',
+    name: 'Retinaculum flexorum',
+    latinName: 'Retinaculum musculorum flexorum',
+    system: 'Gelenke und Bänder',
+    description:
+      'Das Retinaculum flexorum ist ein straffes Halteband an der Handgelenksbeugeseite. Es überspannt die Handwurzelknochen und bildet das Dach des Karpaltunnels.',
+    facts: [
+      'Durch den Karpaltunnel ziehen der N. medianus und neun Beugesehnen.',
+      'Zu viel Druck im Tunnel verursacht das Karpaltunnelsyndrom (Kribbeln in Daumen, Zeige- und Mittelfinger).',
+      'Bei der operativen Entlastung wird das Band durchtrennt.',
+    ],
+    color: '#f0d9a3',
+  },
+  {
+    id: 'ligamentum_plantare_longum',
+    name: 'Langes Sohlenband',
+    latinName: 'Ligamentum plantare longum',
+    system: 'Gelenke und Bänder',
+    description:
+      'Das lange Sohlenband zieht an der Fußsohle vom Fersenbein zu den Mittelfußknochen. Es spannt das Längsgewölbe des Fußes und stützt es.',
+    facts: [
+      'Ist eines der längsten Bänder des Fußes.',
+      'Zusammen mit der Plantaraponeurose verhindert es das Abflachen des Fußgewölbes.',
+      'Überdehnung trägt zum Knick-Senkfuß bei.',
+    ],
+    color: '#f2c879',
+  },
+  // ── Lungengewebe ───────────────────────────────────────────────
+  {
+    id: 'pulmo_gewebe',
+    name: 'Lungengewebe (vereinfacht)',
+    latinName: 'Parenchyma pulmonis',
+    system: 'Atmungssystem',
+    description:
+      'Das Lungengewebe füllt die beiden Brustkorbhälften aus. Das Modell ist eine vereinfachte Hülle um den Bronchial- und Gefäßbaum – das Quelldatenset enthält kein echtes Lungengewebe, die Form (z. B. Herzbucht, Lappenspalten) ist deshalb nicht genau.',
+    facts: [
+      'Die rechte Lunge hat drei Lappen (Ober-, Mittel-, Unterlappen), die linke zwei (Ober-, Unterlappen).',
+      'Die Lunge ist vom Lungenfell (Pleura visceralis) überzogen, das im Pleuraspalt gleitet.',
+      'Die linke Lunge hat eine Aussparung für das Herz (Incisura cardiaca).',
+    ],
+    color: '#e8a8a8',
+    exploreOnly: true,
   },
 ]
 

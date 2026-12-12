@@ -18,24 +18,40 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { BufferGeometry, Box3, Group, Mesh, MeshStandardMaterial, Scene } from 'three'
+import { BufferGeometry, Box3, Group, IcosahedronGeometry, Mesh, MeshStandardMaterial, Scene, Vector3 } from 'three'
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js'
 import { structures } from '../src/data/structures.ts'
 
 /** Zuordnung: Struktur-ID → FMA-Konzepte (Teile werden vereinigt) und auszuschließende Teile. */
-const MAPPING: Record<
-  string,
-  { fma: string[]; exclude?: string[]; excludeFma?: string[]; source?: 'partof' | 'isa' }
-> = {
+interface Mapping {
+  fma: string[]
+  /** Zusätzlich alle Konzepte, deren englischer Name passt (z. B. alle Bandscheiben). */
+  namePattern?: RegExp
+  exclude?: string[]
+  excludeFma?: string[]
+  /** Teile aller Konzepte, deren Name passt, ausschließen (damit sich Strukturen nicht überlagern). */
+  excludeNamePattern?: RegExp
+  source?: 'partof' | 'isa'
+  /**
+   * Statt der Teile selbst die konvexe Hülle je Gruppe (Liste von FMA-Konzepten) verwenden –
+   * für Lungengewebe, das BodyParts3D nicht enthält (nur Bronchial-/Gefäßbaum).
+   */
+  hullGroups?: string[][]
+  /** Faktor, um den die Hülle vom Schwerpunkt aus aufgeweitet wird (Baumspitzen liegen knapp unter der Pleura). */
+  hullScale?: number
+}
+
+const MAPPING: Record<string, Mapping> = {
   cranium: { fma: ['FMA46565'] }, // Schädel
-  columna: { fma: ['FMA13478'], exclude: ['FJ3393'] }, // Wirbelsäule ohne Kreuzbein (gehört zum Becken)
+  columna: { fma: ['FMA13478'], exclude: ['FJ3393'], excludeNamePattern: /^intervertebral disk/ }, // Wirbelsäule ohne Kreuzbein (gehört zum Becken) und ohne Bandscheiben
   cor: { fma: ['FMA7088'] }, // Herz
   pulmo: { fma: ['FMA7309', 'FMA7310'] }, // rechte + linke Lunge (in BodyParts3D: Bronchial- und Gefäßbaum)
   pelvis: { fma: ['FMA16580'] }, // knöchernes Becken
   sternum: { fma: ['FMA7485'] }, // Brustbein
-  costae: { fma: ['FMA7480'], excludeFma: ['FMA7485'] }, // Brustkorb ohne Brustbein
+  costae: { fma: ['FMA7480'], excludeFma: ['FMA7485'], excludeNamePattern: /costal cartilage$/ }, // Brustkorb ohne Brustbein und ohne Rippenknorpel
   clavicula: { fma: ['FMA13322', 'FMA13323'] },
   scapula: { fma: ['FMA13395', 'FMA13396'] },
   humerus: { fma: ['FMA23130', 'FMA23131'] },
@@ -56,7 +72,43 @@ const MAPPING: Record<
   intestinum_crassum: { fma: ['FMA7201'] },
   ren: { fma: ['FMA7204', 'FMA7205'] },
   vesica_urinaria: { fma: ['FMA15900'] },
-  cerebrum: { fma: ['FMA50801'] }, // Gehirn
+  cerebrum: { fma: ['FMA50801'], excludeFma: ['FMA67944', 'FMA79876'] }, // Großhirn (Gehirn ohne Kleinhirn und Hirnstamm)
+  // ── Gefäße (jede Datei gehört nur zu einer Struktur: Überschneidungen werden ausgeschlossen) ──
+  vena_cava_superior: { fma: ['FMA4720'] },
+  vena_cava_inferior: { fma: ['FMA10951'] },
+  truncus_pulmonalis: { fma: ['FMA8612'] },
+  arteriae_coronariae: { fma: ['FMA50039', 'FMA50040'] },
+  arteria_carotis_communis: { fma: ['FMA3941', 'FMA4058'] }, // inkl. A. carotis interna
+  arteria_subclavia: {
+    fma: ['FMA3953', 'FMA4694'],
+    excludeFma: ['FMA22691', 'FMA22692', 'FMA22733', 'FMA22734', 'FMA22797', 'FMA22798', 'FMA22696', 'FMA22697'],
+  },
+  arteriae_brachii: {
+    fma: ['FMA22691', 'FMA22692', 'FMA22733', 'FMA22734', 'FMA22797', 'FMA22798', 'FMA22696', 'FMA22697'],
+  },
+  arteriae_iliacae: {
+    fma: ['FMA14765', 'FMA14766', 'FMA18806', 'FMA18807', 'FMA18809', 'FMA18810'],
+    excludeFma: ['FMA70249', 'FMA70250', 'FMA20796', 'FMA20797', 'FMA77380', 'FMA77381', 'FMA43896', 'FMA43897', 'FMA43898', 'FMA43899'],
+  },
+  arteriae_membri_inferioris: {
+    fma: ['FMA70249', 'FMA70250', 'FMA20796', 'FMA20797', 'FMA77380', 'FMA77381', 'FMA43896', 'FMA43897', 'FMA43898', 'FMA43899'],
+  },
+  venae_iliacae: { fma: ['FMA21387', 'FMA21388', 'FMA18885', 'FMA18886', 'FMA18887', 'FMA18888'] },
+  venae_colli: { fma: ['FMA4751', 'FMA4761', 'FMA4754', 'FMA4762', 'FMA4755', 'FMA4763'] }, // Vv. brachiocephalicae, jugulares internae, subclaviae
+  vena_portae: { fma: ['FMA45628'] },
+  vena_azygos: { fma: ['FMA4838', 'FMA4944'] },
+  // ── Nervensystem ──
+  medulla_spinalis: { fma: ['FMA7647'] },
+  cerebellum: { fma: ['FMA67944'] },
+  truncus_encephali: { fma: ['FMA79876'] },
+  // ── Gelenke und Bänder (BodyParts3D enthält nur wenige Bänder und keine Gelenkkapseln) ──
+  disci_intervertebrales: { fma: [], namePattern: /^intervertebral disk/ },
+  cartilagines_costales: { fma: [], namePattern: /costal cartilage$/ },
+  patella: { fma: ['FMA24486', 'FMA24487'] },
+  retinaculum_flexorum: { fma: ['FMA40120', 'FMA40121'] },
+  ligamentum_plantare_longum: { source: 'isa', fma: ['FMA44249', 'FMA44250'] },
+  // Lungengewebe: vereinfachte Hülle um den Bronchial-/Gefäßbaum jeder Seite
+  pulmo_gewebe: { fma: [], hullGroups: [['FMA7309'], ['FMA7310']], hullScale: 1.06 },
   // ── Muskeln (isa-Satz; die Konzepte enthalten jeweils beide Körperseiten) ──
   deltoideus: { source: 'isa', fma: ['FMA34676'] },
   trapezius: { source: 'isa', fma: ['FMA32529'] },
@@ -163,18 +215,22 @@ interface Source {
   dir: string
   /** FMA-ID → Liste der Teil-Dateien */
   partsByConcept: Map<string, string[]>
+  /** FMA-ID → englischer Name */
+  names: Map<string, string>
 }
 
 function readSource(dir: string, partsPath: string): Source {
   const partsByConcept = new Map<string, string[]>()
+  const names = new Map<string, string>()
   for (const line of readFileSync(partsPath, 'utf8').split(/\r?\n/).slice(1)) {
-    const [concept, , file] = line.split('\t')
+    const [concept, name, file] = line.split('\t')
     if (!concept || !file) continue
+    names.set(concept, name)
     const list = partsByConcept.get(concept) ?? []
     list.push(file.trim())
     partsByConcept.set(concept, list)
   }
-  return { dir, partsByConcept }
+  return { dir, partsByConcept, names }
 }
 
 const sources: Record<'partof' | 'isa', Source | null> = {
@@ -184,14 +240,18 @@ const sources: Record<'partof' | 'isa', Source | null> = {
 
 const loader = new OBJLoader()
 
-/** Lädt alle OBJ-Teile einer Struktur und führt sie zu einer Geometrie zusammen. */
-function loadStructureGeometry(id: string, source: Source): BufferGeometry {
-  const { fma, exclude = [], excludeFma = [] } = MAPPING[id]
-  const { dir, partsByConcept } = source
-  const excluded = new Set([...exclude, ...excludeFma.flatMap((f) => partsByConcept.get(f) ?? [])])
-  const files = [...new Set(fma.flatMap((f) => partsByConcept.get(f) ?? []))].filter((f) => !excluded.has(f))
-  if (files.length === 0) throw new Error(`Keine Teile für ${id} gefunden`)
+/** Alle Konzepte, deren Name zum Muster passt. */
+function conceptsByName(source: Source, pattern: RegExp): string[] {
+  return [...source.names].filter(([, name]) => pattern.test(name)).map(([concept]) => concept)
+}
 
+/** Dateien einer Konzeptliste (ohne Duplikate). */
+function filesOf(source: Source, concepts: string[]): string[] {
+  return [...new Set(concepts.flatMap((f) => source.partsByConcept.get(f) ?? []))]
+}
+
+/** Liest OBJ-Dateien und führt sie zu einer Geometrie (ohne Normalen/UVs) zusammen. */
+function loadMerged(dir: string, files: string[]): BufferGeometry {
   const geometries: BufferGeometry[] = []
   for (const file of files) {
     const obj = loader.parse(readFileSync(join(dir, `${file}.obj`), 'utf8'))
@@ -203,11 +263,109 @@ function loadStructureGeometry(id: string, source: Source): BufferGeometry {
       geometries.push(g)
     })
   }
-  const merged = mergeGeometries(geometries, false)
+  return mergeGeometries(geometries, false)
+}
+
+/**
+ * Glatte Hülle um alle Eckpunkte: Die konvexe Hülle wird vom Schwerpunkt aus auf eine fein
+ * unterteilte Kugel projiziert, die Radien werden geglättet und um `scale` aufgeweitet.
+ */
+function convexHull(geometry: BufferGeometry, scale: number): BufferGeometry {
+  const position = geometry.getAttribute('position')
+  const points: Vector3[] = []
+  const center = new Vector3()
+  for (let i = 0; i < position.count; i++) {
+    const p = new Vector3().fromBufferAttribute(position, i)
+    points.push(p)
+    center.add(p)
+  }
+  center.divideScalar(points.length)
+
+  // Flächenebenen der Hülle: Normale n, Abstand h vom Schwerpunkt
+  const hull = new ConvexGeometry(points).toNonIndexed()
+  const hp = hull.getAttribute('position')
+  const planes: { n: Vector3; h: number }[] = []
+  const [a, b, c] = [new Vector3(), new Vector3(), new Vector3()]
+  for (let i = 0; i < hp.count; i += 3) {
+    a.fromBufferAttribute(hp, i)
+    b.fromBufferAttribute(hp, i + 1)
+    c.fromBufferAttribute(hp, i + 2)
+    const n = new Vector3().subVectors(b, a).cross(new Vector3().subVectors(c, a)).normalize()
+    planes.push({ n, h: n.dot(a.clone().sub(center)) })
+  }
+
+  // Feine Kugel, Radius je Richtung = Abstand zur Hülle
+  const sphere = mergeVertices(new IcosahedronGeometry(1, 24))
+  const sp = sphere.getAttribute('position')
+  const radius = new Float32Array(sp.count)
+  const dir = new Vector3()
+  for (let i = 0; i < sp.count; i++) {
+    dir.fromBufferAttribute(sp, i)
+    let r = Infinity
+    for (const { n, h } of planes) {
+      const d = n.dot(dir)
+      if (d > 1e-6) r = Math.min(r, h / d)
+    }
+    radius[i] = r
+  }
+
+  // Radien über die Nachbarn glätten (rundet Kanten der Hülle ab)
+  const index = sphere.getIndex()!
+  const neighbors: Set<number>[] = Array.from({ length: sp.count }, () => new Set<number>())
+  for (let i = 0; i < index.count; i += 3) {
+    const t = [index.getX(i), index.getX(i + 1), index.getX(i + 2)]
+    for (const u of t) for (const v of t) if (u !== v) neighbors[u].add(v)
+  }
+  let current = radius
+  for (let pass = 0; pass < 40; pass++) {
+    const next = new Float32Array(current.length)
+    for (let i = 0; i < current.length; i++) {
+      let sum = 0
+      for (const j of neighbors[i]) sum += current[j]
+      next[i] = 0.5 * current[i] + (0.5 * sum) / neighbors[i].size
+    }
+    current = next
+  }
+
+  const out = sphere.clone()
+  const op = out.getAttribute('position')
+  for (let i = 0; i < op.count; i++) {
+    dir.fromBufferAttribute(sp, i).multiplyScalar(current[i] * scale).add(center)
+    op.setXYZ(i, dir.x, dir.y, dir.z)
+  }
+  out.deleteAttribute('normal')
+  out.deleteAttribute('uv')
+  return out
+}
+
+/** Lädt alle OBJ-Teile einer Struktur und führt sie zu einer Geometrie zusammen. */
+function loadStructureGeometry(id: string, source: Source): BufferGeometry {
+  const { fma, namePattern, exclude = [], excludeFma = [], excludeNamePattern, hullGroups, hullScale = 1 } = MAPPING[id]
+  const excluded = new Set([
+    ...exclude,
+    ...filesOf(source, excludeFma),
+    ...(excludeNamePattern ? filesOf(source, conceptsByName(source, excludeNamePattern)) : []),
+  ])
+
+  let merged: BufferGeometry
+  let count: number
+  if (hullGroups) {
+    merged = mergeGeometries(
+      hullGroups.map((group) => convexHull(loadMerged(source.dir, filesOf(source, group)), hullScale)),
+      false,
+    )
+    count = hullGroups.length
+  } else {
+    const concepts = [...fma, ...(namePattern ? conceptsByName(source, namePattern) : [])]
+    const files = filesOf(source, concepts).filter((f) => !excluded.has(f))
+    if (files.length === 0) throw new Error(`Keine Teile für ${id} gefunden`)
+    merged = loadMerged(source.dir, files)
+    count = files.length
+  }
   // Gemeinsame Eckpunkte verschweißen, damit die Normalen glatt werden
   const welded = mergeVertices(merged, 1e-3)
   welded.computeVertexNormals()
-  console.log(`  ${id}: ${files.length} Teile, ${welded.getAttribute('position').count} Eckpunkte`)
+  console.log(`  ${id}: ${count} Teile, ${welded.getAttribute('position').count} Eckpunkte`)
   return welded
 }
 
