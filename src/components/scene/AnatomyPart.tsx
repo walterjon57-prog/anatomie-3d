@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCursor } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
-import { MeshStandardMaterial, type Mesh, type Object3D } from 'three'
+import { Box3, MeshStandardMaterial, Vector3, type Group, type Mesh, type Object3D } from 'three'
 import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
 import { createPrimitiveGeometry } from '../../utils/createPrimitiveGeometry'
+import { explodeOffset } from '../../utils/sectionView'
 
 interface AnatomyPartProps {
   structure: AnatomyStructure
@@ -14,6 +15,8 @@ interface AnatomyPartProps {
   dimmed: boolean
   /** Grunddeckkraft (0–1) für nicht hervorgehobene Strukturen. */
   opacity: number
+  /** Explosionsansicht (0–1): Teile rücken vom Körpermittelpunkt weg. */
+  explode?: number
   onSelect: (id: string) => void
 }
 
@@ -52,7 +55,8 @@ function applyHighlight(material: MeshStandardMaterial, { color, highlight, hove
 }
 
 /** Eine anklickbare Struktur mit Hover- und Auswahl-Hervorhebung. */
-export function AnatomyPart({ structure, node, highlight, dimmed, opacity, onSelect }: AnatomyPartProps) {
+export function AnatomyPart({ structure, node, highlight, dimmed, opacity, explode = 0, onSelect }: AnatomyPartProps) {
+  const groupRef = useRef<Group>(null)
   const [hovered, setHovered] = useState(false)
   useCursor(hovered)
 
@@ -82,6 +86,26 @@ export function AnatomyPart({ structure, node, highlight, dimmed, opacity, onSel
   )
   useEffect(() => () => placeholderGeometries.forEach((g) => g.dispose()), [placeholderGeometries])
 
+  // Mittelpunkt der Struktur (Modellkoordinaten) – einmalig bestimmt, Basis der Explosionsrichtung.
+  const center = useMemo<[number, number, number]>(() => {
+    if (node) {
+      const box = new Box3().setFromObject(node)
+      if (!box.isEmpty()) {
+        const c = box.getCenter(new Vector3())
+        return [c.x, c.y, c.z]
+      }
+    }
+    const ms = structure.placeholderMeshes
+    if (ms.length === 0) return [0, 1.5, 0]
+    const sum = ms.reduce((a, m) => [a[0] + m.position[0], a[1] + m.position[1], a[2] + m.position[2]], [0, 0, 0])
+    return [sum[0] / ms.length, sum[1] / ms.length, sum[2] / ms.length]
+  }, [node, structure.placeholderMeshes])
+
+  useLayoutEffect(() => {
+    const [x, y, z] = explodeOffset(center, explode)
+    groupRef.current?.position.set(x, y, z)
+  }, [center, explode])
+
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation() // nur das vorderste Objekt reagiert
     onSelect(structure.id)
@@ -89,6 +113,7 @@ export function AnatomyPart({ structure, node, highlight, dimmed, opacity, onSel
 
   return (
     <group
+      ref={groupRef}
       name={structure.id}
       onClick={handleClick}
       onPointerOver={(e) => {

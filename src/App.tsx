@@ -18,6 +18,8 @@ import { useQuiz } from './state/useQuiz'
 import { useTutor } from './state/useTutor'
 import type { PartHighlight } from './types/anatomy'
 import { computeDueWeights, computeReviewSchedule } from './utils/learning'
+import { CLIP_RANGE, type ClipAxis } from './utils/sectionView'
+import { SectionControls } from './components/ui/SectionControls'
 import { computeStructureWeights } from './utils/progress'
 import { getQuizHighlights } from './utils/quiz'
 
@@ -30,6 +32,10 @@ export default function App() {
   const [progressVersion, setProgressVersion] = useState(0)
   const [showLabels, setShowLabels] = useState(false)
   const [opacity, setOpacity] = useState(1)
+  const [explode, setExplode] = useState(0)
+  const [clipAxis, setClipAxis] = useState<ClipAxis | 'off'>('off')
+  const [clipPos, setClipPos] = useState(1.5)
+  const [clipFlip, setClipFlip] = useState(false)
   // Mobil: Seitenleiste als ausklappbare Schublade (auf großen Bildschirmen ohne Wirkung).
   const [sidebarOpen, setSidebarOpen] = useState(false)
   // Nach Abmeldung nicht im Fortschritt-Reiter hängen bleiben.
@@ -133,6 +139,8 @@ export default function App() {
             onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
             showLabels={mode === 'explore' && showLabels}
             opacity={mode === 'explore' ? opacity : 1}
+            explode={mode === 'explore' ? explode : 0}
+            section={mode === 'explore' && clipAxis !== 'off' ? { axis: clipAxis, position: clipPos, flip: clipFlip } : null}
           />
           {mode === 'explore' && (
             <button
@@ -167,6 +175,21 @@ export default function App() {
               />
               <span>{Math.round(opacity * 100)} %</span>
             </label>
+          )}
+          {mode === 'explore' && (
+            <SectionControls
+              explode={explode}
+              onExplodeChange={setExplode}
+              axis={clipAxis}
+              onAxisChange={(a) => {
+                setClipAxis(a)
+                if (a !== 'off') setClipPos((CLIP_RANGE[a].min + CLIP_RANGE[a].max) / 2)
+              }}
+              position={clipPos}
+              onPositionChange={setClipPos}
+              flip={clipFlip}
+              onFlipChange={setClipFlip}
+            />
           )}
           {mode === 'explore' ? (
             <InfoPanel

@@ -1,7 +1,9 @@
-import { useCallback, useMemo, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
+import { Plane, Vector3 } from 'three'
 import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
+import { planeEquation, type SectionPlane } from '../../utils/sectionView'
 import { AnatomyModel } from './AnatomyModel'
 import { CameraFocus } from './CameraFocus'
 import { LabelProjector } from './LabelProjector'
@@ -20,6 +22,10 @@ interface AnatomySceneProps {
   showLabels?: boolean
   /** Grunddeckkraft (0–1) der nicht hervorgehobenen Strukturen. */
   opacity?: number
+  /** Explosionsansicht (0–1). */
+  explode?: number
+  /** Schnittebene; `null` = kein Schnitt. */
+  section?: SectionPlane | null
 }
 
 /** 3D-Ansicht: Kamera, Licht, Steuerung und das Anatomie-Modell. */
@@ -32,6 +38,8 @@ export function AnatomyScene({
   onBackgroundClick,
   showLabels = false,
   opacity = 1,
+  explode = 0,
+  section = null,
 }: AnatomySceneProps) {
   const [labelElements] = useState(() => new Map<string, HTMLElement>())
   const registerLabel = useCallback(
@@ -58,16 +66,36 @@ export function AnatomyScene({
       <directionalLight position={[-4, 2, -3]} intensity={0.4} />
 
       <group position={[0, -0.2, 0]}>
-        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} opacity={opacity} onSelect={onSelect} />
+        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} opacity={opacity} explode={explode} onSelect={onSelect} />
         <ContactShadows position={[0, -0.25, 0]} opacity={0.5} scale={6} blur={2.5} far={4} />
       </group>
 
       {/* Maus: Drehen links · Zoomen Mausrad · Verschieben rechts. Touch: ein Finger dreht, zwei Finger zoomen/verschieben (OrbitControls-Standard). */}
       <OrbitControls makeDefault target={[0, 1.5, 0]} minDistance={1.5} maxDistance={10} enableDamping />
+      <SectionClip section={section} />
       <CameraFocus focusId={focusId} />
       <LabelProjector ids={labelIds} elements={labelElements} enabled={showLabels} priorityId={focusId} />
     </Canvas>
     {showLabels && <StructureLabels structures={structures} register={registerLabel} selectedId={focusId} />}
     </>
   )
+}
+
+/** Globale Schnittebene des Renderers (wirkt auf alle Materialien). */
+function SectionClip({ section }: { section: SectionPlane | null }) {
+  const get = useThree((s) => s.get)
+  useEffect(() => {
+    const { gl, invalidate } = get()
+    if (!section) {
+      gl.clippingPlanes = []
+    } else {
+      const { normal, constant } = planeEquation(section)
+      gl.clippingPlanes = [new Plane(new Vector3(...normal), constant)]
+    }
+    invalidate()
+    return () => {
+      gl.clippingPlanes = []
+    }
+  }, [get, section])
+  return null
 }
