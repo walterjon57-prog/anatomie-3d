@@ -29,9 +29,10 @@ src/
     scene/              Alles innerhalb des <Canvas> (Szene, Licht, Modell-Laden, Strukturen)
     ui/                 Normale React-UI (Seitenleiste, Info-/Quiz-Panel, Kopfzeile, Ladeanzeige)
   data/                 Anatomie-Inhalte (structures.ts) und Modellquelle (modelSource.ts)
-  state/                Zustand als Hooks (useAnatomyState: Auswahl/Sichtbarkeit, useQuiz: Quiz-Ablauf)
+  state/                Zustand als Hooks (useAnatomyState: Auswahl/Sichtbarkeit, useQuiz: Quiz-Ablauf, useTutor: Tutor-Chat)
   types/                Gemeinsame TypeScript-Typen
   utils/                Reine Hilfsfunktionen (Suche, Geometrie, Quiz-Generator)
+supabase/functions/    Edge Functions (Deno), z. B. tutor
 scripts/                Node-Skripte (z. B. GLB-Generator), laufen mit `node *.ts`
 public/models/          GLB-Modelle
 ```
@@ -67,4 +68,6 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 3. ✅ Quiz-Modus: „Finde die Struktur“ (Klick im Modell) und „Was ist das?“ (Multiple Choice), Rückmeldung, Auswertung
 4. ✅ Supabase: Konten & Lernfortschritt (E-Mail/Passwort, Quiz-Antworten werden gespeichert)
    - Einrichtung: `supabase/schema.sql` im Supabase-SQL-Editor ausführen, `.env.example` → `.env.local` füllen; ohne Zugangsdaten läuft die App ohne Konten
-5. KI-Tutor
+5. ✅ KI-Tutor: Chat im Erkunden-Modus (nur angemeldet), Kontext = gewählte Struktur
+   - Backend: Supabase Edge Function `supabase/functions/tutor` ruft die Claude-API auf; Key nur als Secret
+   - Einrichtung: `supabase functions deploy tutor` und `supabase secrets set ANTHROPIC_API_KEY=…` (optional `TUTOR_MODEL`)

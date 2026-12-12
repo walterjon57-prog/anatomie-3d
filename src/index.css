@@ -606,3 +606,152 @@ body,
 .auth__switch:hover {
   color: var(--text);
 }
+
+/* ---------- KI-Tutor (Chat unten links über der 3D-Ansicht) ---------- */
+.tutor-toggle,
+.tutor-panel {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.tutor-toggle {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tutor-toggle:hover {
+  border-color: var(--accent);
+}
+
+.tutor-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100% - 2rem));
+  max-height: min(480px, calc(100% - 2rem));
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+}
+
+.tutor-panel__head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tutor-panel__head strong {
+  flex: 1;
+}
+
+.tutor-panel__head button {
+  padding: 0.1rem 0.5rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tutor-panel__head button:hover {
+  color: var(--text);
+}
+
+.tutor-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 120px;
+  padding: 0.75rem 0.9rem;
+  overflow-y: auto;
+}
+
+.tutor-panel__empty,
+.tutor-panel__error {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.tutor-panel__list .tutor-panel__empty,
+.tutor-panel__list .tutor-panel__error {
+  padding: 0;
+}
+
+.tutor-panel__error {
+  color: #f87171;
+}
+
+.tutor-msg {
+  max-width: 88%;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  border-radius: 10px;
+}
+
+.tutor-msg--user {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.tutor-msg--assistant {
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.tutor-msg--busy {
+  color: var(--muted);
+}
+
+.tutor-panel__form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.tutor-panel__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.tutor-panel__form input:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+
+.tutor-panel__form button {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tutor-panel__form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

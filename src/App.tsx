@@ -6,12 +6,14 @@ import { InfoPanel } from './components/ui/InfoPanel'
 import { LoadingOverlay } from './components/ui/LoadingOverlay'
 import { QuizPanel } from './components/ui/QuizPanel'
 import { StructureSidebar } from './components/ui/StructureSidebar'
+import { TutorPanel } from './components/ui/TutorPanel'
 import { modelSource } from './data/modelSource'
 import { structures } from './data/structures'
 import { saveQuizAnswers } from './services/progress'
 import { useAnatomyState } from './state/useAnatomyState'
 import { useAuth } from './state/useAuth'
 import { useQuiz } from './state/useQuiz'
+import { useTutor } from './state/useTutor'
 import type { PartHighlight } from './types/anatomy'
 import { getQuizHighlights } from './utils/quiz'
 
@@ -20,6 +22,7 @@ export default function App() {
   const explore = useAnatomyState()
   const quiz = useQuiz()
   const auth = useAuth()
+  const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
 
   // Beendetes Quiz einmalig im Lernfortschritt speichern (nur angemeldet).
@@ -84,6 +87,9 @@ export default function App() {
             <InfoPanel structure={explore.selected} onClose={() => explore.select(null)} />
           ) : (
             <QuizPanel quiz={quiz} onExit={() => changeMode('explore')} />
+          )}
+          {mode === 'explore' && auth.enabled && (
+            <TutorPanel tutor={tutor} structure={explore.selected} signedIn={signedIn} />
           )}
           <LoadingOverlay />
           {modelSource?.attribution && <p className="attribution">{modelSource.attribution}</p>}
