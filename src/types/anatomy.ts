@@ -36,6 +36,11 @@ export interface AnatomyStructure {
    * Alle Meshes unterhalb dieses Knotens gehören zur Struktur.
    */
   modelNode?: string
+  /**
+   * Nur im Erkunden-Modus: dort anfangs ausgeblendet (die Struktur würde sonst Skelett und Organe
+   * verdecken) und nicht Teil des Quiz.
+   */
+  exploreOnly?: boolean
   /** Ersatzgeometrie, falls das GLB-Modell fehlt oder den Knoten nicht enthält. */
   placeholderMeshes: PrimitiveMesh[]
 }

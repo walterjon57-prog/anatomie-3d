@@ -109,3 +109,11 @@ export const structures: AnatomyStructure[] = [
   },
   ...modelOnlyStructures,
 ]
+
+/** Strukturen, die im Quiz vorkommen (ohne reine Erkunden-Schichten wie die tiefen Muskeln). */
+export const quizStructures: AnatomyStructure[] = structures.filter((s) => !s.exploreOnly)
+
+/** IDs, die beim Start im Erkunden-Modus ausgeblendet sind. */
+export const initiallyHiddenIds: ReadonlySet<string> = new Set(
+  structures.filter((s) => s.exploreOnly).map((s) => s.id),
+)

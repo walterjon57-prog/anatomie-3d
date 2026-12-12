@@ -9,7 +9,7 @@ import { QuizPanel } from './components/ui/QuizPanel'
 import { StructureSidebar } from './components/ui/StructureSidebar'
 import { TutorPanel } from './components/ui/TutorPanel'
 import { modelSource } from './data/modelSource'
-import { structures } from './data/structures'
+import { quizStructures, structures } from './data/structures'
 import { fetchAnswerRecords, saveQuizAnswers } from './services/progress'
 import { useAnatomyState } from './state/useAnatomyState'
 import { useAuth } from './state/useAuth'
@@ -48,7 +48,7 @@ export default function App() {
     if (mode !== 'quiz' || !signedIn) return
     let cancelled = false
     fetchAnswerRecords()
-      .then((records) => !cancelled && setWeights(computeStructureWeights(records, structures)))
+      .then((records) => !cancelled && setWeights(computeStructureWeights(records, quizStructures)))
       .catch(() => !cancelled && setWeights(null))
     return () => {
       cancelled = true
@@ -66,7 +66,7 @@ export default function App() {
   const scene = useMemo(() => {
     if (mode === 'quiz') {
       // Im Quiz sind immer alle Strukturen sichtbar.
-      return { structures, ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
+      return { structures: quizStructures, ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
     }
     const highlights = new Map<string, PartHighlight>()
     if (explore.selectedId) highlights.set(explore.selectedId, 'selected')

@@ -1,6 +1,6 @@
 import { useCallback, useReducer } from 'react'
 import { filterByDifficulty } from '../data/difficulty'
-import { structures } from '../data/structures'
+import { quizStructures } from '../data/structures'
 import type { Difficulty, QuizAnswer, QuizQuestion, QuizStatus } from '../types/quiz'
 import { createQuiz } from '../utils/quiz'
 
@@ -54,7 +54,7 @@ export function useQuiz() {
 
   const start = useCallback(
     (weights?: ReadonlyMap<string, number>, difficulty: Difficulty = 3) =>
-      dispatch({ type: 'start', questions: createQuiz(filterByDifficulty(structures, difficulty), { weights }) }),
+      dispatch({ type: 'start', questions: createQuiz(filterByDifficulty(quizStructures, difficulty), { weights }) }),
     [],
   )
   const answer = useCallback((chosenId: string) => dispatch({ type: 'answer', chosenId }), [])

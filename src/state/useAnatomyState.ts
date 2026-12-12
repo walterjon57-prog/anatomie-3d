@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useState } from 'react'
-import { structures } from '../data/structures'
+import { initiallyHiddenIds, structures } from '../data/structures'
 import type { AnatomySystem } from '../types/anatomy'
 
 /** Zentraler UI-Zustand: ausgewählte und ausgeblendete Strukturen. */
 export function useAnatomyState() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(() => new Set())
+  const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(() => new Set(initiallyHiddenIds))
 
   const select = useCallback((id: string | null) => setSelectedId(id), [])
 

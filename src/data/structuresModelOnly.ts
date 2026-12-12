@@ -263,6 +263,323 @@ const entries: ModelOnly[] = [
     color: '#a8553f',
   },
 
+  // Tiefe und große Muskeln: nur im Erkunden-Modus, anfangs ausgeblendet (exploreOnly)
+  {
+    id: 'deltoideus',
+    name: 'Deltamuskel',
+    latinName: 'Musculus deltoideus',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Deltamuskel bildet die Rundung der Schulter und hebt den Arm zur Seite. Er ist dreigeteilt und kann den Arm je nach Anteil nach vorn, seitlich oder nach hinten führen.',
+    facts: [
+      'Pars clavicularis (Anteversion), Pars acromialis (Abduktion) und Pars spinalis (Retroversion).',
+      'Entspringt an Schlüsselbein, Akromion und Schultergräte und setzt an der Tuberositas deltoidea des Oberarmknochens an.',
+      'Wird vom Nervus axillaris versorgt, der bei Brüchen des Oberarmhalses gefährdet ist.',
+    ],
+    color: '#b84a3c',
+  },
+  {
+    id: 'trapezius',
+    name: 'Kapuzenmuskel',
+    latinName: 'Musculus trapezius',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Kapuzenmuskel ist ein großer, dreieckiger Muskel vom Hinterkopf über Nacken und Schultern bis in die mittlere Brustwirbelsäule. Er bewegt und fixiert das Schulterblatt.',
+    facts: [
+      'Gliedert sich in einen absteigenden (hebt die Schulter), queren (zieht das Schulterblatt zur Wirbelsäule) und aufsteigenden Teil (senkt es).',
+      'Wird vom Nervus accessorius (XI. Hirnnerv) versorgt.',
+      'Der Name stammt von der Trapezform, die beide Muskeln zusammen auf dem Rücken bilden.',
+    ],
+    color: '#a8453a',
+  },
+  {
+    id: 'biceps_brachii',
+    name: 'Zweiköpfiger Oberarmmuskel',
+    latinName: 'Musculus biceps brachii',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Bizeps liegt an der Vorderseite des Oberarms. Er beugt den Ellenbogen und dreht den Unterarm nach außen (Supination).',
+    facts: [
+      'Caput longum und Caput breve entspringen am Schulterblatt, der Ansatz liegt an der Tuberositas radii.',
+      'Wird vom Nervus musculocutaneus versorgt.',
+      'Der Bizepssehnenreflex prüft die Rückenmarkssegmente C5/C6.',
+    ],
+    color: '#c25040',
+  },
+  {
+    id: 'triceps_brachii',
+    name: 'Dreiköpfiger Oberarmmuskel',
+    latinName: 'Musculus triceps brachii',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Trizeps bedeckt die Rückseite des Oberarms und ist der einzige Strecker des Ellenbogengelenks.',
+    facts: [
+      'Besteht aus Caput longum, laterale und mediale; nur der lange Kopf entspringt am Schulterblatt.',
+      'Setzt am Olecranon der Elle an und wird vom Nervus radialis versorgt.',
+      'Der Trizepssehnenreflex prüft die Segmente C7/C8.',
+    ],
+    color: '#b04638',
+  },
+  {
+    id: 'brachialis',
+    name: 'Oberarmmuskel',
+    latinName: 'Musculus brachialis',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Oberarmmuskel liegt unter dem Bizeps und beugt den Ellenbogen – unabhängig von der Stellung des Unterarms.',
+    facts: [
+      'Entspringt an der Vorderseite des Oberarmknochens und setzt an der Tuberositas ulnae an.',
+      'Gilt als „Arbeitspferd“ der Ellenbogenbeuger.',
+      'Wird überwiegend vom Nervus musculocutaneus versorgt.',
+    ],
+    color: '#9f4034',
+  },
+  {
+    id: 'rhomboidei',
+    name: 'Rautenmuskeln',
+    latinName: 'Musculi rhomboidei',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die beiden Rautenmuskeln (major und minor) liegen unter dem Kapuzenmuskel und ziehen das Schulterblatt zur Wirbelsäule.',
+    facts: [
+      'Sie ziehen das Schulterblatt nach innen und oben und fixieren es am Rumpf.',
+      'Versorgung durch den Nervus dorsalis scapulae.',
+      'Verspannungen zwischen den Schulterblättern betreffen oft diese Muskeln.',
+    ],
+    color: '#a04235',
+  },
+  {
+    id: 'serratus_anterior',
+    name: 'Vorderer Sägemuskel',
+    latinName: 'Musculus serratus anterior',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der vordere Sägemuskel zieht von den oberen Rippen zur Innenseite des Schulterblatts und hält es am Brustkorb.',
+    facts: [
+      'Seine zackigen Ursprünge an den Rippen erinnern an eine Säge.',
+      'Fällt der Nervus thoracicus longus aus, steht das Schulterblatt flügelartig ab (Scapula alata).',
+      'Hilft beim Anheben des Arms über die Horizontale und beim Vorstoßen („Boxermuskel“).',
+    ],
+    color: '#c0503f',
+  },
+  {
+    id: 'obliquus_externus',
+    name: 'Äußerer schräger Bauchmuskel',
+    latinName: 'Musculus obliquus externus abdominis',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der äußere schräge Bauchmuskel ist die oberflächlichste der seitlichen Bauchmuskelschichten. Er beugt und dreht den Rumpf und bildet die Bauchpresse.',
+    facts: [
+      'Seine Fasern verlaufen wie die Finger in den Hosentaschen – von oben außen nach unten innen.',
+      'Bildet mit seiner Sehnenplatte Teile der Rektusscheide und das Leistenband.',
+      'Bei einseitiger Kontraktion dreht er den Rumpf zur Gegenseite.',
+    ],
+    color: '#b34c3e',
+  },
+  {
+    id: 'rotatorenmanschette',
+    name: 'Rotatorenmanschette',
+    latinName: 'Musculi supraspinatus, infraspinatus, teres minor und subscapularis',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die Rotatorenmanschette besteht aus vier Muskeln, die den Oberarmkopf in der flachen Schultergelenkpfanne zentrieren und den Arm drehen.',
+    facts: [
+      'Merkwort „SITS“: Supraspinatus, Infraspinatus, Teres minor, Subscapularis.',
+      'Die Sehne des Supraspinatus reißt am häufigsten, oft bei Überkopfarbeit.',
+      'Der Subscapularis dreht nach innen, die anderen drei drehen nach außen bzw. spreizen den Arm.',
+    ],
+    color: '#a63f33',
+  },
+  {
+    id: 'erector_spinae',
+    name: 'Rückenstrecker',
+    latinName: 'Musculus erector spinae',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Rückenstrecker ist ein kräftiger Muskelstrang beiderseits der Wirbelsäule. Er richtet den Rumpf auf und hält ihn aufrecht.',
+    facts: [
+      'Besteht aus mehreren Zügen: Iliocostalis, Longissimus und Spinalis.',
+      'Streckt die Wirbelsäule und neigt sie bei einseitiger Aktion zur Seite.',
+      'Verspannungen und Schmerzen im unteren Rücken betreffen häufig diese Muskulatur.',
+    ],
+    color: '#9c3f34',
+  },
+  {
+    id: 'sternocleidomastoideus',
+    name: 'Kopfwender',
+    latinName: 'Musculus sternocleidomastoideus',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Kopfwender zieht schräg vom Brustbein und Schlüsselbein zum Warzenfortsatz hinter dem Ohr und dreht und neigt den Kopf.',
+    facts: [
+      'Einseitig: Kopf zur gleichen Seite neigen und zur Gegenseite drehen; beidseitig: Kopf vorstrecken bzw. bei fixiertem Kopf Atemhilfsmuskel.',
+      'Wird vom Nervus accessorius versorgt.',
+      'Ist er verkürzt, entsteht ein Schiefhals (Torticollis).',
+    ],
+    color: '#b94f41',
+  },
+  {
+    id: 'iliopsoas',
+    name: 'Lenden-Darmbein-Muskel',
+    latinName: 'Musculus iliopsoas',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Lenden-Darmbein-Muskel besteht aus Psoas major und Iliacus. Er ist der stärkste Hüftbeuger und liegt tief in Bauch und Becken.',
+    facts: [
+      'Beide Anteile setzen gemeinsam am Trochanter minor des Oberschenkelknochens an.',
+      'Beugt die Hüfte und ist beim Gehen, Treppensteigen und Aufrichten aus der Rückenlage wichtig.',
+      'Versorgung durch den Plexus lumbalis und den Nervus femoralis.',
+    ],
+    color: '#a2403a',
+  },
+  {
+    id: 'gluteus_maximus',
+    name: 'Großer Gesäßmuskel',
+    latinName: 'Musculus gluteus maximus',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der große Gesäßmuskel ist der massigste Muskel des Körpers. Er streckt die Hüfte und dreht das Bein nach außen.',
+    facts: [
+      'Wichtig beim Aufstehen aus der Hocke, Treppensteigen und Bergaufgehen.',
+      'Setzt am Tractus iliotibialis und an der Tuberositas glutea an.',
+      'Wird vom Nervus gluteus inferior versorgt.',
+    ],
+    color: '#b64a3d',
+  },
+  {
+    id: 'gluteus_medius',
+    name: 'Mittlerer Gesäßmuskel',
+    latinName: 'Musculus gluteus medius',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der mittlere Gesäßmuskel spreizt das Bein zur Seite und stabilisiert beim Gehen das Becken.',
+    facts: [
+      'Hält im Einbeinstand das Becken waagerecht.',
+      'Fällt er aus, sinkt das Becken zur Spielbeinseite (Trendelenburg-Zeichen).',
+      'Wird vom Nervus gluteus superior versorgt.',
+    ],
+    color: '#a9453a',
+  },
+  {
+    id: 'quadriceps',
+    name: 'Vierköpfiger Oberschenkelstrecker',
+    latinName: 'Musculus quadriceps femoris',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Quadrizeps bedeckt die Vorderseite des Oberschenkels und ist der kräftigste Kniestrecker.',
+    facts: [
+      'Vier Köpfe: Rectus femoris, Vastus lateralis, Vastus medialis und Vastus intermedius.',
+      'Nur der Rectus femoris zieht auch über das Hüftgelenk und beugt dieses.',
+      'Die Sehne umschließt die Kniescheibe; der Patellarsehnenreflex prüft die Segmente L3/L4.',
+    ],
+    color: '#c1523f',
+  },
+  {
+    id: 'sartorius',
+    name: 'Schneidermuskel',
+    latinName: 'Musculus sartorius',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Schneidermuskel ist der längste Muskel des Körpers. Er verläuft schräg über die Vorderseite des Oberschenkels.',
+    facts: [
+      'Beugt Hüfte und Knie und dreht das Bein nach außen – die Haltung des Schneidersitzes.',
+      'Zieht von der Spina iliaca anterior superior zum Pes anserinus an der Innenseite des Schienbeins.',
+      'Wird vom Nervus femoralis versorgt.',
+    ],
+    color: '#b04a3c',
+  },
+  {
+    id: 'hamstrings',
+    name: 'Ischiokrurale Muskeln',
+    latinName: 'Musculi ischiocrurales',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die hintere Oberschenkelmuskulatur beugt das Knie und streckt die Hüfte.',
+    facts: [
+      'Besteht aus Biceps femoris, Semitendinosus und Semimembranosus.',
+      'Entspringt am Sitzbeinhöcker (Tuber ischiadicum) und setzt am Unterschenkel an.',
+      'Zerrungen entstehen häufig bei Sprints; sie werden vom Nervus ischiadicus versorgt.',
+    ],
+    color: '#a8443a',
+  },
+  {
+    id: 'adduktoren',
+    name: 'Adduktoren',
+    latinName: 'Musculi adductores',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die Adduktoren an der Innenseite des Oberschenkels ziehen das Bein zur Körpermitte.',
+    facts: [
+      'Zur Gruppe zählen Adductor longus, brevis und magnus sowie Gracilis und Pectineus.',
+      'Werden vom Nervus obturatorius versorgt.',
+      'Die „Leistenzerrung“ von Fußballern betrifft meist ihre Ansatzsehnen am Schambein.',
+    ],
+    color: '#b2493d',
+  },
+  {
+    id: 'gastrocnemius',
+    name: 'Zwillingswadenmuskel',
+    latinName: 'Musculus gastrocnemius',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Zwillingswadenmuskel formt die Wade. Seine zwei Köpfe entspringen oberhalb des Kniegelenks am Oberschenkelknochen.',
+    facts: [
+      'Bildet mit dem Schollenmuskel den Musculus triceps surae; beide enden in der Achillessehne am Fersenbein.',
+      'Streckt den Fuß nach unten (Plantarflexion) und beugt das Knie.',
+      'Der Achillessehnenreflex prüft das Segment S1; Versorgung durch den Nervus tibialis.',
+    ],
+    color: '#be4f3f',
+  },
+  {
+    id: 'soleus',
+    name: 'Schollenmuskel',
+    latinName: 'Musculus soleus',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der Schollenmuskel liegt unter dem Zwillingswadenmuskel und ist ein wichtiger Fußsenker.',
+    facts: [
+      'Entspringt an Schienbein und Wadenbein und überspringt das Kniegelenk nicht.',
+      'Wirkt als „Muskelpumpe“ und fördert den Rückstrom des venösen Blutes zum Herzen.',
+      'Die tiefen Beinvenen darunter sind häufiger Sitz von Thrombosen.',
+    ],
+    color: '#a3403a',
+  },
+  {
+    id: 'tibialis_anterior',
+    name: 'Vorderer Schienbeinmuskel',
+    latinName: 'Musculus tibialis anterior',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Der vordere Schienbeinmuskel liegt an der Vorderseite des Unterschenkels und hebt den Fuß.',
+    facts: [
+      'Dorsalextension (Fußheben) und Supination des Fußes.',
+      'Wird vom Nervus fibularis profundus versorgt.',
+      'Bei Lähmung hängt der Fuß herab: Fallfuß mit Steppergang.',
+    ],
+    color: '#b44b3d',
+  },
+
   // ── Herz-Kreislauf-System ──────────────────────────────────────
   {
     id: 'aorta',

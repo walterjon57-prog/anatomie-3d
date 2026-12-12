@@ -6,7 +6,11 @@
  *   - partof_element_parts.txt (Tabelle: Konzept-ID → Teil-IDs) danebenlegen
  *   Download: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
  *
- * Aufruf: npm run models:bodyparts3d -- <ordner-mit-obj> <partof_element_parts.txt>
+ * Aufruf: npm run models:bodyparts3d -- <ordner-mit-obj> <partof_element_parts.txt> [<isa-ordner-mit-obj> <isa_element_parts.txt>]
+ *
+ * Die Muskeln (Eintrag `source: 'isa'` in MAPPING) stammen aus dem „isa“-Satz:
+ *   isa_BP3D_4.0_obj_99.zip + isa_element_parts.txt (gleiche Download-Seite).
+ *   Ohne die beiden letzten Argumente werden sie übersprungen.
  *
  * Pro Struktur entsteht ein Knoten (Name = Struktur-ID) mit einem zusammengeführten Mesh.
  * Lizenz: CC BY 4.0 – die Namensnennung steht in src/data/modelSource.ts.
@@ -21,7 +25,10 @@ import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferG
 import { structures } from '../src/data/structures.ts'
 
 /** Zuordnung: Struktur-ID → FMA-Konzepte (Teile werden vereinigt) und auszuschließende Teile. */
-const MAPPING: Record<string, { fma: string[]; exclude?: string[]; excludeFma?: string[] }> = {
+const MAPPING: Record<
+  string,
+  { fma: string[]; exclude?: string[]; excludeFma?: string[]; source?: 'partof' | 'isa' }
+> = {
   cranium: { fma: ['FMA46565'] }, // Schädel
   columna: { fma: ['FMA13478'], exclude: ['FJ3393'] }, // Wirbelsäule ohne Kreuzbein (gehört zum Becken)
   cor: { fma: ['FMA7088'] }, // Herz
@@ -50,6 +57,28 @@ const MAPPING: Record<string, { fma: string[]; exclude?: string[]; excludeFma?: 
   ren: { fma: ['FMA7204', 'FMA7205'] },
   vesica_urinaria: { fma: ['FMA15900'] },
   cerebrum: { fma: ['FMA50801'] }, // Gehirn
+  // ── Muskeln (isa-Satz; die Konzepte enthalten jeweils beide Körperseiten) ──
+  deltoideus: { source: 'isa', fma: ['FMA34676'] },
+  trapezius: { source: 'isa', fma: ['FMA32529'] },
+  biceps_brachii: { source: 'isa', fma: ['FMA37682', 'FMA37683'] },
+  triceps_brachii: { source: 'isa', fma: ['FMA37692', 'FMA37693', 'FMA37694'] },
+  brachialis: { source: 'isa', fma: ['FMA37667'] },
+  rhomboidei: { source: 'isa', fma: ['FMA13379', 'FMA13380'] },
+  serratus_anterior: { source: 'isa', fma: ['FMA13397'] },
+  obliquus_externus: { source: 'isa', fma: ['FMA13335'] },
+  rotatorenmanschette: { source: 'isa', fma: ['FMA9629', 'FMA32546', 'FMA32550', 'FMA13413'] },
+  erector_spinae: { source: 'isa', fma: ['FMA77177', 'FMA77178', 'FMA77179'] },
+  sternocleidomastoideus: { source: 'isa', fma: ['FMA13407'] },
+  iliopsoas: { source: 'isa', fma: ['FMA18060', 'FMA22310'] },
+  gluteus_maximus: { source: 'isa', fma: ['FMA22314'] },
+  gluteus_medius: { source: 'isa', fma: ['FMA22315'] },
+  quadriceps: { source: 'isa', fma: ['FMA22430', 'FMA22431', 'FMA22432', 'FMA22433'] },
+  sartorius: { source: 'isa', fma: ['FMA22353'] },
+  hamstrings: { source: 'isa', fma: ['FMA45887', 'FMA45890', 'FMA22357', 'FMA22438'] },
+  adduktoren: { source: 'isa', fma: ['FMA22441', 'FMA22442', 'FMA22443', 'FMA43882', 'FMA22440'] },
+  gastrocnemius: { source: 'isa', fma: ['FMA45956', 'FMA45959'] },
+  soleus: { source: 'isa', fma: ['FMA22542'] },
+  tibialis_anterior: { source: 'isa', fma: ['FMA22532'] },
   carpi_manus: {
     fma: [
       'FMA24435', 'FMA24436', 'FMA24437', 'FMA24438', 'FMA24439', 'FMA24440', 'FMA24441', 'FMA24442', 'FMA24443', 'FMA24444', 'FMA24446', 'FMA24447', 'FMA24448', 'FMA24449', 'FMA23725', 'FMA24445',
@@ -104,34 +133,50 @@ class NodeFileReader {
 }
 ;(globalThis as Record<string, unknown>).FileReader ??= NodeFileReader
 
-const [objDir, partsFile] = process.argv.slice(2)
+const [objDir, partsFile, isaObjDir, isaPartsFile] = process.argv.slice(2)
 if (!objDir || !partsFile) {
-  console.error('Aufruf: npm run models:bodyparts3d -- <ordner-mit-obj> <partof_element_parts.txt>')
+  console.error(
+    'Aufruf: npm run models:bodyparts3d -- <ordner-mit-obj> <partof_element_parts.txt> [<isa-ordner-mit-obj> <isa_element_parts.txt>]',
+  )
   process.exit(1)
 }
 
-// Tabelle einlesen: FMA-ID → Liste der Teil-Dateien
-const partsByConcept = new Map<string, string[]>()
-for (const line of readFileSync(partsFile, 'utf8').split(/\r?\n/).slice(1)) {
-  const [concept, , file] = line.split('\t')
-  if (!concept || !file) continue
-  const list = partsByConcept.get(concept) ?? []
-  list.push(file.trim())
-  partsByConcept.set(concept, list)
+interface Source {
+  dir: string
+  /** FMA-ID → Liste der Teil-Dateien */
+  partsByConcept: Map<string, string[]>
+}
+
+function readSource(dir: string, partsPath: string): Source {
+  const partsByConcept = new Map<string, string[]>()
+  for (const line of readFileSync(partsPath, 'utf8').split(/\r?\n/).slice(1)) {
+    const [concept, , file] = line.split('\t')
+    if (!concept || !file) continue
+    const list = partsByConcept.get(concept) ?? []
+    list.push(file.trim())
+    partsByConcept.set(concept, list)
+  }
+  return { dir, partsByConcept }
+}
+
+const sources: Record<'partof' | 'isa', Source | null> = {
+  partof: readSource(objDir, partsFile),
+  isa: isaObjDir && isaPartsFile ? readSource(isaObjDir, isaPartsFile) : null,
 }
 
 const loader = new OBJLoader()
 
 /** Lädt alle OBJ-Teile einer Struktur und führt sie zu einer Geometrie zusammen. */
-function loadStructureGeometry(id: string): BufferGeometry {
+function loadStructureGeometry(id: string, source: Source): BufferGeometry {
   const { fma, exclude = [], excludeFma = [] } = MAPPING[id]
+  const { dir, partsByConcept } = source
   const excluded = new Set([...exclude, ...excludeFma.flatMap((f) => partsByConcept.get(f) ?? [])])
   const files = [...new Set(fma.flatMap((f) => partsByConcept.get(f) ?? []))].filter((f) => !excluded.has(f))
   if (files.length === 0) throw new Error(`Keine Teile für ${id} gefunden`)
 
   const geometries: BufferGeometry[] = []
   for (const file of files) {
-    const obj = loader.parse(readFileSync(join(objDir, `${file}.obj`), 'utf8'))
+    const obj = loader.parse(readFileSync(join(dir, `${file}.obj`), 'utf8'))
     obj.traverse((child) => {
       if (!(child instanceof Mesh)) return
       const g = (child.geometry as BufferGeometry).clone()
@@ -151,7 +196,10 @@ function loadStructureGeometry(id: string): BufferGeometry {
 // 1) Alle Strukturen laden
 const geometries = new Map<string, BufferGeometry>()
 for (const s of structures) {
-  if (MAPPING[s.id]) geometries.set(s.id, loadStructureGeometry(s.id))
+  const mapping = MAPPING[s.id]
+  const source = mapping ? sources[mapping.source ?? 'partof'] : null
+  if (mapping && source) geometries.set(s.id, loadStructureGeometry(s.id, source))
+  else if (mapping) console.warn(`  ${s.id}: isa-Satz nicht angegeben – übersprungen`)
   else console.warn(`  ${s.id}: keine Zuordnung – bleibt Platzhalter`)
 }
 
