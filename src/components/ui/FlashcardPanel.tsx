@@ -107,14 +107,7 @@ export function FlashcardPanel({ cards, onExit }: FlashcardPanelProps) {
           <span className="info-panel__system">{structure.system}</span>
           <h2>{structure.name}</h2>
           <p className="info-panel__latin">{structure.latinName}</p>
-          <p>{structure.description}</p>
-          {structure.facts.length > 0 && (
-            <ul>
-              {structure.facts.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          )}
+          {/* Bewertung oben, damit sie auf kleinen Bildschirmen nicht unter dem langen Text verschwindet. */}
           <div className="quiz-panel__actions">
             <button type="button" className="btn" onClick={() => rate(false)}>
               Nochmal (1)
@@ -123,6 +116,14 @@ export function FlashcardPanel({ cards, onExit }: FlashcardPanelProps) {
               Gewusst (2)
             </button>
           </div>
+          <p>{structure.description}</p>
+          {structure.facts.length > 0 && (
+            <ul>
+              {structure.facts.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          )}
         </>
       )}
     </aside>
