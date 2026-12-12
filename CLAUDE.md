@@ -31,7 +31,8 @@ src/
   data/                 Anatomie-Inhalte (structures.ts) und Modellquelle (modelSource.ts)
   state/                Zustand als Hooks (useAnatomyState: Auswahl/Sichtbarkeit, useQuiz: Quiz-Ablauf, useTutor: Tutor-Chat)
   types/                Gemeinsame TypeScript-Typen
-  utils/                Reine Hilfsfunktionen (Suche, Geometrie, Quiz-Generator)
+  utils/                Reine Hilfsfunktionen (Suche, Geometrie, Quiz-Generator) mit Tests daneben (*.test.ts)
+  test/                 Test-Hilfen (Struktur-Fabrik, Seed-Zufall, lokale Datumsangaben)
 supabase/functions/    Edge Functions (Deno), z. B. tutor
 scripts/                Node-Skripte (z. B. GLB-Generator), laufen mit `node *.ts`
 public/models/          GLB-Modelle
@@ -61,11 +62,20 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 - `npm run dev` – Entwicklungsserver (http://localhost:5173)
 - `npm run build` – Typprüfung + Produktions-Build
 - `npm run lint` – oxlint
+- `npm test` – Vitest (Umgebung `node`, Dateien `src/**/*.test.ts`); `npm run test:watch` im Beobachtungsmodus
 - `npm run models:placeholder` – Test-GLB aus den Platzhalter-Daten neu erzeugen
 - `npm run models:bodyparts3d -- <obj-ordner> <tabelle>` – GLB aus BodyParts3D-Teilen bauen
 - `npm run models:compress` – GLB vereinfachen (Ziel 50 % der Dreiecke, `--error 0.001`, Knotennamen bleiben erhalten) und mit Meshopt komprimieren (10,2 MB → 5,4 MB, 2,4 → 1,2 Mio. Dreiecke). **Nur einmal direkt nach dem Neubau ausführen** – nicht idempotent, ein zweiter Lauf vereinfacht erneut. drei/drei-drei dekodieren Meshopt automatisch (`useGLTF`), kein eigener Decoder nötig.
 
+## Tests und CI
+- Reine Funktionen in `utils/` und Inhaltsdaten in `data/` bekommen Tests in `*.test.ts` direkt daneben.
+- Zufall immer über den `rng`-Parameter mit `seededRng` aus `src/test/fixtures.ts` – Tests müssen reproduzierbar sein.
+- Datumsangaben in Tests als lokale Zeit (`localNoon`), nie als feste UTC-Strings – CI läuft in UTC, lokal in Europe/Berlin.
+- `data/data.test.ts` prüft die Inhalte (eindeutige IDs, Pflichtfelder, Schwierigkeitsstufen kumulativ, je Stufe ≥ 4 Strukturen). Neue Strukturen müssen ihn bestehen.
+- CI: `.github/workflows/ci.yml` führt bei Push auf `main` und bei Pull Requests `npm ci`, Lint, Tests und Build aus (Node-Version aus `.nvmrc`).
+
 ## Roadmap
+16. ✅ Qualität: Vitest-Tests für Quiz-Generator, Gewichtung, Wiederholung/Streak, Fortschritt, Suche und Inhaltsdaten; CI-Workflow (Lint, Tests, Build)
 15. ✅ Lernmotivation im Dashboard (`utils/learning.ts`, alles aus `quiz_answers` abgeleitet, kein Schema-Update): Lernstreak (Tage in Folge), Tagesziel (5/10/20/30 Fragen, in `localStorage`), Wiederholungsintervalle 1/3/7/14/30 Tage (Fehler → zurück auf 1 Tag); Button „Fällige wiederholen“ startet ein Quiz mit `computeDueWeights`
 14. ✅ Mobil/Touch (Breakpoint 720 px, `pointer: coarse`): Seitenleiste ist mobil eine Schublade (Button „☰ Strukturen“, `sidebarOpen` in `App.tsx`, schließt bei Auswahl), Info-/Quiz-/Tutor-Panel als Karte am unteren Rand, größere Trefferflächen, `100dvh`, `touch-action: none` am Canvas (OrbitControls: ein Finger drehen, zwei Finger zoomen/verschieben), Touch-Hinweise statt Maus-Hinweise
 0b. ✅ Muskel-Quiz: Bereich „Körper“/„Muskeln“ im Quiz-Panel (`QuizScope`, `getQuizStructures` in `data/quizScope.ts`); im Muskel-Quiz zeigt die Szene nur das Muskelsystem (alle 27 Muskeln), ohne Schwierigkeitsstufen

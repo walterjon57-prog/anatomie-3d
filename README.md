@@ -19,6 +19,7 @@ Anschließend http://localhost:5173 im Browser öffnen.
 | `npm run dev` | Entwicklungsserver |
 | `npm run build` | Typprüfung und Produktions-Build |
 | `npm run lint` | Code prüfen (oxlint) |
+| `npm test` | Unit-Tests (Vitest) einmal ausführen; `npm run test:watch` im Beobachtungsmodus |
 | `npm run models:placeholder` | Test-Modell `public/models/placeholder-body.glb` neu erzeugen |
 
 ## Technik
