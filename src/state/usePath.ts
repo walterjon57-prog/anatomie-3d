@@ -28,12 +28,13 @@ export function usePath() {
   const next = useCallback(() => setIndex((i) => (path ? Math.min(i + 1, path.steps.length - 1) : i)), [path])
   const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), [])
   const goTo = useCallback((i: number) => setIndex(path ? Math.max(0, Math.min(i, path.steps.length - 1)) : 0), [path])
+  const clearCompleted = useCallback(() => setCompletedIds([]), [setCompletedIds])
   const reset = useCallback(() => {
     setPathId(null)
     setIndex(0)
   }, [])
 
-  return { path, step, index, completedIds, start, next, prev, goTo, reset }
+  return { path, step, index, completedIds, clearCompleted, start, next, prev, goTo, reset }
 }
 
 export type PathController = ReturnType<typeof usePath>

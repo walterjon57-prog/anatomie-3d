@@ -13,7 +13,7 @@ interface PathPanelProps {
 
 /** Lernpfade: Auswahl einer geführten Tour, danach Schritt für Schritt durch die Strukturen. */
 export function PathPanel({ paths, onQuiz, onCards, onExit }: PathPanelProps) {
-  const { path, step, index, completedIds, start, next, prev, goTo, reset } = paths
+  const { path, step, index, completedIds, clearCompleted, start, next, prev, goTo, reset } = paths
   usePathKeyboard(paths)
 
   if (!path || !step) {
@@ -40,6 +40,11 @@ export function PathPanel({ paths, onQuiz, onCards, onExit }: PathPanelProps) {
             </li>
           ))}
         </ul>
+        {completedIds.length > 0 && (
+          <button type="button" className="btn" onClick={clearCompleted}>
+            Fortschritt zurücksetzen
+          </button>
+        )}
       </aside>
     )
   }
