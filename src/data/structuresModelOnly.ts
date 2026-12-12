@@ -580,6 +580,67 @@ const entries: ModelOnly[] = [
     color: '#b44b3d',
   },
 
+  {
+    id: 'flexores_antebrachii',
+    name: 'Unterarmbeuger',
+    latinName: 'Musculi flexores antebrachii',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die Unterarmbeuger liegen an der Beugeseite (Handflächenseite) des Unterarms. Sie beugen Handgelenk und Finger und drehen den Unterarm nach innen (Pronation).',
+    facts: [
+      'Dazu gehören Musculus flexor carpi radialis, palmaris longus, flexor digitorum superficialis und profundus, flexor pollicis longus sowie Musculus pronator teres und quadratus.',
+      'Die meisten entspringen am medialen Epicondylus des Oberarmknochens („Beugerursprung“) – dort sitzt beim „Golferellenbogen“ der Schmerz.',
+      'Der Nervus medianus und der Nervus ulnaris versorgen die Gruppe; der Medianus verläuft im Karpaltunnel zur Hand.',
+    ],
+    color: '#b34c3e',
+  },
+  {
+    id: 'extensores_antebrachii',
+    name: 'Unterarmstrecker',
+    latinName: 'Musculi extensores antebrachii',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die Unterarmstrecker liegen an der Streckseite (Handrückenseite) des Unterarms. Sie strecken Handgelenk und Finger und drehen den Unterarm nach außen (Supination).',
+    facts: [
+      'Dazu gehören Musculus brachioradialis, extensor carpi radialis longus und brevis, extensor digitorum, extensor digiti minimi, extensor carpi ulnaris, supinator, abductor pollicis longus, extensor pollicis longus und brevis, extensor indicis sowie Musculus anconeus.',
+      'Die meisten entspringen am lateralen Epicondylus des Oberarmknochens – beim „Tennisellenbogen“ ist dieser Ursprung gereizt.',
+      'Der Nervus radialis versorgt die Gruppe; bei Ausfall hängt die Hand herab (Fallhand).',
+    ],
+    color: '#a94538',
+  },
+  {
+    id: 'musculi_manus',
+    name: 'Handmuskeln',
+    latinName: 'Musculi manus',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die kurzen Handmuskeln liegen in der Hohlhand und ermöglichen feine Bewegungen von Daumen und Fingern.',
+    facts: [
+      'Daumenballen (Thenar): Abductor pollicis brevis, flexor pollicis brevis, opponens pollicis und adductor pollicis.',
+      'Kleinfingerballen (Hypothenar): Abductor, flexor brevis und opponens digiti minimi.',
+      'Dazu kommen die Mm. lumbricales und die Mm. interossei, die die Fingergrundgelenke beugen und die Finger spreizen bzw. schließen.',
+    ],
+    color: '#bb5243',
+  },
+  {
+    id: 'musculi_pedis',
+    name: 'Fußmuskeln',
+    latinName: 'Musculi pedis',
+    system: 'Muskelsystem',
+    exploreOnly: true,
+    description:
+      'Die kurzen Fußmuskeln liegen vor allem an der Fußsohle. Sie spannen das Fußgewölbe und bewegen die Zehen.',
+    facts: [
+      'Großzehenballen: Abductor hallucis, flexor hallucis brevis und adductor hallucis.',
+      'Dazu Musculus flexor digitorum brevis, flexor accessorius (quadratus plantae), abductor digiti minimi, die Mm. lumbricales und interossei sowie auf dem Fußrücken Musculus extensor hallucis brevis.',
+      'Gemeinsam mit der Plantaraponeurose halten sie das Längs- und Quergewölbe; bei Schwäche droht ein Senk- oder Plattfuß.',
+    ],
+    color: '#b04a3c',
+  },
+
   // ── Herz-Kreislauf-System ──────────────────────────────────────
   {
     id: 'aorta',

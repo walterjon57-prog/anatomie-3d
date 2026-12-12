@@ -79,6 +79,24 @@ const MAPPING: Record<
   gastrocnemius: { source: 'isa', fma: ['FMA45956', 'FMA45959'] },
   soleus: { source: 'isa', fma: ['FMA22542'] },
   tibialis_anterior: { source: 'isa', fma: ['FMA22532'] },
+  // Unterarm, Hand und Fuß (jeweils beide Körperseiten)
+  flexores_antebrachii: {
+    source: 'isa',
+    fma: ['FMA38459', 'FMA38462', 'FMA38469', 'FMA38478', 'FMA38481', 'FMA38453', 'FMA38558', 'FMA38559'],
+  },
+  extensores_antebrachii: {
+    source: 'isa',
+    fma: [
+      'FMA38485', 'FMA38494', 'FMA38497', 'FMA38500', 'FMA38503', 'FMA38506', 'FMA38512', 'FMA38515', 'FMA38518', 'FMA38521', 'FMA38524', 'FMA37704',
+    ],
+  },
+  musculi_manus: {
+    source: 'isa',
+    fma: [
+      'FMA37373', 'FMA37378', 'FMA37379', 'FMA37382', 'FMA37383', 'FMA37384', 'FMA46119', 'FMA46120', 'FMA71318', 'FMA71319', 'FMA71320',
+    ],
+  },
+  musculi_pedis: { source: 'isa', fma: ['FMA65046', 'FMA51141'] }, // kurze Fußsohlenmuskeln + M. extensor hallucis brevis
   carpi_manus: {
     fma: [
       'FMA24435', 'FMA24436', 'FMA24437', 'FMA24438', 'FMA24439', 'FMA24440', 'FMA24441', 'FMA24442', 'FMA24443', 'FMA24444', 'FMA24446', 'FMA24447', 'FMA24448', 'FMA24449', 'FMA23725', 'FMA24445',
