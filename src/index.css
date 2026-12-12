@@ -570,9 +570,6 @@ canvas {
 }
 
 .labels-toggle {
-  position: absolute;
-  left: 0.75rem;
-  top: 0.75rem;
   padding: 0.35rem 0.7rem;
   font: inherit;
   font-size: 0.8rem;
@@ -584,9 +581,6 @@ canvas {
 }
 
 .opacity-control {
-  position: absolute;
-  left: 0.75rem;
-  top: 3.2rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -679,9 +673,6 @@ canvas {
   }
   .sidebar-toggle {
     display: block;
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
     padding: 0.5rem 0.75rem;
     font: inherit;
     font-size: 0.85rem;
@@ -692,13 +683,7 @@ canvas {
     cursor: pointer;
   }
   .labels-toggle {
-    top: 0.5rem;
-    left: 9rem;
     padding: 0.5rem 0.7rem;
-  }
-  .opacity-control {
-    top: 3.4rem;
-    left: 0.5rem;
   }
   .opacity-control input {
     width: 7rem;
@@ -775,6 +760,7 @@ canvas {
   .info-panel__isolate,
   .quiz-options button,
   .tutor-toggle,
+  .tools-toggle,
   .labels-toggle {
     min-height: 2.75rem;
   }
@@ -1241,9 +1227,6 @@ canvas {
 }
 
 .section-controls {
-  position: absolute;
-  left: 0.75rem;
-  top: 5.8rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -1282,9 +1265,7 @@ canvas {
 
 @media (max-width: 720px) {
   .section-controls {
-    top: 6.4rem;
-    left: 0.5rem;
-    max-width: calc(100% - 1rem);
+    max-width: 100%;
   }
   .section-controls input[type='range'] {
     width: 7rem;
@@ -1338,4 +1319,183 @@ canvas {
 .path-list__count {
   font-size: 0.85rem;
   opacity: 0.75;
+}
+
+/* ---------- Einklappbare Bereiche ---------- */
+.collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.25s ease, opacity 0.2s ease, visibility 0s;
+}
+.collapsible__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.collapsible--closed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* visibility erst nach dem Einklappen umschalten */
+  transition: grid-template-rows 0.25s ease, opacity 0.2s ease, visibility 0s 0.25s;
+}
+
+/* Werkzeugleiste oben links: Container fängt keine Gesten ab, nur Buttons/Panels. */
+.viewport-tools {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  max-width: calc(100% - 1.5rem);
+  pointer-events: none;
+}
+.viewport-tools__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.viewport-tools__bar > *,
+.viewport-tools__panel > .collapsible__inner > * {
+  pointer-events: auto;
+}
+.viewport-tools__panel {
+  max-width: 100%;
+}
+.viewport-tools__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding-bottom: 2px;
+}
+.viewport-tools__panel.collapsible--closed .viewport-tools__stack > * {
+  pointer-events: none;
+}
+
+.tools-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tools-toggle--open,
+.tools-toggle--active {
+  border-color: #3b82f6;
+}
+/* Punkt zeigt: ein Werkzeug (Deckkraft, Auseinanderziehen, Schnitt) ist aktiv */
+.tools-toggle--active:not(.tools-toggle--open)::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  background: #3b82f6;
+  border-radius: 50%;
+}
+
+.tools-toggle__chevron,
+.info-panel__chevron {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+.tools-toggle--open .tools-toggle__chevron {
+  transform: translateY(1px) rotate(225deg);
+}
+
+/* Infopanel: Kopfleiste als Klappschalter */
+.info-panel h2 {
+  margin: 0;
+}
+.info-panel__bar {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  width: 100%;
+  padding: 0;
+  padding-right: 2.5rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.info-panel--empty .info-panel__bar {
+  padding-right: 0;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.info-panel__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.info-panel--empty .info-panel__title {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.info-panel__bar .info-panel__latin {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.info-panel__chevron {
+  align-self: center;
+  margin-left: auto;
+  transform: translateY(1px) rotate(225deg);
+}
+.info-panel--collapsed .info-panel__chevron {
+  transform: translateY(-2px) rotate(45deg);
+}
+.info-panel--selected .info-panel__chevron {
+  position: absolute;
+  top: 1.45rem;
+  right: 4rem;
+}
+.info-panel--collapsed {
+  padding-block: 0.6rem;
+}
+.info-panel--selected .collapsible__inner {
+  padding-top: 0.5rem;
+}
+.info-panel--collapsed.info-panel--selected .info-panel__close {
+  top: 0.4rem;
+}
+.info-panel--collapsed.info-panel--selected .info-panel__chevron {
+  top: 1.05rem;
+}
+
+@media (max-width: 720px) {
+  .viewport-tools {
+    top: 0.5rem;
+    left: 0.5rem;
+    max-width: calc(100% - 1rem);
+  }
+  /* Platz für den KI-Tutor-Knopf oben rechts */
+  .viewport-tools--tutor {
+    max-width: calc(100% - 6.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsible,
+  .collapsible--closed,
+  .tools-toggle__chevron,
+  .info-panel__chevron {
+    transition: none;
+  }
 }

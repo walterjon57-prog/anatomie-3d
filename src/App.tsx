@@ -3,6 +3,7 @@ import { usePersistedState } from './state/usePersistedState'
 import { AnatomyScene } from './components/scene/AnatomyScene'
 import { AuthMenu } from './components/ui/AuthMenu'
 import { Header, type AppMode } from './components/ui/Header'
+import { Collapsible } from './components/ui/Collapsible'
 import { InfoPanel } from './components/ui/InfoPanel'
 import { LoadingOverlay } from './components/ui/LoadingOverlay'
 import { ProgressDashboard } from './components/ui/ProgressDashboard'
@@ -49,6 +50,8 @@ export default function App() {
   const [clipFlip, setClipFlip] = useState(false)
   // Mobil: Seitenleiste als ausklappbare Schublade (auf großen Bildschirmen ohne Wirkung).
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  // Werkzeuge (Deckkraft, Auseinanderziehen, Schnitt …) sind standardmäßig eingeklappt.
+  const [toolsOpen, setToolsOpen] = useState(false)
   // Nach Abmeldung nicht im Fortschritt-Reiter hängen bleiben.
   const mode: AppMode = requestedMode === 'progress' && auth.user === null ? 'explore' : requestedMode
 
@@ -99,6 +102,7 @@ export default function App() {
   }, [mode, singleView, autoIsolating, exitIsolation, select])
 
   // Bei Auswahl mit Auto-Einzelansicht bewegt der Regler nur die ausgewählte Struktur.
+  const toolsActive = explode > 0 || clipAxis !== 'off' || opacity < 1
   const effectiveScope: ExplodeScope = autoIsolating ? 'selected' : explodeScope
 
   const toggleIsolation = () => {
@@ -210,61 +214,73 @@ export default function App() {
             section={mode === 'explore' && clipAxis !== 'off' ? { axis: clipAxis, position: clipPos, flip: clipFlip } : null}
           />
           {mode === 'explore' && (
-            <button
-              type="button"
-              className="sidebar-toggle"
-              aria-expanded={sidebarOpen}
-              onClick={() => setSidebarOpen((v) => !v)}
-            >
-              ☰ Strukturen
-            </button>
-          )}
-          {mode === 'explore' && (
-            <button
-              type="button"
-              className={`labels-toggle${showLabels ? ' labels-toggle--on' : ''}`}
-              aria-pressed={showLabels}
-              onClick={() => setShowLabels(!showLabels)}
-            >
-              Beschriftungen {showLabels ? 'aus' : 'an'}
-            </button>
-          )}
-          {mode === 'explore' && (
-            <label className="opacity-control">
-              Deckkraft
-              <input
-                type="range"
-                min={0.1}
-                max={1}
-                step={0.05}
-                value={opacity}
-                onChange={(e) => setOpacity(Number(e.target.value))}
-              />
-              <span>{Math.round(opacity * 100)} %</span>
-            </label>
-          )}
-          {mode === 'explore' && (
-            <SectionControls
-              explode={explode}
-              onExplodeChange={setExplode}
-              explodeScope={effectiveScope}
-              onExplodeScopeChange={setExplodeScope}
-              scopeLocked={autoIsolating}
-              autoIsolate={explore.autoIsolate}
-              onAutoIsolateChange={explore.setAutoIsolate}
-              hasSelection={explore.selectedId !== null}
-              isolated={singleView}
-              onToggleIsolation={toggleIsolation}
-              axis={clipAxis}
-              onAxisChange={(a) => {
-                setClipAxis(a)
-                if (a !== 'off') setClipPos((CLIP_RANGE[a].min + CLIP_RANGE[a].max) / 2)
-              }}
-              position={clipPos}
-              onPositionChange={setClipPos}
-              flip={clipFlip}
-              onFlipChange={setClipFlip}
-            />
+            <div className={`viewport-tools${auth.enabled ? ' viewport-tools--tutor' : ''}`}>
+              <div className="viewport-tools__bar">
+                <button
+                  type="button"
+                  className="sidebar-toggle"
+                  aria-expanded={sidebarOpen}
+                  onClick={() => setSidebarOpen((v) => !v)}
+                >
+                  ☰ Strukturen
+                </button>
+                <button
+                  type="button"
+                  className={`labels-toggle${showLabels ? ' labels-toggle--on' : ''}`}
+                  aria-pressed={showLabels}
+                  onClick={() => setShowLabels(!showLabels)}
+                >
+                  Beschriftungen {showLabels ? 'aus' : 'an'}
+                </button>
+                <button
+                  type="button"
+                  className={`tools-toggle${toolsOpen ? ' tools-toggle--open' : ''}${toolsActive ? ' tools-toggle--active' : ''}`}
+                  aria-expanded={toolsOpen}
+                  aria-controls="tools-panel"
+                  onClick={() => setToolsOpen((v) => !v)}
+                >
+                  Werkzeuge
+                  <span className="tools-toggle__chevron" aria-hidden="true" />
+                </button>
+              </div>
+              <Collapsible open={toolsOpen} id="tools-panel" className="viewport-tools__panel">
+                <div className="viewport-tools__stack">
+                  <label className="opacity-control">
+                    Deckkraft
+                    <input
+                      type="range"
+                      min={0.1}
+                      max={1}
+                      step={0.05}
+                      value={opacity}
+                      onChange={(e) => setOpacity(Number(e.target.value))}
+                    />
+                    <span>{Math.round(opacity * 100)} %</span>
+                  </label>
+                  <SectionControls
+                    explode={explode}
+                    onExplodeChange={setExplode}
+                    explodeScope={effectiveScope}
+                    onExplodeScopeChange={setExplodeScope}
+                    scopeLocked={autoIsolating}
+                    autoIsolate={explore.autoIsolate}
+                    onAutoIsolateChange={explore.setAutoIsolate}
+                    hasSelection={explore.selectedId !== null}
+                    isolated={singleView}
+                    onToggleIsolation={toggleIsolation}
+                    axis={clipAxis}
+                    onAxisChange={(a) => {
+                      setClipAxis(a)
+                      if (a !== 'off') setClipPos((CLIP_RANGE[a].min + CLIP_RANGE[a].max) / 2)
+                    }}
+                    position={clipPos}
+                    onPositionChange={setClipPos}
+                    flip={clipFlip}
+                    onFlipChange={setClipFlip}
+                  />
+                </div>
+              </Collapsible>
+            </div>
           )}
           {mode === 'explore' ? (
             <InfoPanel

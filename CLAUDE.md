@@ -75,6 +75,7 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 - CI: `.github/workflows/ci.yml` führt bei Push auf `main` und bei Pull Requests `npm ci`, Lint, Tests und Build aus (Node-Version aus `.nvmrc`).
 
 ## Roadmap
+29. ✅ Mehr Sichtfläche (Erkunden-Modus): Deckkraft, Auseinanderziehen, Auto-Isolieren und Schnitt stecken hinter dem Schalter „Werkzeuge“ (standardmäßig eingeklappt, Punkt am Schalter zeigt ein aktives Werkzeug); „☰ Strukturen“, „Beschriftungen“ und „Werkzeuge“ sitzen in einer Leiste (`viewport-tools`). Das Infopanel unten hat eine klappbare Kopfleiste (mobil startet es kompakt mit Namen). Gemeinsame Komponente `Collapsible` (CSS-Grid-Animation, eingeklappt `inert` + `pointer-events: none`, damit Gesten aufs Modell durchgehen).
 28. ✅ Veröffentlichung: GitHub Pages über `.github/workflows/pages.yml` (Build mit `VITE_BASE=/<repo>/`, Modell-URL über `import.meta.env.BASE_URL`); Web-App-Manifest und Apple-Icons für „Zum Home-Bildschirm“ auf dem iPhone. Supabase-Zugangsdaten müssten als Repository-Secrets `VITE_SUPABASE_*` in den Build – ohne sie läuft die Seite ohne Konten.
 27. ✅ „Fortschritt zurücksetzen“ in der Pfadliste leert die abgeschlossenen Pfade (`clearCompleted` in `usePath`).
 26. ✅ „Als Karteikarten“ auf dem letzten Pfad-Schritt: Runde nur über die Pfad-Strukturen (`useFlashcards.startWith`).
