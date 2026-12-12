@@ -4,6 +4,7 @@ import { AuthMenu } from './components/ui/AuthMenu'
 import { Header, type AppMode } from './components/ui/Header'
 import { InfoPanel } from './components/ui/InfoPanel'
 import { LoadingOverlay } from './components/ui/LoadingOverlay'
+import { ProgressDashboard } from './components/ui/ProgressDashboard'
 import { QuizPanel } from './components/ui/QuizPanel'
 import { StructureSidebar } from './components/ui/StructureSidebar'
 import { TutorPanel } from './components/ui/TutorPanel'
@@ -18,12 +19,14 @@ import type { PartHighlight } from './types/anatomy'
 import { getQuizHighlights } from './utils/quiz'
 
 export default function App() {
-  const [mode, setMode] = useState<AppMode>('explore')
+  const [requestedMode, setMode] = useState<AppMode>('explore')
   const explore = useAnatomyState()
   const quiz = useQuiz()
   const auth = useAuth()
   const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
+  // Nach Abmeldung nicht im Fortschritt-Reiter hängen bleiben.
+  const mode: AppMode = requestedMode === 'progress' && auth.user === null ? 'explore' : requestedMode
 
   // Beendetes Quiz einmalig im Lernfortschritt speichern (nur angemeldet).
   const { status, questions, answers } = quiz
@@ -61,6 +64,7 @@ export default function App() {
       <Header
         mode={mode}
         onModeChange={changeMode}
+        showProgress={signedIn}
         trailing={<AuthMenu auth={auth} progressVersion={progressVersion} />}
       />
       <main className="app-main">
@@ -75,6 +79,9 @@ export default function App() {
             onShowAll={explore.showAll}
           />
         )}
+        {mode === 'progress' ? (
+          <ProgressDashboard progressVersion={progressVersion} onStartQuiz={() => changeMode('quiz')} />
+        ) : (
         <div className="viewport">
           <AnatomyScene
             structures={scene.structures}
@@ -94,6 +101,7 @@ export default function App() {
           <LoadingOverlay />
           {modelSource?.attribution && <p className="attribution">{modelSource.attribution}</p>}
         </div>
+        )}
       </main>
     </div>
   )

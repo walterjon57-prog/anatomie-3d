@@ -1,27 +1,30 @@
 import type { ReactNode } from 'react'
 
-export type AppMode = 'explore' | 'quiz'
+export type AppMode = 'explore' | 'quiz' | 'progress'
 
 interface HeaderProps {
   mode: AppMode
   onModeChange: (mode: AppMode) => void
   /** Platz rechts in der Kopfzeile, z. B. für das Konto-Menü. */
   trailing?: ReactNode
+  /** Lernfortschritt-Reiter nur für angemeldete Personen. */
+  showProgress?: boolean
 }
 
 const MODES: { id: AppMode; label: string }[] = [
   { id: 'explore', label: 'Erkunden' },
   { id: 'quiz', label: 'Quiz' },
+  { id: 'progress', label: 'Fortschritt' },
 ]
 
 /** Kopfzeile mit Titel, Moduswahl und Steuerungshinweisen. */
-export function Header({ mode, onModeChange, trailing }: HeaderProps) {
+export function Header({ mode, onModeChange, trailing, showProgress }: HeaderProps) {
   return (
     <header className="app-header">
       <div className="app-header__brand">
         <h1>Anatomie 3D</h1>
         <div className="mode-switch" role="tablist" aria-label="Modus">
-          {MODES.map((m) => (
+          {MODES.filter((m) => m.id !== 'progress' || showProgress).map((m) => (
             <button
               key={m.id}
               type="button"

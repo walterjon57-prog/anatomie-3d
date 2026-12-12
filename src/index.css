@@ -755,3 +755,120 @@ body,
   opacity: 0.5;
   cursor: default;
 }
+
+/* ---------- Lernfortschritt-Dashboard ---------- */
+.dash {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+.dash h2 {
+  margin: 0 0 1rem;
+}
+
+.dash h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.dash--empty {
+  max-width: 28rem;
+}
+
+.dash__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.dash__tile,
+.dash__card {
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.dash__tile strong {
+  display: block;
+  font-size: 1.6rem;
+}
+
+.dash__tile span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dash__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.dash__card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash__card li {
+  margin-bottom: 0.75rem;
+}
+
+.dash__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.dash__row span:last-child {
+  color: var(--muted);
+}
+
+.dash__bar {
+  height: 6px;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.dash__bar > div {
+  height: 100%;
+  background: var(--accent);
+}
+
+.dash__days {
+  display: flex;
+  gap: 0.5rem;
+  height: 7rem;
+}
+
+.dash__day {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.dash__day-bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.dash__day-bar > div {
+  background: var(--accent);
+  border-radius: 3px;
+}

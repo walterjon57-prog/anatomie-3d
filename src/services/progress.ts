@@ -1,3 +1,4 @@
+import type { AnswerRecord } from '../types/progress'
 import type { QuizAnswer, QuizQuestion } from '../types/quiz'
 import { supabase } from './supabase'
 
@@ -24,4 +25,21 @@ export async function fetchProgressSummary(): Promise<ProgressSummary> {
   const { data, error } = await supabase.from('quiz_answers').select('correct')
   if (error) throw error
   return { total: data.length, correct: data.filter((r) => r.correct).length }
+}
+
+/** Alle gespeicherten Antworten der angemeldeten Person (für das Lernfortschritt-Dashboard). */
+export async function fetchAnswerRecords(): Promise<AnswerRecord[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('quiz_answers')
+    .select('structure_id, kind, correct, created_at')
+    .order('created_at', { ascending: true })
+    .limit(10000)
+  if (error) throw error
+  return data.map((r) => ({
+    structureId: r.structure_id,
+    kind: r.kind,
+    correct: r.correct,
+    createdAt: r.created_at,
+  }))
 }
