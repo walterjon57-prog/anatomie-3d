@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { usePersistedState } from './state/usePersistedState'
 import { AnatomyScene } from './components/scene/AnatomyScene'
 import { AuthMenu } from './components/ui/AuthMenu'
 import { Header, type AppMode } from './components/ui/Header'
@@ -30,8 +31,8 @@ export default function App() {
   const auth = useAuth()
   const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
-  const [showLabels, setShowLabels] = useState(false)
-  const [opacity, setOpacity] = useState(1)
+  const [showLabels, setShowLabels] = usePersistedState('showLabels', false, (v): v is boolean => typeof v === 'boolean')
+  const [opacity, setOpacity] = usePersistedState('opacity', 1, (v): v is number => typeof v === 'number' && v >= 0.1 && v <= 1)
   const [explode, setExplode] = useState(0)
   const [explodeScope, setExplodeScope] = useState<ExplodeScope>('all')
   // Zählt hoch, damit die Kamera beim Einzeln-Betrachten erneut auf die Auswahl fährt.
@@ -191,7 +192,7 @@ export default function App() {
               type="button"
               className={`labels-toggle${showLabels ? ' labels-toggle--on' : ''}`}
               aria-pressed={showLabels}
-              onClick={() => setShowLabels((v) => !v)}
+              onClick={() => setShowLabels(!showLabels)}
             >
               Beschriftungen {showLabels ? 'aus' : 'an'}
             </button>
