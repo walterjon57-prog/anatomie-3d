@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { AnatomyScene } from './components/scene/AnatomyScene'
+import { AuthMenu } from './components/ui/AuthMenu'
 import { Header, type AppMode } from './components/ui/Header'
 import { InfoPanel } from './components/ui/InfoPanel'
 import { LoadingOverlay } from './components/ui/LoadingOverlay'
@@ -7,7 +8,9 @@ import { QuizPanel } from './components/ui/QuizPanel'
 import { StructureSidebar } from './components/ui/StructureSidebar'
 import { modelSource } from './data/modelSource'
 import { structures } from './data/structures'
+import { saveQuizAnswers } from './services/progress'
 import { useAnatomyState } from './state/useAnatomyState'
+import { useAuth } from './state/useAuth'
 import { useQuiz } from './state/useQuiz'
 import type { PartHighlight } from './types/anatomy'
 import { getQuizHighlights } from './utils/quiz'
@@ -16,6 +19,18 @@ export default function App() {
   const [mode, setMode] = useState<AppMode>('explore')
   const explore = useAnatomyState()
   const quiz = useQuiz()
+  const auth = useAuth()
+  const [progressVersion, setProgressVersion] = useState(0)
+
+  // Beendetes Quiz einmalig im Lernfortschritt speichern (nur angemeldet).
+  const { status, questions, answers } = quiz
+  const signedIn = auth.user !== null
+  useEffect(() => {
+    if (status !== 'finished' || !signedIn) return
+    saveQuizAnswers(questions, answers)
+      .then(() => setProgressVersion((v) => v + 1))
+      .catch((err) => console.warn('Quiz-Ergebnis konnte nicht gespeichert werden:', err))
+  }, [status, signedIn, questions, answers])
 
   const changeMode = (next: AppMode) => {
     quiz.reset()
@@ -40,7 +55,11 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header mode={mode} onModeChange={changeMode} />
+      <Header
+        mode={mode}
+        onModeChange={changeMode}
+        trailing={<AuthMenu auth={auth} progressVersion={progressVersion} />}
+      />
       <main className="app-main">
         {mode === 'explore' && (
           <StructureSidebar

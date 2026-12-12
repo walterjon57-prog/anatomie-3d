@@ -35,7 +35,7 @@ src/
 scripts/                Node-Skripte (z. B. GLB-Generator), laufen mit `node *.ts`
 public/models/          GLB-Modelle
 ```
-Später: `src/services/` (Supabase, KI-Tutor).
+
 
 ## 3D-Modelle
 - Die geladene Datei steht in `src/data/modelSource.ts` (`null` = nur Platzhalter).
@@ -65,6 +65,6 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 2. ✅ GLB-Ladestrecke mit Platzhalter-Fallback, Strukturen ein-/ausblenden, Suche
    - offen: echte anatomische Modelle einbinden (Quelle/Lizenz noch zu klären)
 3. ✅ Quiz-Modus: „Finde die Struktur“ (Klick im Modell) und „Was ist das?“ (Multiple Choice), Rückmeldung, Auswertung
-   - Ergebnisse werden noch nicht gespeichert (folgt mit Schritt 4)
-4. Supabase: Konten & Lernfortschritt
+4. ✅ Supabase: Konten & Lernfortschritt (E-Mail/Passwort, Quiz-Antworten werden gespeichert)
+   - Einrichtung: `supabase/schema.sql` im Supabase-SQL-Editor ausführen, `.env.example` → `.env.local` füllen; ohne Zugangsdaten läuft die App ohne Konten
 5. KI-Tutor

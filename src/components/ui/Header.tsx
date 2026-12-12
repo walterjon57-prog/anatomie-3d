@@ -1,8 +1,12 @@
+import type { ReactNode } from 'react'
+
 export type AppMode = 'explore' | 'quiz'
 
 interface HeaderProps {
   mode: AppMode
   onModeChange: (mode: AppMode) => void
+  /** Platz rechts in der Kopfzeile, z. B. für das Konto-Menü. */
+  trailing?: ReactNode
 }
 
 const MODES: { id: AppMode; label: string }[] = [
@@ -11,7 +15,7 @@ const MODES: { id: AppMode; label: string }[] = [
 ]
 
 /** Kopfzeile mit Titel, Moduswahl und Steuerungshinweisen. */
-export function Header({ mode, onModeChange }: HeaderProps) {
+export function Header({ mode, onModeChange, trailing }: HeaderProps) {
   return (
     <header className="app-header">
       <div className="app-header__brand">
@@ -37,6 +41,7 @@ export function Header({ mode, onModeChange }: HeaderProps) {
         <span>Rechtsklick + Ziehen: verschieben</span>
         <span>Klick: Struktur auswählen</span>
       </p>
+      {trailing}
     </header>
   )
 }

@@ -528,3 +528,81 @@ body,
     border-bottom: 1px solid var(--border);
   }
 }
+
+/* ---------- Konto ---------- */
+.auth {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.auth__user {
+  color: var(--muted);
+}
+
+.auth__form {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 18rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.auth__form h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.auth__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.auth__form input {
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.auth__error,
+.auth__notice {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.auth__error {
+  color: #f87171;
+}
+
+.auth__notice {
+  color: var(--muted);
+}
+
+.auth__switch {
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.auth__switch:hover {
+  color: var(--text);
+}
