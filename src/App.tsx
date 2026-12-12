@@ -26,6 +26,7 @@ export default function App() {
   const auth = useAuth()
   const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
+  const [showLabels, setShowLabels] = useState(false)
   // Nach Abmeldung nicht im Fortschritt-Reiter hängen bleiben.
   const mode: AppMode = requestedMode === 'progress' && auth.user === null ? 'explore' : requestedMode
 
@@ -108,7 +109,18 @@ export default function App() {
             onSelect={handleSelect}
             focusId={mode === 'explore' ? explore.selectedId : null}
             onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
+            showLabels={mode === 'explore' && showLabels}
           />
+          {mode === 'explore' && (
+            <button
+              type="button"
+              className={`labels-toggle${showLabels ? ' labels-toggle--on' : ''}`}
+              aria-pressed={showLabels}
+              onClick={() => setShowLabels((v) => !v)}
+            >
+              Beschriftungen {showLabels ? 'aus' : 'an'}
+            </button>
+          )}
           {mode === 'explore' ? (
             <InfoPanel structure={explore.selected} onClose={() => explore.select(null)} />
           ) : (

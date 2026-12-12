@@ -1,8 +1,11 @@
+import { useCallback, useMemo, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
 import { AnatomyModel } from './AnatomyModel'
 import { CameraFocus } from './CameraFocus'
+import { LabelProjector } from './LabelProjector'
+import { StructureLabels } from './StructureLabels'
 
 interface AnatomySceneProps {
   structures: AnatomyStructure[]
@@ -13,11 +16,32 @@ interface AnatomySceneProps {
   focusId?: string | null
   /** Klick ins Leere (kein Objekt getroffen). */
   onBackgroundClick?: () => void
+  /** Namen der sichtbaren Strukturen im Modell einblenden. */
+  showLabels?: boolean
 }
 
 /** 3D-Ansicht: Kamera, Licht, Steuerung und das Anatomie-Modell. */
-export function AnatomyScene({ structures, highlights, dimOthers, onSelect, focusId = null, onBackgroundClick }: AnatomySceneProps) {
+export function AnatomyScene({
+  structures,
+  highlights,
+  dimOthers,
+  onSelect,
+  focusId = null,
+  onBackgroundClick,
+  showLabels = false,
+}: AnatomySceneProps) {
+  const [labelElements] = useState(() => new Map<string, HTMLElement>())
+  const registerLabel = useCallback(
+    (id: string, el: HTMLElement | null) => {
+      if (el) labelElements.set(id, el)
+      else labelElements.delete(id)
+    },
+    [labelElements],
+  )
+  const labelIds = useMemo(() => structures.map((s) => s.id), [structures])
+
   return (
+    <>
     <Canvas
       shadows
       camera={{ position: [2.5, 2.2, 4.5], fov: 45 }}
@@ -37,6 +61,9 @@ export function AnatomyScene({ structures, highlights, dimOthers, onSelect, focu
       {/* Drehen: linke Maustaste · Zoomen: Mausrad · Verschieben: rechte Maustaste */}
       <OrbitControls makeDefault target={[0, 1.5, 0]} minDistance={1.5} maxDistance={10} enableDamping />
       <CameraFocus focusId={focusId} />
+      <LabelProjector ids={labelIds} elements={labelElements} enabled={showLabels} priorityId={focusId} />
     </Canvas>
+    {showLabels && <StructureLabels structures={structures} register={registerLabel} selectedId={focusId} />}
+    </>
   )
 }
