@@ -37,6 +37,34 @@ const entries: ModelOnly[] = [
     color: '#ddd0b3',
   },
   {
+    id: 'ossa_manus',
+    name: 'Handknochen',
+    latinName: 'Ossa manus',
+    system: 'Skelettsystem',
+    description:
+      'Das Handskelett besteht aus acht Handwurzelknochen, fünf Mittelhandknochen und den Fingergliedern. Es macht die Hand zugleich beweglich und belastbar.',
+    facts: [
+      'Jede Hand hat 27 Knochen: 8 Handwurzel-, 5 Mittelhand- und 14 Fingerknochen.',
+      'Daumen haben zwei Glieder, die übrigen Finger drei (Grund-, Mittel- und Endglied).',
+      'Das Kahnbein (Os scaphoideum) bricht am häufigsten und heilt wegen seiner schwachen Durchblutung oft schlecht.',
+    ],
+    color: '#e8dcc0',
+  },
+  {
+    id: 'ossa_pedis',
+    name: 'Fußknochen',
+    latinName: 'Ossa pedis',
+    system: 'Skelettsystem',
+    description:
+      'Das Fußskelett besteht aus sieben Fußwurzelknochen, fünf Mittelfußknochen und den Zehengliedern. Es trägt das Körpergewicht und federt den Gang ab.',
+    facts: [
+      'Jeder Fuß hat 26 Knochen: 7 Fußwurzel-, 5 Mittelfuß- und 14 Zehenknochen.',
+      'Das Fersenbein (Calcaneus) ist der größte Fußknochen; an ihm setzt die Achillessehne an.',
+      'Das Sprungbein (Talus) bildet mit Schienbein und Wadenbein das obere Sprunggelenk.',
+    ],
+    color: '#e0d3b6',
+  },
+  {
     id: 'clavicula',
     name: 'Schlüsselbein',
     latinName: 'Clavicula',
