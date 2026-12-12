@@ -50,34 +50,36 @@ const MAPPING: Record<string, { fma: string[]; exclude?: string[]; excludeFma?: 
   ren: { fma: ['FMA7204', 'FMA7205'] },
   vesica_urinaria: { fma: ['FMA15900'] },
   cerebrum: { fma: ['FMA50801'] }, // Gehirn
-  // Handknochen beider Seiten: Handwurzel (8), Mittelhand (5), Fingerglieder (14)
-  ossa_manus: {
+  carpi_manus: {
     fma: [
-      'FMA24435', 'FMA24436', 'FMA24437', 'FMA24438', 'FMA24439', 'FMA24440', 'FMA24441', 'FMA24442',
-      'FMA24443', 'FMA24444', 'FMA24446', 'FMA24447', 'FMA24448', 'FMA24449', 'FMA23725', 'FMA24445',
-      'FMA24464', 'FMA24465', 'FMA24466', 'FMA24467', 'FMA24468', 'FMA24469', 'FMA24470', 'FMA24471',
-      'FMA24472', 'FMA24473',
-      'FMA24450', 'FMA24451', 'FMA24452', 'FMA24453', 'FMA24454', 'FMA65470', 'FMA71915', 'FMA71908',
-      'FMA71916', 'FMA66791',
-      'FMA24455', 'FMA24456', 'FMA24457', 'FMA24458', 'FMA23938', 'FMA23940', 'FMA23942', 'FMA23944',
-      'FMA24459', 'FMA24460', 'FMA24461', 'FMA24462', 'FMA24463', 'FMA23951', 'FMA23953', 'FMA23955',
-      'FMA23957', 'FMA23959',
+      'FMA24435', 'FMA24436', 'FMA24437', 'FMA24438', 'FMA24439', 'FMA24440', 'FMA24441', 'FMA24442', 'FMA24443', 'FMA24444', 'FMA24446', 'FMA24447', 'FMA24448', 'FMA24449', 'FMA23725', 'FMA24445',
     ],
-  },
-  // Fußknochen beider Seiten: Fußwurzel (7), Mittelfuß (5), Zehenglieder (14)
-  ossa_pedis: {
+  }, // Handwurzel (beide Seiten)
+  metacarpi: {
     fma: [
-      'FMA24482', 'FMA24483', 'FMA24497', 'FMA24498', 'FMA24500', 'FMA24501', 'FMA24521', 'FMA24522',
-      'FMA24523', 'FMA24524', 'FMA24525', 'FMA24526', 'FMA24528', 'FMA24529',
-      'FMA24507', 'FMA24508', 'FMA24509', 'FMA24510', 'FMA24511', 'FMA24512', 'FMA24513', 'FMA24514',
-      'FMA24515', 'FMA24516',
-      'FMA43253', 'FMA43254', 'FMA32634', 'FMA32635', 'FMA32636', 'FMA32637', 'FMA32638', 'FMA32639',
-      'FMA32640', 'FMA32641', 'FMA32642', 'FMA32643', 'FMA32644', 'FMA32645', 'FMA32646', 'FMA32647',
-      'FMA230986', 'FMA230988',
-      'FMA32650', 'FMA32651', 'FMA32652', 'FMA32653', 'FMA32654', 'FMA32655', 'FMA32656', 'FMA32657',
-      'FMA32658', 'FMA32659',
+      'FMA24464', 'FMA24465', 'FMA24466', 'FMA24467', 'FMA24468', 'FMA24469', 'FMA24470', 'FMA24471', 'FMA24472', 'FMA24473',
     ],
-  },
+  }, // Mittelhand (beide Seiten)
+  phalanges_manus: {
+    fma: [
+      'FMA24450', 'FMA24451', 'FMA24452', 'FMA24453', 'FMA24454', 'FMA65470', 'FMA71915', 'FMA71908', 'FMA71916', 'FMA66791', 'FMA24455', 'FMA24456', 'FMA24457', 'FMA24458', 'FMA23938', 'FMA23940', 'FMA23942', 'FMA23944', 'FMA24459', 'FMA24460', 'FMA24461', 'FMA24462', 'FMA24463', 'FMA23951', 'FMA23953', 'FMA23955', 'FMA23957', 'FMA23959',
+    ],
+  }, // Fingerglieder (beide Seiten)
+  tarsi: {
+    fma: [
+      'FMA24482', 'FMA24483', 'FMA24497', 'FMA24498', 'FMA24500', 'FMA24501', 'FMA24521', 'FMA24522', 'FMA24523', 'FMA24524', 'FMA24525', 'FMA24526', 'FMA24528', 'FMA24529',
+    ],
+  }, // Fußwurzel (beide Seiten)
+  metatarsi: {
+    fma: [
+      'FMA24507', 'FMA24508', 'FMA24509', 'FMA24510', 'FMA24511', 'FMA24512', 'FMA24513', 'FMA24514', 'FMA24515', 'FMA24516',
+    ],
+  }, // Mittelfuß (beide Seiten)
+  phalanges_pedis: {
+    fma: [
+      'FMA43253', 'FMA43254', 'FMA32634', 'FMA32635', 'FMA32636', 'FMA32637', 'FMA32638', 'FMA32639', 'FMA32640', 'FMA32641', 'FMA32642', 'FMA32643', 'FMA32644', 'FMA32645', 'FMA32646', 'FMA32647', 'FMA230986', 'FMA230988', 'FMA32650', 'FMA32651', 'FMA32652', 'FMA32653', 'FMA32654', 'FMA32655', 'FMA32656', 'FMA32657', 'FMA32658', 'FMA32659',
+    ],
+  }, // Zehenglieder (beide Seiten)
 }
 
 /** Zielhöhe der Szene – passt zu den Platzhaltern (Fuß ≈ 0, Scheitel ≈ 3,5). */

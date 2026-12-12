@@ -37,32 +37,88 @@ const entries: ModelOnly[] = [
     color: '#ddd0b3',
   },
   {
-    id: 'ossa_manus',
-    name: 'Handknochen',
-    latinName: 'Ossa manus',
+    id: 'carpi_manus',
+    name: 'Handwurzelknochen',
+    latinName: 'Ossa carpi',
     system: 'Skelettsystem',
     description:
-      'Das Handskelett besteht aus acht Handwurzelknochen, fünf Mittelhandknochen und den Fingergliedern. Es macht die Hand zugleich beweglich und belastbar.',
+      'Die acht Handwurzelknochen liegen in zwei Reihen zwischen Unterarm und Mittelhand und bilden die Grundlage des Handgelenks.',
     facts: [
-      'Jede Hand hat 27 Knochen: 8 Handwurzel-, 5 Mittelhand- und 14 Fingerknochen.',
-      'Daumen haben zwei Glieder, die übrigen Finger drei (Grund-, Mittel- und Endglied).',
+      'Proximale Reihe: Kahnbein, Mondbein, Dreiecksbein und Erbsenbein.',
+      'Distale Reihe: großes und kleines Vieleckbein, Kopfbein und Hakenbein.',
       'Das Kahnbein (Os scaphoideum) bricht am häufigsten und heilt wegen seiner schwachen Durchblutung oft schlecht.',
     ],
     color: '#e8dcc0',
   },
   {
-    id: 'ossa_pedis',
-    name: 'Fußknochen',
-    latinName: 'Ossa pedis',
+    id: 'metacarpi',
+    name: 'Mittelhandknochen',
+    latinName: 'Ossa metacarpi',
     system: 'Skelettsystem',
     description:
-      'Das Fußskelett besteht aus sieben Fußwurzelknochen, fünf Mittelfußknochen und den Zehengliedern. Es trägt das Körpergewicht und federt den Gang ab.',
+      'Die fünf Mittelhandknochen bilden die Handfläche und verbinden die Handwurzel mit den Fingern.',
     facts: [
-      'Jeder Fuß hat 26 Knochen: 7 Fußwurzel-, 5 Mittelfuß- und 14 Zehenknochen.',
-      'Das Fersenbein (Calcaneus) ist der größte Fußknochen; an ihm setzt die Achillessehne an.',
-      'Das Sprungbein (Talus) bildet mit Schienbein und Wadenbein das obere Sprunggelenk.',
+      'Sie werden vom Daumen zum Kleinfinger mit I bis V nummiert.',
+      'Die Köpfchen bilden die „Knöchel“ der Faust.',
+      'Der erste Mittelhandknochen ist besonders beweglich und ermöglicht das Greifen des Daumens (Opposition).',
+    ],
+    color: '#e2d5b8',
+  },
+  {
+    id: 'phalanges_manus',
+    name: 'Fingerglieder',
+    latinName: 'Phalanges manus',
+    system: 'Skelettsystem',
+    description:
+      'Die 14 Fingerknochen jeder Hand sind die Glieder der Finger: Grund-, Mittel- und Endglied.',
+    facts: [
+      'Der Daumen hat nur zwei Glieder (Grund- und Endglied), die übrigen Finger drei.',
+      'Die Endglieder tragen die Fingernägel.',
+      'Die Fingerglieder sind über Scharniergelenke verbunden und nur beugbar bzw. streckbar.',
+    ],
+    color: '#ede1c6',
+  },
+  {
+    id: 'tarsi',
+    name: 'Fußwurzelknochen',
+    latinName: 'Ossa tarsi',
+    system: 'Skelettsystem',
+    description:
+      'Die sieben Fußwurzelknochen bilden den hinteren Teil des Fußes und tragen mit dem Sprunggelenk das Körpergewicht.',
+    facts: [
+      'Sprungbein (Talus) und Fersenbein (Calcaneus) bilden die hintere Reihe.',
+      'Das Fersenbein ist der größte Fußknochen; an ihm setzt die Achillessehne an.',
+      'Außerdem: Kahnbein, Würfelbein und drei Keilbeine.',
     ],
     color: '#e0d3b6',
+  },
+  {
+    id: 'metatarsi',
+    name: 'Mittelfußknochen',
+    latinName: 'Ossa metatarsi',
+    system: 'Skelettsystem',
+    description:
+      'Die fünf Mittelfußknochen verbinden Fußwurzel und Zehen und bilden das Quer- und Längsgewölbe des Fußes mit.',
+    facts: [
+      'Sie werden von der Großzehe zur Kleinzehe mit I bis V nummiert.',
+      'Der Mittelfußknochen V ist durch die Muskelzüge häufig von Abrissbrüchen betroffen.',
+      'Beim Abrollen des Fußes tragen die Köpfchen das Körpergewicht.',
+    ],
+    color: '#d9ccae',
+  },
+  {
+    id: 'phalanges_pedis',
+    name: 'Zehenglieder',
+    latinName: 'Phalanges pedis',
+    system: 'Skelettsystem',
+    description:
+      'Die 14 Zehenknochen jedes Fußes: Die Großzehe hat zwei Glieder, die übrigen Zehen drei.',
+    facts: [
+      'Die Großzehe (Hallux) trägt beim Abstoßen den größten Teil der Last.',
+      'Die Zehenglieder sind deutlich kürzer als die Fingerglieder.',
+      'Gegenüber der Hand ist die Beweglichkeit der Zehen stark eingeschränkt.',
+    ],
+    color: '#e6d9bc',
   },
   {
     id: 'clavicula',
