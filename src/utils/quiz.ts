@@ -34,18 +34,38 @@ interface QuizOptions {
   length?: number
   /** Antwortmöglichkeiten bei `identify` (inkl. richtiger Antwort). */
   optionCount?: number
+  /** Gewichte pro Struktur-ID (größer = wahrscheinlicher gefragt); fehlende IDs zählen 1. */
+  weights?: ReadonlyMap<string, number>
   rng?: Rng
 }
 
-/** Erzeugt ein gemischtes Quiz: pro Struktur je eine Frage jedes Typs. */
+/** Wählt `count` Einträge gewichtet ohne Zurücklegen (Efraimidis-Spirakis). */
+function pickWeighted<T extends { targetId: string }>(
+  items: readonly T[],
+  count: number,
+  weights: ReadonlyMap<string, number>,
+  rng: Rng,
+): T[] {
+  return items
+    .map((item) => {
+      const w = Math.max(weights.get(item.targetId) ?? 1, 1e-6)
+      return { item, key: Math.pow(rng(), 1 / w) }
+    })
+    .sort((a, b) => b.key - a.key)
+    .slice(0, count)
+    .map((x) => x.item)
+}
+
+/** Erzeugt ein gemischtes Quiz: pro Struktur je eine Frage jedes Typs, optional nach Gewichten. */
 export function createQuiz(
   structures: readonly AnatomyStructure[],
-  { length = 10, optionCount = 4, rng = Math.random }: QuizOptions = {},
+  { length = 10, optionCount = 4, weights, rng = Math.random }: QuizOptions = {},
 ): QuizQuestion[] {
   const kinds: QuestionKind[] = ['locate', 'identify']
   const pool = structures.flatMap((s) => kinds.map((kind) => ({ kind, targetId: s.id })))
+  const chosen = weights ? pickWeighted(pool, length, weights, rng) : pool
 
-  return shuffleWithoutRepeats(pool, rng)
+  return shuffleWithoutRepeats(chosen, rng)
     .slice(0, length)
     .map((q, i) => ({
       id: `frage-${i + 1}`,

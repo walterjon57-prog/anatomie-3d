@@ -10,12 +10,13 @@ import { StructureSidebar } from './components/ui/StructureSidebar'
 import { TutorPanel } from './components/ui/TutorPanel'
 import { modelSource } from './data/modelSource'
 import { structures } from './data/structures'
-import { saveQuizAnswers } from './services/progress'
+import { fetchAnswerRecords, saveQuizAnswers } from './services/progress'
 import { useAnatomyState } from './state/useAnatomyState'
 import { useAuth } from './state/useAuth'
 import { useQuiz } from './state/useQuiz'
 import { useTutor } from './state/useTutor'
 import type { PartHighlight } from './types/anatomy'
+import { computeStructureWeights } from './utils/progress'
 import { getQuizHighlights } from './utils/quiz'
 
 export default function App() {
@@ -38,9 +39,25 @@ export default function App() {
       .catch((err) => console.warn('Quiz-Ergebnis konnte nicht gespeichert werden:', err))
   }, [status, signedIn, questions, answers])
 
-  const changeMode = (next: AppMode) => {
+  // Gewichte fürs gezielte Üben: beim Betreten des Quiz bzw. nach jedem gespeicherten Quiz neu laden.
+  const [weights, setWeights] = useState<ReadonlyMap<string, number> | null>(null)
+  const [practiceWeak, setPracticeWeak] = useState(false)
+  useEffect(() => {
+    if (mode !== 'quiz' || !signedIn) return
+    let cancelled = false
+    fetchAnswerRecords()
+      .then((records) => !cancelled && setWeights(computeStructureWeights(records, structures)))
+      .catch(() => !cancelled && setWeights(null))
+    return () => {
+      cancelled = true
+    }
+  }, [mode, signedIn, progressVersion])
+  const quizWeights = signedIn ? weights : null
+
+  const changeMode = (next: AppMode, weak = false) => {
     quiz.reset()
     explore.select(null)
+    setPracticeWeak(weak)
     setMode(next)
   }
 
@@ -63,7 +80,7 @@ export default function App() {
     <div className="app">
       <Header
         mode={mode}
-        onModeChange={changeMode}
+        onModeChange={(m) => changeMode(m)}
         showProgress={signedIn}
         trailing={<AuthMenu auth={auth} progressVersion={progressVersion} />}
       />
@@ -80,7 +97,7 @@ export default function App() {
           />
         )}
         {mode === 'progress' ? (
-          <ProgressDashboard progressVersion={progressVersion} onStartQuiz={() => changeMode('quiz')} />
+          <ProgressDashboard progressVersion={progressVersion} onStartQuiz={(weak) => changeMode('quiz', weak)} />
         ) : (
         <div className="viewport">
           <AnatomyScene
@@ -93,7 +110,13 @@ export default function App() {
           {mode === 'explore' ? (
             <InfoPanel structure={explore.selected} onClose={() => explore.select(null)} />
           ) : (
-            <QuizPanel quiz={quiz} onExit={() => changeMode('explore')} />
+            <QuizPanel
+              quiz={quiz}
+              onExit={() => changeMode('explore')}
+              weights={quizWeights}
+              practiceWeak={practiceWeak}
+              onPracticeWeakChange={setPracticeWeak}
+            />
           )}
           {mode === 'explore' && auth.enabled && (
             <TutorPanel tutor={tutor} structure={explore.selected}

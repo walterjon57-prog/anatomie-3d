@@ -70,3 +70,27 @@ export function computeProgressStats(
     lastDays,
   }
 }
+
+/**
+ * Gewichte fürs gezielte Üben: noch nie geübte Strukturen und solche mit vielen Fehlern
+ * werden wahrscheinlicher gefragt, sicher beherrschte seltener.
+ */
+export function computeStructureWeights(
+  records: AnswerRecord[],
+  structures: AnatomyStructure[],
+): Map<string, number> {
+  const tallies = new Map<string, Tally>()
+  for (const r of records) {
+    const t = tallies.get(r.structureId) ?? emptyTally()
+    add(t, r.correct)
+    tallies.set(r.structureId, t)
+  }
+  return new Map(
+    structures.map((s) => {
+      const t = tallies.get(s.id)
+      if (!t || t.total === 0) return [s.id, 2] // neu
+      const wrongRate = 1 - t.correct / t.total
+      return [s.id, 0.3 + 4 * wrongRate]
+    }),
+  )
+}

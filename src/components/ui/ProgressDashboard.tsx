@@ -7,7 +7,7 @@ import { computeProgressStats } from '../../utils/progress'
 interface ProgressDashboardProps {
   /** Ändert sich nach dem Speichern eines Quiz → Daten neu laden. */
   progressVersion: number
-  onStartQuiz: () => void
+  onStartQuiz: (practiceWeak?: boolean) => void
 }
 
 const percent = (t: Tally) => (t.total === 0 ? 0 : Math.round((t.correct / t.total) * 100))
@@ -51,7 +51,7 @@ export function ProgressDashboard({ progressVersion, onStartQuiz }: ProgressDash
       <section className="dash dash--empty">
         <h2>Noch kein Lernfortschritt</h2>
         <p>Beantworte ein Quiz, dann erscheinen hier deine Ergebnisse.</p>
-        <button type="button" className="btn btn--primary" onClick={onStartQuiz}>Quiz starten</button>
+        <button type="button" className="btn btn--primary" onClick={() => onStartQuiz()}>Quiz starten</button>
       </section>
     )
   }
@@ -111,7 +111,12 @@ export function ProgressDashboard({ progressVersion, onStartQuiz }: ProgressDash
         </div>
       </div>
 
-      <button type="button" className="btn btn--primary" onClick={onStartQuiz}>Weiter üben</button>
+      <div className="quiz-panel__actions">
+        {stats.weakest.length > 0 && (
+          <button type="button" className="btn btn--primary" onClick={() => onStartQuiz(true)}>Schwächen üben</button>
+        )}
+        <button type="button" className="btn" onClick={() => onStartQuiz()}>Weiter üben</button>
+      </div>
     </section>
   )
 }

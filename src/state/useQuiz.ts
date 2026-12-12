@@ -51,7 +51,11 @@ function quizReducer(state: QuizState, action: QuizAction): QuizState {
 export function useQuiz() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
 
-  const start = useCallback(() => dispatch({ type: 'start', questions: createQuiz(structures) }), [])
+  const start = useCallback(
+    (weights?: ReadonlyMap<string, number>) =>
+      dispatch({ type: 'start', questions: createQuiz(structures, { weights }) }),
+    [],
+  )
   const answer = useCallback((chosenId: string) => dispatch({ type: 'answer', chosenId }), [])
   const next = useCallback(() => dispatch({ type: 'next' }), [])
   const reset = useCallback(() => dispatch({ type: 'reset' }), [])

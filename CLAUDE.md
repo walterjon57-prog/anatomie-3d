@@ -75,3 +75,4 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 5. ✅ KI-Tutor: Chat im Erkunden-Modus (nur angemeldet), Kontext = gewählte Struktur
    - Backend: Supabase Edge Function `supabase/functions/tutor` ruft die Claude-API auf; Key nur als Secret
    - Einrichtung: `supabase functions deploy tutor` und `supabase secrets set ANTHROPIC_API_KEY=…` (optional `TUTOR_MODEL`)
+6. ✅ Schwächen üben: Quiz gewichtet Strukturen nach Lernfortschritt (`computeStructureWeights` in `utils/progress.ts`, `weights` in `createQuiz`); Schalter im Quiz-Panel und Button „Schwächen üben“ im Dashboard (nur angemeldet)

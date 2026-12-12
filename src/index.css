@@ -882,3 +882,10 @@ body,
   background: var(--accent);
   border-radius: 3px;
 }
+
+.quiz-panel__option {
+  display: block;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}

@@ -6,11 +6,17 @@ import type { QuizQuestion } from '../../types/quiz'
 interface QuizPanelProps {
   quiz: QuizController
   onExit: () => void
+  /** Gewichte aus dem Lernfortschritt; `null`, wenn nicht angemeldet oder noch nicht geladen. */
+  weights: ReadonlyMap<string, number> | null
+  practiceWeak: boolean
+  onPracticeWeakChange: (value: boolean) => void
 }
 
 /** Karte mit Quiz-Start, aktueller Frage, Rückmeldung und Auswertung. */
-export function QuizPanel({ quiz, onExit }: QuizPanelProps) {
+export function QuizPanel(props: QuizPanelProps) {
+  const { quiz, weights, practiceWeak, onPracticeWeakChange } = props
   useQuizKeyboard(quiz)
+  const startQuiz = () => quiz.start(practiceWeak && weights ? weights : undefined)
 
   if (quiz.status === 'idle') {
     return (
@@ -26,8 +32,18 @@ export function QuizPanel({ quiz, onExit }: QuizPanelProps) {
             <strong>Was ist das?</strong> Benenne die markierte Struktur.
           </li>
         </ul>
+        {weights && (
+          <label className="quiz-panel__option">
+            <input
+              type="checkbox"
+              checked={practiceWeak}
+              onChange={(e) => onPracticeWeakChange(e.target.checked)}
+            />{' '}
+            Schwächen üben (schwierige und neue Strukturen häufiger)
+          </label>
+        )}
         <div className="quiz-panel__actions">
-          <button type="button" className="btn btn--primary" onClick={quiz.start}>
+          <button type="button" className="btn btn--primary" onClick={startQuiz}>
             Quiz starten
           </button>
         </div>
@@ -35,7 +51,7 @@ export function QuizPanel({ quiz, onExit }: QuizPanelProps) {
     )
   }
 
-  if (quiz.status === 'finished') return <QuizSummary quiz={quiz} onExit={onExit} />
+  if (quiz.status === 'finished') return <QuizSummary {...props} startQuiz={startQuiz} />
 
   const { question, currentAnswer, index, questions } = quiz
   if (!question) return null
@@ -133,7 +149,7 @@ function OptionList({
   )
 }
 
-function QuizSummary({ quiz, onExit }: QuizPanelProps) {
+function QuizSummary({ quiz, onExit, startQuiz }: QuizPanelProps & { startQuiz: () => void }) {
   const total = quiz.questions.length
   const percent = total > 0 ? Math.round((quiz.score / total) * 100) : 0
   const verdict = percent >= 90 ? 'Ausgezeichnet!' : percent >= 70 ? 'Gut gemacht!' : 'Weiter üben!'
@@ -164,7 +180,7 @@ function QuizSummary({ quiz, onExit }: QuizPanelProps) {
         <p>Alle Fragen richtig beantwortet.</p>
       )}
       <div className="quiz-panel__actions">
-        <button type="button" className="btn btn--primary" onClick={quiz.start}>
+        <button type="button" className="btn btn--primary" onClick={startQuiz}>
           Neues Quiz
         </button>
         <button type="button" className="btn" onClick={onExit}>
