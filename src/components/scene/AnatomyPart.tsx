@@ -2,31 +2,41 @@ import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { useCursor } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
 import { MeshStandardMaterial, type Mesh, type Object3D } from 'three'
-import type { AnatomyStructure } from '../../types/anatomy'
+import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
 import { createPrimitiveGeometry } from '../../utils/createPrimitiveGeometry'
 
 interface AnatomyPartProps {
   structure: AnatomyStructure
   /** Knoten aus dem GLB-Modell. Fehlt er, werden die Platzhalter-Formen gezeigt. */
   node: Object3D | null
-  selected: boolean
-  /** true, wenn eine andere Struktur ausgewählt ist → diese wird abgeblendet. */
+  highlight: PartHighlight | null
+  /** true → Struktur wird halbtransparent abgeblendet. */
   dimmed: boolean
   onSelect: (id: string) => void
 }
 
+/** Leuchtfarbe und -stärke je Hervorhebung. */
+const HIGHLIGHT_STYLE: Record<PartHighlight | 'hover', { emissive: string; intensity: number }> = {
+  selected: { emissive: '#3b82f6', intensity: 0.45 },
+  correct: { emissive: '#22c55e', intensity: 0.55 },
+  wrong: { emissive: '#ef4444', intensity: 0.6 },
+  hover: { emissive: '#60a5fa', intensity: 0.25 },
+}
+
 interface HighlightState {
   color: string
-  selected: boolean
+  highlight: PartHighlight | null
   hovered: boolean
   dimmed: boolean
 }
 
 /** Setzt Farbe, Hervorhebung und Transparenz eines Three.js-Materials (imperativ). */
-function applyHighlight(material: MeshStandardMaterial, { color, selected, hovered, dimmed }: HighlightState) {
+function applyHighlight(material: MeshStandardMaterial, { color, highlight, hovered, dimmed }: HighlightState) {
+  const style = HIGHLIGHT_STYLE[highlight ?? 'hover']
+  const glow = highlight !== null || hovered
   material.color.set(color)
-  material.emissive.set(selected ? '#3b82f6' : hovered ? '#60a5fa' : '#000000')
-  material.emissiveIntensity = selected ? 0.45 : hovered ? 0.25 : 0
+  material.emissive.set(glow ? style.emissive : '#000000')
+  material.emissiveIntensity = glow ? style.intensity : 0
   if (material.transparent !== dimmed) {
     material.transparent = dimmed
     material.depthWrite = !dimmed
@@ -36,7 +46,7 @@ function applyHighlight(material: MeshStandardMaterial, { color, selected, hover
 }
 
 /** Eine anklickbare Struktur mit Hover- und Auswahl-Hervorhebung. */
-export function AnatomyPart({ structure, node, selected, dimmed, onSelect }: AnatomyPartProps) {
+export function AnatomyPart({ structure, node, highlight, dimmed, onSelect }: AnatomyPartProps) {
   const [hovered, setHovered] = useState(false)
   useCursor(hovered)
 
@@ -45,8 +55,8 @@ export function AnatomyPart({ structure, node, selected, dimmed, onSelect }: Ana
   useEffect(() => () => material.dispose(), [material])
 
   useLayoutEffect(() => {
-    applyHighlight(material, { color: structure.color, selected, hovered, dimmed })
-  }, [material, structure.color, selected, hovered, dimmed])
+    applyHighlight(material, { color: structure.color, highlight, hovered, dimmed })
+  }, [material, structure.color, highlight, hovered, dimmed])
 
   // GLB-Meshes auf das Struktur-Material umstellen.
   useLayoutEffect(() => {

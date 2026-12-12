@@ -14,6 +14,11 @@ function buildSpine(): PrimitiveMesh[] {
   return vertebrae
 }
 
+/** Schneller Zugriff auf eine Struktur über ihre ID. */
+export function getStructure(id: string): AnatomyStructure | undefined {
+  return structures.find((s) => s.id === id)
+}
+
 /** Platzhalter-Strukturen. Werden später durch echte Modelle ersetzt. */
 export const structures: AnatomyStructure[] = [
   {

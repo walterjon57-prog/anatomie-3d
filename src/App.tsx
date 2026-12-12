@@ -1,30 +1,72 @@
+import { useMemo, useState } from 'react'
 import { AnatomyScene } from './components/scene/AnatomyScene'
-import { Header } from './components/ui/Header'
+import { Header, type AppMode } from './components/ui/Header'
 import { InfoPanel } from './components/ui/InfoPanel'
+import { LoadingOverlay } from './components/ui/LoadingOverlay'
+import { QuizPanel } from './components/ui/QuizPanel'
 import { StructureSidebar } from './components/ui/StructureSidebar'
 import { modelSource } from './data/modelSource'
 import { structures } from './data/structures'
 import { useAnatomyState } from './state/useAnatomyState'
+import { useQuiz } from './state/useQuiz'
+import type { PartHighlight } from './types/anatomy'
+import { getQuizHighlights } from './utils/quiz'
 
 export default function App() {
-  const state = useAnatomyState()
+  const [mode, setMode] = useState<AppMode>('explore')
+  const explore = useAnatomyState()
+  const quiz = useQuiz()
+
+  const changeMode = (next: AppMode) => {
+    quiz.reset()
+    explore.select(null)
+    setMode(next)
+  }
+
+  const scene = useMemo(() => {
+    if (mode === 'quiz') {
+      // Im Quiz sind immer alle Strukturen sichtbar.
+      return { structures, ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
+    }
+    const highlights = new Map<string, PartHighlight>()
+    if (explore.selectedId) highlights.set(explore.selectedId, 'selected')
+    return { structures: explore.visibleStructures, highlights, dimOthers: explore.selectedId !== null }
+  }, [mode, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
+
+  const handleSelect = (id: string) => {
+    if (mode === 'explore') explore.select(id)
+    else if (quiz.question?.kind === 'locate' && !quiz.currentAnswer) quiz.answer(id)
+  }
 
   return (
     <div className="app">
-      <Header />
+      <Header mode={mode} onModeChange={changeMode} />
       <main className="app-main">
-        <StructureSidebar
-          structures={structures}
-          selectedId={state.selectedId}
-          hiddenIds={state.hiddenIds}
-          onFocus={state.focus}
-          onToggleVisibility={state.toggleVisibility}
-          onSetSystemVisibility={state.setSystemVisibility}
-          onShowAll={state.showAll}
-        />
+        {mode === 'explore' && (
+          <StructureSidebar
+            structures={structures}
+            selectedId={explore.selectedId}
+            hiddenIds={explore.hiddenIds}
+            onFocus={explore.focus}
+            onToggleVisibility={explore.toggleVisibility}
+            onSetSystemVisibility={explore.setSystemVisibility}
+            onShowAll={explore.showAll}
+          />
+        )}
         <div className="viewport">
-          <AnatomyScene structures={state.visibleStructures} selectedId={state.selectedId} onSelect={state.select} />
-          <InfoPanel structure={state.selected} onClose={() => state.select(null)} />
+          <AnatomyScene
+            structures={scene.structures}
+            highlights={scene.highlights}
+            dimOthers={scene.dimOthers}
+            onSelect={handleSelect}
+            onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
+          />
+          {mode === 'explore' ? (
+            <InfoPanel structure={explore.selected} onClose={() => explore.select(null)} />
+          ) : (
+            <QuizPanel quiz={quiz} onExit={() => changeMode('explore')} />
+          )}
+          <LoadingOverlay />
           {modelSource?.attribution && <p className="attribution">{modelSource.attribution}</p>}
         </div>
       </main>

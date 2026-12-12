@@ -33,6 +33,9 @@ export interface AnatomyStructure {
   placeholderMeshes: PrimitiveMesh[]
 }
 
+/** Hervorhebung einer Struktur in der 3D-Ansicht. */
+export type PartHighlight = 'selected' | 'correct' | 'wrong'
+
 /** Beschreibt die GLB-Datei, aus der die Strukturen geladen werden. */
 export interface ModelSource {
   /** Pfad relativ zu `public/`, z. B. `/models/koerper.glb`. */

@@ -1,14 +1,17 @@
 import { Suspense, useMemo } from 'react'
-import { Html, useGLTF } from '@react-three/drei'
+import { useGLTF } from '@react-three/drei'
 import type { Object3D } from 'three'
 import { modelSource } from '../../data/modelSource'
-import type { AnatomyStructure } from '../../types/anatomy'
+import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
 import { AnatomyPart } from './AnatomyPart'
 import { ModelErrorBoundary } from './ModelErrorBoundary'
 
 interface AnatomyModelProps {
   structures: AnatomyStructure[]
-  selectedId: string | null
+  /** Hervorgehobene Strukturen (ID → Art der Hervorhebung). */
+  highlights: ReadonlyMap<string, PartHighlight>
+  /** true → alle nicht hervorgehobenen Strukturen werden abgeblendet. */
+  dimOthers: boolean
   onSelect: (id: string) => void
 }
 
@@ -24,13 +27,8 @@ export function AnatomyModel(props: AnatomyModelProps) {
 
   return (
     <ModelErrorBoundary fallback={placeholders}>
-      <Suspense
-        fallback={
-          <Html center>
-            <div className="scene-loading">3D-Modell wird geladen …</div>
-          </Html>
-        }
-      >
+      {/* Ladeanzeige: LoadingOverlay (außerhalb des Canvas) */}
+      <Suspense fallback={null}>
         <GltfParts {...props} url={modelSource.url} />
       </Suspense>
     </ModelErrorBoundary>
@@ -58,7 +56,7 @@ function GltfParts({ url, ...props }: AnatomyModelProps & { url: string }) {
   return <Parts {...props} nodes={nodes} />
 }
 
-function Parts({ structures, selectedId, onSelect, nodes }: AnatomyModelProps & { nodes: NodeMap }) {
+function Parts({ structures, highlights, dimOthers, onSelect, nodes }: AnatomyModelProps & { nodes: NodeMap }) {
   return (
     <>
       {structures.map((s) => (
@@ -66,8 +64,8 @@ function Parts({ structures, selectedId, onSelect, nodes }: AnatomyModelProps & 
           key={s.id}
           structure={s}
           node={nodes.get(s.id) ?? null}
-          selected={s.id === selectedId}
-          dimmed={selectedId !== null && s.id !== selectedId}
+          highlight={highlights.get(s.id) ?? null}
+          dimmed={dimOthers && !highlights.has(s.id)}
           onSelect={onSelect}
         />
       ))}

@@ -24,14 +24,14 @@ Lerninhalte. Geplant sind Nutzerkonten mit Lernfortschritt und ein KI-Tutor.
 ```
 src/
   main.tsx              Einstiegspunkt
-  App.tsx               Layout: Seitenleiste + 3D-Ansicht + Infopanel
+  App.tsx               Layout und Moduswahl (Erkunden / Quiz), verbindet Zustand und Ansicht
   components/
     scene/              Alles innerhalb des <Canvas> (Szene, Licht, Modell-Laden, Strukturen)
-    ui/                 Normale React-UI (Seitenleiste, Infopanel, Kopfzeile)
+    ui/                 Normale React-UI (Seitenleiste, Info-/Quiz-Panel, Kopfzeile, Ladeanzeige)
   data/                 Anatomie-Inhalte (structures.ts) und Modellquelle (modelSource.ts)
-  state/                UI-Zustand als Hook (Auswahl, Sichtbarkeit)
+  state/                Zustand als Hooks (useAnatomyState: Auswahl/Sichtbarkeit, useQuiz: Quiz-Ablauf)
   types/                Gemeinsame TypeScript-Typen
-  utils/                Reine Hilfsfunktionen (Suche, Geometrie)
+  utils/                Reine Hilfsfunktionen (Suche, Geometrie, Quiz-Generator)
 scripts/                Node-Skripte (z. B. GLB-Generator), laufen mit `node *.ts`
 public/models/          GLB-Modelle
 ```
@@ -45,6 +45,15 @@ Später: `src/services/` (Supabase, KI-Tutor).
 - Lizenz beachten: Bei CC-BY-SA-Modellen `attribution` in `modelSource` setzen – sie wird in der Ansicht angezeigt.
 - Aktuell: Test-Modell `placeholder-body.glb`, erzeugt aus den Platzhaltern.
 
+## Hervorhebung in der 3D-Szene
+Die Szene bekommt eine Map `ID → 'selected' | 'correct' | 'wrong'` plus `dimOthers`.
+Erkunden: Auswahl = blau. Quiz: gesuchte Struktur = grün, fälschlich gewählte = rot.
+Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der Szene.
+
+## Hinweise
+- Kein drei-`<Html>` innerhalb des Canvas für Overlays – verursacht beim Aus-/Einhängen React-Fehler.
+  UI-Overlays als normales DOM über dem Canvas (z. B. `LoadingOverlay` mit `useProgress`).
+
 ## Befehle
 - `npm run dev` – Entwicklungsserver (http://localhost:5173)
 - `npm run build` – Typprüfung + Produktions-Build
@@ -55,6 +64,7 @@ Später: `src/services/` (Supabase, KI-Tutor).
 1. ✅ Grundgerüst: 3D-Szene, Kamera-Steuerung, anklickbares Platzhaltermodell mit Infopanel
 2. ✅ GLB-Ladestrecke mit Platzhalter-Fallback, Strukturen ein-/ausblenden, Suche
    - offen: echte anatomische Modelle einbinden (Quelle/Lizenz noch zu klären)
-3. Lernmodus / Quiz
+3. ✅ Quiz-Modus: „Finde die Struktur“ (Klick im Modell) und „Was ist das?“ (Multiple Choice), Rückmeldung, Auswertung
+   - Ergebnisse werden noch nicht gespeichert (folgt mit Schritt 4)
 4. Supabase: Konten & Lernfortschritt
 5. KI-Tutor

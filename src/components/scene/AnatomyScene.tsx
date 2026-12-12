@@ -1,21 +1,24 @@
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
-import type { AnatomyStructure } from '../../types/anatomy'
+import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
 import { AnatomyModel } from './AnatomyModel'
 
 interface AnatomySceneProps {
   structures: AnatomyStructure[]
-  selectedId: string | null
-  onSelect: (id: string | null) => void
+  highlights: ReadonlyMap<string, PartHighlight>
+  dimOthers: boolean
+  onSelect: (id: string) => void
+  /** Klick ins Leere (kein Objekt getroffen). */
+  onBackgroundClick?: () => void
 }
 
 /** 3D-Ansicht: Kamera, Licht, Steuerung und das Anatomie-Modell. */
-export function AnatomyScene({ structures, selectedId, onSelect }: AnatomySceneProps) {
+export function AnatomyScene({ structures, highlights, dimOthers, onSelect, onBackgroundClick }: AnatomySceneProps) {
   return (
     <Canvas
       shadows
       camera={{ position: [2.5, 2.2, 4.5], fov: 45 }}
-      onPointerMissed={() => onSelect(null)} // Klick ins Leere hebt die Auswahl auf
+      onPointerMissed={() => onBackgroundClick?.()}
     >
       <color attach="background" args={['#0f172a']} />
       <ambientLight intensity={0.4} />
@@ -24,7 +27,7 @@ export function AnatomyScene({ structures, selectedId, onSelect }: AnatomySceneP
       <directionalLight position={[-4, 2, -3]} intensity={0.4} />
 
       <group position={[0, -0.2, 0]}>
-        <AnatomyModel structures={structures} selectedId={selectedId} onSelect={onSelect} />
+        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} onSelect={onSelect} />
         <ContactShadows position={[0, -0.25, 0]} opacity={0.5} scale={6} blur={2.5} far={4} />
       </group>
 
