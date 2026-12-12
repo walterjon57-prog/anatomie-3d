@@ -7,16 +7,19 @@ import { InfoPanel } from './components/ui/InfoPanel'
 import { LoadingOverlay } from './components/ui/LoadingOverlay'
 import { ProgressDashboard } from './components/ui/ProgressDashboard'
 import { FlashcardPanel } from './components/ui/FlashcardPanel'
+import { PathPanel } from './components/ui/PathPanel'
 import { QuizPanel } from './components/ui/QuizPanel'
 import { StructureSidebar } from './components/ui/StructureSidebar'
 import { TutorPanel } from './components/ui/TutorPanel'
 import { modelSource } from './data/modelSource'
+import { getPathStructures } from './data/learningPaths'
 import { getQuizStructures } from './data/quizScope'
 import { structures } from './data/structures'
 import { fetchAnswerRecords, saveQuizAnswers } from './services/progress'
 import { useAnatomyState } from './state/useAnatomyState'
 import { useAuth } from './state/useAuth'
 import { useFlashcards } from './state/useFlashcards'
+import { usePath } from './state/usePath'
 import { useQuiz } from './state/useQuiz'
 import { useTutor } from './state/useTutor'
 import type { PartHighlight } from './types/anatomy'
@@ -31,6 +34,7 @@ export default function App() {
   const explore = useAnatomyState()
   const quiz = useQuiz()
   const cards = useFlashcards()
+  const paths = usePath()
   const auth = useAuth()
   const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
@@ -109,6 +113,7 @@ export default function App() {
   const changeMode = (next: AppMode, weak = false, due = false) => {
     quiz.reset()
     cards.reset()
+    paths.reset()
     explore.exitIsolation()
     explore.select(null)
     setPracticeWeak(weak || due)
@@ -123,6 +128,12 @@ export default function App() {
       return { structures: getQuizStructures(quiz.scope), ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
     }
     const highlights = new Map<string, PartHighlight>()
+    if (mode === 'paths') {
+      // Lernpfad: nur die Strukturen des Pfads, der aktuelle Schritt hervorgehoben.
+      const id = paths.step?.structureId ?? null
+      if (id) highlights.set(id, 'selected')
+      return { structures: paths.path ? getPathStructures(paths.path) : [], highlights, dimOthers: id !== null }
+    }
     if (mode === 'cards') {
       // Karteikarten: nur der Bereich ist sichtbar, die aktuelle Karte hervorgehoben.
       if (cards.cardId) highlights.set(cards.cardId, 'selected')
@@ -130,7 +141,7 @@ export default function App() {
     }
     if (explore.selectedId) highlights.set(explore.selectedId, 'selected')
     return { structures: explore.visibleStructures, highlights, dimOthers: explore.selectedId !== null }
-  }, [mode, cards.scope, cards.cardId, quiz.scope, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
+  }, [mode, paths.path, paths.step, cards.scope, cards.cardId, quiz.scope, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
 
   const handleSelect = (id: string) => {
     if (mode === 'explore') explore.select(id)
@@ -176,7 +187,7 @@ export default function App() {
             highlights={scene.highlights}
             dimOthers={scene.dimOthers}
             onSelect={handleSelect}
-            focusId={mode === 'explore' ? explore.selectedId : mode === 'cards' ? cards.cardId : null}
+            focusId={mode === 'explore' ? explore.selectedId : mode === 'cards' ? cards.cardId : mode === 'paths' ? (paths.step?.structureId ?? null) : null}
             onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
             showLabels={mode === 'explore' && showLabels}
             opacity={mode === 'explore' ? opacity : 1}
@@ -250,6 +261,8 @@ export default function App() {
               isolated={singleView}
               onToggleIsolation={toggleIsolation}
             />
+          ) : mode === 'paths' ? (
+            <PathPanel paths={paths} onExit={() => changeMode('explore')} />
           ) : mode === 'cards' ? (
             <FlashcardPanel cards={cards} onExit={() => changeMode('explore')} />
           ) : (

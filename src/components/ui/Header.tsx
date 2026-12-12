@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type AppMode = 'explore' | 'quiz' | 'cards' | 'progress'
+export type AppMode = 'explore' | 'quiz' | 'cards' | 'paths' | 'progress'
 
 interface HeaderProps {
   mode: AppMode
@@ -15,6 +15,7 @@ const MODES: { id: AppMode; label: string }[] = [
   { id: 'explore', label: 'Erkunden' },
   { id: 'quiz', label: 'Quiz' },
   { id: 'cards', label: 'Karteikarten' },
+  { id: 'paths', label: 'Lernpfade' },
   { id: 'progress', label: 'Fortschritt' },
 ]
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Difficulty } from '../types/quiz'
 import { createQuiz } from '../utils/quiz'
 import { filterByDifficulty } from './difficulty'
+import { getPathStructures, learningPaths } from './learningPaths'
 import { getQuizStructures } from './quizScope'
 import { quizStructures, structures } from './structures'
 
@@ -87,5 +88,26 @@ describe('Quiz-Bereiche und Schwierigkeit', () => {
         for (const o of q.options) expect(allowed.has(o)).toBe(true)
       }
     }
+  })
+})
+
+describe('Lernpfade', () => {
+  it('hat eindeutige IDs und genug Schritte', () => {
+    expect(new Set(learningPaths.map((p) => p.id)).size).toBe(learningPaths.length)
+    for (const p of learningPaths) expect(p.steps.length, p.id).toBeGreaterThanOrEqual(4)
+  })
+
+  it('verweist nur auf vorhandene Strukturen, jede höchstens einmal je Pfad', () => {
+    const known = new Set(structures.map((s) => s.id))
+    for (const p of learningPaths) {
+      const ids = p.steps.map((s) => s.structureId)
+      for (const id of ids) expect(known.has(id), `${p.id}: ${id}`).toBe(true)
+      expect(new Set(ids).size, p.id).toBe(ids.length)
+      for (const step of p.steps) expect(step.text.trim(), `${p.id}: ${step.structureId}`).not.toBe('')
+    }
+  })
+
+  it('liefert für jeden Pfad alle Strukturen der Szene', () => {
+    for (const p of learningPaths) expect(getPathStructures(p)).toHaveLength(p.steps.length)
   })
 })

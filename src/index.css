@@ -1279,3 +1279,43 @@ canvas {
     width: 7rem;
   }
 }
+
+/* Lernpfade */
+.path-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.path-list__item {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+}
+.path-list__item span {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.path-dots {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.path-dots button {
+  flex: 1;
+  height: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+}
+.path-dots button.is-done {
+  background: rgba(96, 165, 250, 0.55);
+}
+.path-dots button.is-active {
+  background: #60a5fa;
+}
