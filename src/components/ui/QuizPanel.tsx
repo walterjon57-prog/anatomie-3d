@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
-import { getStructure } from '../../data/structures'
+import { useEffect, useState } from 'react'
+import { DIFFICULTY_LABELS, filterByDifficulty } from '../../data/difficulty'
+import { getStructure, structures } from '../../data/structures'
 import type { QuizController } from '../../state/useQuiz'
-import type { QuizQuestion } from '../../types/quiz'
+import type { Difficulty, QuizQuestion } from '../../types/quiz'
 
 interface QuizPanelProps {
   quiz: QuizController
@@ -16,7 +17,8 @@ interface QuizPanelProps {
 export function QuizPanel(props: QuizPanelProps) {
   const { quiz, weights, practiceWeak, onPracticeWeakChange } = props
   useQuizKeyboard(quiz)
-  const startQuiz = () => quiz.start(practiceWeak && weights ? weights : undefined)
+  const [difficulty, setDifficulty] = useState<Difficulty>(3)
+  const startQuiz = () => quiz.start(practiceWeak && weights ? weights : undefined, difficulty)
 
   if (quiz.status === 'idle') {
     return (
@@ -32,6 +34,21 @@ export function QuizPanel(props: QuizPanelProps) {
             <strong>Was ist das?</strong> Benenne die markierte Struktur.
           </li>
         </ul>
+        <fieldset className="quiz-difficulty">
+          <legend>Schwierigkeit</legend>
+          {([1, 2, 3] as const).map((level) => (
+            <label key={level}>
+              <input
+                type="radio"
+                name="difficulty"
+                checked={difficulty === level}
+                onChange={() => setDifficulty(level)}
+              />{' '}
+              <strong>{DIFFICULTY_LABELS[level].name}</strong> – {DIFFICULTY_LABELS[level].hint} (
+              {filterByDifficulty(structures, level).length} Strukturen)
+            </label>
+          ))}
+        </fieldset>
         {weights && (
           <label className="quiz-panel__option">
             <input
