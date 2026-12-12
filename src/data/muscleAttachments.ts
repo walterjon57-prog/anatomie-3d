@@ -196,6 +196,78 @@ export const muscleAttachments: Record<string, MuscleAttachments> = {
       { boneId: 'cranium', label: 'Os occipitale', point: [0.05, 3.2, -0.19] },
     ],
   },
+  subclavius: {
+    origin: [{ boneId: 'costae', label: 'Erste Rippe (Knorpel-Knochen-Grenze)', point: [0.09, 2.85, 0.04] }],
+    insertion: [{ boneId: 'clavicula', label: 'Unterseite (Sulcus musculi subclavii)', point: [0.2, 2.86, 0.0] }],
+  },
+  serratus_posterior: {
+    origin: [
+      { boneId: 'columna', label: 'Dornfortsätze C6–Th3 (oberer Anteil)', point: [0.0, 2.85, -0.2] },
+      { boneId: 'columna', label: 'Dornfortsätze Th11–L2 (unterer Anteil)', point: [0.0, 2.3, -0.2] },
+    ],
+    insertion: [
+      { boneId: 'costae', label: 'Rippen 2–5 (Anguli)', point: [0.18, 2.75, -0.2] },
+      { boneId: 'costae', label: 'Rippen 9–12 (Anguli)', point: [0.17, 2.31, -0.16] },
+    ],
+  },
+  splenius: {
+    origin: [{ boneId: 'columna', label: 'Dornfortsätze C3–Th3', point: [0.0, 3.0, -0.12], radius: 0.1 }],
+    insertion: [{ boneId: 'cranium', label: 'Linea nuchalis superior und Processus mastoideus', point: [0.08, 3.19, -0.12] }],
+  },
+  semispinalis: {
+    origin: [{ boneId: 'columna', label: 'Querfortsätze Th1–Th10', point: [0.05, 2.7, -0.15], radius: 0.1 }],
+    insertion: [{ boneId: 'cranium', label: 'Os occipitale (zwischen den Linea nuchalis)', point: [0.04, 3.18, -0.2] }],
+  },
+  scaleni: {
+    origin: [{ boneId: 'columna', label: 'Querfortsätze C2–C7', point: [0.06, 3.0, -0.06], radius: 0.09 }],
+    insertion: [{ boneId: 'costae', label: 'Erste und zweite Rippe', point: [0.1, 2.88, -0.01] }],
+  },
+  musculi_suboccipitales: {
+    origin: [{ boneId: 'columna', label: 'Atlas und Axis (C1–C2)', point: [0.02, 3.15, -0.12] }],
+    insertion: [{ boneId: 'cranium', label: 'Os occipitale (unterhalb der Linea nuchalis inferior)', point: [0.05, 3.17, -0.17] }],
+  },
+  musculi_praevertebrales: {
+    origin: [{ boneId: 'columna', label: 'Halswirbel (Vorderseite, Querfortsätze)', point: [0.04, 3.0, -0.06], radius: 0.09 }],
+    insertion: [{ boneId: 'cranium', label: 'Pars basilaris ossis occipitalis', point: [0.03, 3.1, -0.03] }],
+  },
+  rotatores_coxae: {
+    origin: [{ boneId: 'pelvis', label: 'Os sacrum, Os ischii (Außenfläche)', point: [0.1, 1.78, -0.15], radius: 0.1 }],
+    insertion: [{ boneId: 'femur', label: 'Fossa trochanterica und Trochanter major', point: [0.27, 1.78, -0.07] }],
+  },
+  musculi_intercostales: {
+    origin: [{ boneId: 'costae', label: 'Unterrand der oberen Rippe', point: [0.24, 2.55, 0.05], radius: 0.1 }],
+    insertion: [{ boneId: 'costae', label: 'Oberrand der nächsttieferen Rippe', point: [0.24, 2.48, 0.05], radius: 0.1 }],
+  },
+  beckenboden: {
+    origin: [{ boneId: 'pelvis', label: 'Os pubis (Schambein, Innenseite)', point: [0.04, 1.74, 0.04] }],
+    insertion: [{ boneId: 'pelvis', label: 'Os coccygis und Os sacrum (Steißbein)', point: [0.0, 1.72, -0.17] }],
+  },
+  fibulares: {
+    origin: [{ boneId: 'fibula', label: 'Laterale Fläche des Wadenbeins', point: [0.24, 0.55, -0.09], radius: 0.1 }],
+    insertion: [{ boneId: 'metatarsi', label: 'Basis ossis metatarsalis V', point: [0.22, 0.05, 0.05] }],
+  },
+  extensores_cruris: {
+    origin: [{ boneId: 'tibia', label: 'Laterale Fläche des Schienbeins', point: [0.18, 0.69, 0.0], radius: 0.1 }],
+    insertion: [{ boneId: 'phalanges_pedis', label: 'Zehenglieder (Rückseite)', point: [0.18, 0.02, 0.18], radius: 0.09 }],
+  },
+  musculi_profundi_cruris: {
+    origin: [{ boneId: 'tibia', label: 'Hinterfläche von Schien- und Wadenbein', point: [0.15, 0.6, -0.08], radius: 0.1 }],
+    insertion: [{ boneId: 'tarsi', label: 'Os naviculare und Ossa cuneiformia', point: [0.1, 0.07, 0.0] }],
+  },
+  flexores_profundi_antebrachii: {
+    origin: [
+      { boneId: 'ulna', label: 'Vorderfläche der Elle', point: [0.5, 2.0, -0.04], radius: 0.09 },
+      { boneId: 'radius', label: 'Vorderfläche der Speiche', point: [0.53, 1.99, -0.04] },
+    ],
+    insertion: [{ boneId: 'phalanges_manus', label: 'Fingerglieder (palmar)', point: [0.64, 1.52, 0.12], radius: 0.1 }],
+  },
+  extensores_profundi_antebrachii: {
+    origin: [
+      { boneId: 'ulna', label: 'Hinterfläche der Elle', point: [0.46, 2.03, -0.06], radius: 0.09 },
+      { boneId: 'radius', label: 'Hinterfläche der Speiche', point: [0.53, 1.99, -0.04] },
+    ],
+    insertion: [{ boneId: 'phalanges_manus', label: 'Daumen- und Zeigefingerglieder (dorsal)', point: [0.62, 1.57, 0.08], radius: 0.1 }],
+  },
   diaphragma: {
     origin: [
       { boneId: 'sternum', label: 'Processus xiphoideus', point: [0.0, 2.55, 0.17] },
