@@ -7,6 +7,10 @@ interface SectionControlsProps {
   onExplodeScopeChange: (scope: ExplodeScope) => void
   /** true, wenn eine Struktur ausgewählt ist. */
   hasSelection: boolean
+  /** true, wenn „Nur ausgewählte“ durch die Auto-Einzelansicht fest gilt. */
+  scopeLocked: boolean
+  autoIsolate: boolean
+  onAutoIsolateChange: (value: boolean) => void
   /** true, wenn gerade eine Struktur einzeln betrachtet wird. */
   isolated: boolean
   onToggleIsolation: () => void
@@ -37,6 +41,7 @@ export function SectionControls(p: SectionControlsProps) {
             type="button"
             className={`section-controls__chip${p.explodeScope === scope ? ' section-controls__chip--on' : ''}`}
             aria-pressed={p.explodeScope === scope}
+            disabled={p.scopeLocked && scope === 'all'}
             onClick={() => p.onExplodeScopeChange(scope)}
           >
             {scope === 'all' ? 'Alle Strukturen' : 'Nur ausgewählte'}
@@ -45,6 +50,15 @@ export function SectionControls(p: SectionControlsProps) {
         {p.explodeScope === 'selected' && !p.hasSelection && <span>Erst eine Struktur wählen</span>}
       </div>
       <div className="section-controls__row">
+        <button
+          type="button"
+          className={`section-controls__chip${p.autoIsolate ? ' section-controls__chip--on' : ''}`}
+          aria-pressed={p.autoIsolate}
+          title="Bei Auswahl nur die gewählte Struktur zeigen"
+          onClick={() => p.onAutoIsolateChange(!p.autoIsolate)}
+        >
+          Auto-Isolieren {p.autoIsolate ? 'an' : 'aus'}
+        </button>
         <button
           type="button"
           className={`section-controls__chip${p.isolated ? ' section-controls__chip--on' : ''}`}

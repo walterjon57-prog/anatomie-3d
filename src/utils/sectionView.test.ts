@@ -7,9 +7,20 @@ describe('explodeOffset', () => {
     expect(o[0]).toBeCloseTo(0.5 * MAX_EXPLODE_DISTANCE)
     expect(o[1]).toBeCloseTo(0)
   })
-  it('lässt Teile im Mittelpunkt und bei 0 stehen', () => {
-    expect(explodeOffset(BODY_CENTER, 1)).toEqual([0, 0, 0])
+  it('lässt Teile bei Regler 0 stehen', () => {
     expect(explodeOffset([1, 2, 3], 0)).toEqual([0, 0, 0])
+  })
+  it('schiebt Teile nahe der Körpermitte nach vorn statt sie stehen zu lassen', () => {
+    const o = explodeOffset(BODY_CENTER, 1)
+    expect(o[0]).toBeCloseTo(0)
+    expect(o[1]).toBeCloseTo(0)
+    expect(o[2]).toBeCloseTo(MAX_EXPLODE_DISTANCE)
+  })
+  it('bewegt jedes Teil um dieselbe Strecke, unabhängig vom Abstand zur Mitte', () => {
+    const near = explodeOffset([0.2, 1.5, 0], 1)
+    const far = explodeOffset([0, 0, 1.4], 1)
+    expect(Math.hypot(...near)).toBeCloseTo(MAX_EXPLODE_DISTANCE)
+    expect(Math.hypot(...far)).toBeCloseTo(MAX_EXPLODE_DISTANCE)
   })
 })
 

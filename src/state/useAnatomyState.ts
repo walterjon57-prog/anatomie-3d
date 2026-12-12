@@ -1,11 +1,15 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { initiallyHiddenIds, structures } from '../data/structures'
 import type { AnatomySystem, MuscleLayer } from '../types/anatomy'
+import { isAutoIsolating, visibleForSelection } from '../utils/visibility'
 
 /** Zentraler UI-Zustand: ausgewählte und ausgeblendete Strukturen. */
 export function useAnatomyState() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(() => new Set(initiallyHiddenIds))
+
+  // Auto-Einzelansicht: bei Auswahl ist nur die gewählte Struktur sichtbar (abgeleitet, ändert hiddenIds nicht).
+  const [autoIsolate, setAutoIsolate] = useState(true)
 
   // Einzeln betrachten: ID der isolierten Struktur; der vorherige Sichtbarkeitszustand wird gemerkt.
   const [isolatedId, setIsolatedId] = useState<string | null>(null)
@@ -111,10 +115,17 @@ export function useAnatomyState() {
     [setVisibility],
   )
 
-  const visibleStructures = useMemo(() => structures.filter((s) => !hiddenIds.has(s.id)), [hiddenIds])
+  const visibleStructures = useMemo(
+    () => visibleForSelection(structures, hiddenIds, selectedId, autoIsolate),
+    [hiddenIds, selectedId, autoIsolate],
+  )
   const selected = structures.find((s) => s.id === selectedId) ?? null
+  const autoIsolating = isAutoIsolating(autoIsolate, selectedId)
 
   return {
+    autoIsolate,
+    setAutoIsolate,
+    autoIsolating,
     selected,
     selectedId,
     hiddenIds,

@@ -24,14 +24,25 @@ export const BODY_CENTER: Vec3 = [0, 1.5, 0]
 /** Maximale Verschiebung (bei Regler = 1) in Metern. */
 export const MAX_EXPLODE_DISTANCE = 0.9
 
+/** Liegt ein Teil näher als das am Körpermittelpunkt, ist die Richtung unzuverlässig → Ausweichrichtung. */
+export const MIN_DIRECTION_DISTANCE = 0.05
+
+/** Ausweichrichtung für Teile nahe der Körpermitte: nach vorn (+z, zur Kamera hin). */
+const FALLBACK_DIRECTION: Vec3 = [0, 0, 1]
+
 /**
  * Verschiebung eines Teils bei der Explosionsansicht: vom Körpermittelpunkt weg,
- * proportional zu `amount` (0–1). Liegt das Teil im Mittelpunkt, bleibt es stehen.
+ * proportional zu `amount` (0–1). Liegt das Teil fast im Mittelpunkt (z. B. Herz),
+ * wandert es nach vorn statt in eine zufällige Richtung.
  */
 export function explodeOffset(center: Vec3, amount: number, origin: Vec3 = BODY_CENTER): Vec3 {
-  const d: Vec3 = [center[0] - origin[0], center[1] - origin[1], center[2] - origin[2]]
-  const len = Math.hypot(d[0], d[1], d[2])
-  if (len < 1e-6 || amount <= 0) return [0, 0, 0]
+  if (amount <= 0) return [0, 0, 0]
+  let d: Vec3 = [center[0] - origin[0], center[1] - origin[1], center[2] - origin[2]]
+  let len = Math.hypot(d[0], d[1], d[2])
+  if (len < MIN_DIRECTION_DISTANCE) {
+    d = FALLBACK_DIRECTION
+    len = 1
+  }
   const k = (amount * MAX_EXPLODE_DISTANCE) / len
   return [d[0] * k, d[1] * k, d[2] * k]
 }

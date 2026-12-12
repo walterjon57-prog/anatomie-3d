@@ -76,18 +76,26 @@ export default function App() {
   const quizWeights = signedIn ? (practiceDue ? (dueWeights ?? weights) : weights) : null
 
   // Esc beendet das Einzeln-Betrachten und stellt die vorherige Sichtbarkeit wieder her.
-  const { isolatedId, exitIsolation } = explore
+  // Bei der Auto-Einzelansicht beendet Esc die Auswahl, dadurch sind wieder alle Strukturen sichtbar.
+  const { isolatedId, exitIsolation, autoIsolating, select } = explore
+  const singleView = isolatedId !== null || autoIsolating
   useEffect(() => {
-    if (mode !== 'explore' || isolatedId === null) return
+    if (mode !== 'explore' || !singleView) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') exitIsolation()
+      if (e.key !== 'Escape') return
+      exitIsolation()
+      if (autoIsolating) select(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [mode, isolatedId, exitIsolation])
+  }, [mode, singleView, autoIsolating, exitIsolation, select])
+
+  // Bei Auswahl mit Auto-Einzelansicht bewegt der Regler nur die ausgewählte Struktur.
+  const effectiveScope: ExplodeScope = autoIsolating ? 'selected' : explodeScope
 
   const toggleIsolation = () => {
     if (explore.isolatedId) explore.exitIsolation()
+    else if (explore.autoIsolating) explore.select(null)
     else if (explore.selectedId) {
       explore.isolate(explore.selectedId)
       setRefocusKey((k) => k + 1)
@@ -163,7 +171,7 @@ export default function App() {
             showLabels={mode === 'explore' && showLabels}
             opacity={mode === 'explore' ? opacity : 1}
             explode={mode === 'explore' ? explode : 0}
-            explodeScope={explodeScope}
+            explodeScope={effectiveScope}
             selectedId={explore.selectedId}
             refocusKey={refocusKey}
             section={mode === 'explore' && clipAxis !== 'off' ? { axis: clipAxis, position: clipPos, flip: clipFlip } : null}
@@ -206,10 +214,13 @@ export default function App() {
             <SectionControls
               explode={explode}
               onExplodeChange={setExplode}
-              explodeScope={explodeScope}
+              explodeScope={effectiveScope}
               onExplodeScopeChange={setExplodeScope}
+              scopeLocked={autoIsolating}
+              autoIsolate={explore.autoIsolate}
+              onAutoIsolateChange={explore.setAutoIsolate}
               hasSelection={explore.selectedId !== null}
-              isolated={explore.isolatedId !== null}
+              isolated={singleView}
               onToggleIsolation={toggleIsolation}
               axis={clipAxis}
               onAxisChange={(a) => {
@@ -226,7 +237,7 @@ export default function App() {
             <InfoPanel
               structure={explore.selected}
               onClose={() => explore.select(null)}
-              isolated={explore.isolatedId !== null}
+              isolated={singleView}
               onToggleIsolation={toggleIsolation}
             />
           ) : (
