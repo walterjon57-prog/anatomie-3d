@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { DIFFICULTY_LABELS } from '../../data/difficulty'
 import { SCOPE_LABELS, getQuizStructures } from '../../data/quizScope'
 import { getStructure } from '../../data/structures'
+import { usePersistedState } from '../../state/usePersistedState'
 import type { QuizController } from '../../state/useQuiz'
 import type { Difficulty, QuizQuestion, QuizScope } from '../../types/quiz'
 
@@ -18,8 +19,8 @@ interface QuizPanelProps {
 export function QuizPanel(props: QuizPanelProps) {
   const { quiz, weights, practiceWeak, onPracticeWeakChange } = props
   useQuizKeyboard(quiz)
-  const [difficulty, setDifficulty] = useState<Difficulty>(3)
-  const [scope, setScope] = useState<QuizScope>('body')
+  const [difficulty, setDifficulty] = usePersistedState<Difficulty>('quizDifficulty', 3, (v): v is Difficulty => v === 1 || v === 2 || v === 3)
+  const [scope, setScope] = usePersistedState<QuizScope>('quizScope', 'body', (v): v is QuizScope => v === 'body' || v === 'muscles' || v === 'muscles_deep')
   const startQuiz = () => quiz.start(practiceWeak && weights ? weights : undefined, difficulty, scope)
 
   if (quiz.status === 'idle') {
