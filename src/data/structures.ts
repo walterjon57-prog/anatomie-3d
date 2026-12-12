@@ -29,7 +29,7 @@ export const structures: AnatomyStructure[] = [
       'Einziger frei beweglicher Schädelknochen ist der Unterkiefer (Mandibula).',
     ],
     color: '#e8dcc4',
-    meshes: [
+    placeholderMeshes: [
       { shape: 'sphere', args: [0.42, 32, 32], position: [0, 3.05, 0], scale: [0.9, 1, 1.05] },
       { shape: 'box', args: [0.4, 0.18, 0.35], position: [0, 2.68, 0.12] },
     ],
@@ -47,7 +47,7 @@ export const structures: AnatomyStructure[] = [
       'Zwischen den Wirbelkörpern liegen Bandscheiben (Disci intervertebrales).',
     ],
     color: '#ddd0b3',
-    meshes: buildSpine(),
+    placeholderMeshes: buildSpine(),
   },
   {
     id: 'cor',
@@ -62,7 +62,7 @@ export const structures: AnatomyStructure[] = [
       'Liegt im Mediastinum, etwa zwei Drittel links der Körpermittellinie.',
     ],
     color: '#c0392b',
-    meshes: [
+    placeholderMeshes: [
       { shape: 'sphere', args: [0.2, 32, 32], position: [0.08, 1.75, 0.08], scale: [1, 1.2, 0.9], rotation: [0, 0, 0.5] },
     ],
   },
@@ -79,7 +79,7 @@ export const structures: AnatomyStructure[] = [
       'Die Gasaustauschfläche beträgt etwa 100 m².',
     ],
     color: '#e6a1a1',
-    meshes: [
+    placeholderMeshes: [
       { shape: 'capsule', args: [0.22, 0.45, 8, 24], position: [-0.34, 1.85, 0.02], scale: [1, 1, 0.85] },
       { shape: 'capsule', args: [0.2, 0.42, 8, 24], position: [0.36, 1.88, 0.02], scale: [1, 1, 0.85] },
     ],
@@ -97,7 +97,7 @@ export const structures: AnatomyStructure[] = [
       'Im Hüftgelenk artikuliert der Oberschenkelkopf mit der Hüftpfanne (Acetabulum).',
     ],
     color: '#d8c9a8',
-    meshes: [
+    placeholderMeshes: [
       { shape: 'torus', args: [0.38, 0.1, 16, 40], position: [0, 0.05, -0.12], rotation: [Math.PI / 2.4, 0, 0], scale: [1.25, 1, 1] },
     ],
   },

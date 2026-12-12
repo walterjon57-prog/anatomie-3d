@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# Anatomie 3D
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interaktive 3D-Anatomie-Lernplattform im Browser. Anatomische Strukturen lassen sich drehen,
+zoomen, durchsuchen, ein- und ausblenden und anklicken, um Lerninhalte anzuzeigen.
 
-Currently, two official plugins are available:
+## Schnellstart
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Anschließend http://localhost:5173 im Browser öffnen.
+
+## Befehle
+
+| Befehl | Zweck |
+| --- | --- |
+| `npm run dev` | Entwicklungsserver |
+| `npm run build` | Typprüfung und Produktions-Build |
+| `npm run lint` | Code prüfen (oxlint) |
+| `npm run models:placeholder` | Test-Modell `public/models/placeholder-body.glb` neu erzeugen |
+
+## Technik
+
+React, TypeScript, Vite, Three.js mit `@react-three/fiber` und `@react-three/drei`.
+Geplant: Supabase für Nutzerkonten und Lernfortschritt sowie ein KI-Tutor.
+
+Details zu Struktur, Regeln und Roadmap stehen in [CLAUDE.md](CLAUDE.md).

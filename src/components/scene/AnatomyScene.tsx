@@ -1,15 +1,16 @@
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
-import { structures } from '../../data/structures'
-import { AnatomyPart } from './AnatomyPart'
+import type { AnatomyStructure } from '../../types/anatomy'
+import { AnatomyModel } from './AnatomyModel'
 
 interface AnatomySceneProps {
+  structures: AnatomyStructure[]
   selectedId: string | null
   onSelect: (id: string | null) => void
 }
 
-/** 3D-Ansicht: Kamera, Licht, Steuerung und das Platzhaltermodell. */
-export function AnatomyScene({ selectedId, onSelect }: AnatomySceneProps) {
+/** 3D-Ansicht: Kamera, Licht, Steuerung und das Anatomie-Modell. */
+export function AnatomyScene({ structures, selectedId, onSelect }: AnatomySceneProps) {
   return (
     <Canvas
       shadows
@@ -23,15 +24,7 @@ export function AnatomyScene({ selectedId, onSelect }: AnatomySceneProps) {
       <directionalLight position={[-4, 2, -3]} intensity={0.4} />
 
       <group position={[0, -0.2, 0]}>
-        {structures.map((s) => (
-          <AnatomyPart
-            key={s.id}
-            structure={s}
-            selected={s.id === selectedId}
-            dimmed={selectedId !== null && s.id !== selectedId}
-            onSelect={onSelect}
-          />
-        ))}
+        <AnatomyModel structures={structures} selectedId={selectedId} onSelect={onSelect} />
         <ContactShadows position={[0, -0.25, 0]} opacity={0.5} scale={6} blur={2.5} far={4} />
       </group>
 

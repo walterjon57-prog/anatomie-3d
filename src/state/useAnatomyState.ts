@@ -1,0 +1,58 @@
+import { useCallback, useMemo, useState } from 'react'
+import { structures } from '../data/structures'
+import type { AnatomySystem } from '../types/anatomy'
+
+/** Zentraler UI-Zustand: ausgewählte und ausgeblendete Strukturen. */
+export function useAnatomyState() {
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(() => new Set())
+
+  const select = useCallback((id: string | null) => setSelectedId(id), [])
+
+  /** Mehrere Strukturen ein- oder ausblenden; ausgeblendete werden abgewählt. */
+  const setVisibility = useCallback((ids: string[], visible: boolean) => {
+    setHiddenIds((prev) => {
+      const next = new Set(prev)
+      ids.forEach((id) => (visible ? next.delete(id) : next.add(id)))
+      return next
+    })
+    if (!visible) setSelectedId((cur) => (cur && ids.includes(cur) ? null : cur))
+  }, [])
+
+  const toggleVisibility = useCallback(
+    (id: string) => setVisibility([id], hiddenIds.has(id)),
+    [hiddenIds, setVisibility],
+  )
+
+  const setSystemVisibility = useCallback(
+    (system: AnatomySystem, visible: boolean) =>
+      setVisibility(structures.filter((s) => s.system === system).map((s) => s.id), visible),
+    [setVisibility],
+  )
+
+  const showAll = useCallback(() => setHiddenIds(new Set()), [])
+
+  /** Struktur einblenden und auswählen (z. B. aus der Suche). */
+  const focus = useCallback(
+    (id: string) => {
+      setVisibility([id], true)
+      setSelectedId(id)
+    },
+    [setVisibility],
+  )
+
+  const visibleStructures = useMemo(() => structures.filter((s) => !hiddenIds.has(s.id)), [hiddenIds])
+  const selected = structures.find((s) => s.id === selectedId) ?? null
+
+  return {
+    selected,
+    selectedId,
+    hiddenIds,
+    visibleStructures,
+    select,
+    toggleVisibility,
+    setSystemVisibility,
+    showAll,
+    focus,
+  }
+}

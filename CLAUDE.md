@@ -24,24 +24,37 @@ Lerninhalte. Geplant sind Nutzerkonten mit Lernfortschritt und ein KI-Tutor.
 ```
 src/
   main.tsx              Einstiegspunkt
-  App.tsx               Layout: 3D-Ansicht + UI-Overlays
+  App.tsx               Layout: Seitenleiste + 3D-Ansicht + Infopanel
   components/
-    scene/              Alles innerhalb des <Canvas> (Szene, Licht, Modelle)
-    ui/                 Normale React-UI (Infopanel, Kopfzeile, …)
-  data/                 Anatomie-Inhalte (Strukturen, Beschreibungen) als typisierte Daten
+    scene/              Alles innerhalb des <Canvas> (Szene, Licht, Modell-Laden, Strukturen)
+    ui/                 Normale React-UI (Seitenleiste, Infopanel, Kopfzeile)
+  data/                 Anatomie-Inhalte (structures.ts) und Modellquelle (modelSource.ts)
+  state/                UI-Zustand als Hook (Auswahl, Sichtbarkeit)
   types/                Gemeinsame TypeScript-Typen
-  (Auswahlzustand liegt vorerst in App.tsx; bei Bedarf später eigener state/-Ordner)
+  utils/                Reine Hilfsfunktionen (Suche, Geometrie)
+scripts/                Node-Skripte (z. B. GLB-Generator), laufen mit `node *.ts`
+public/models/          GLB-Modelle
 ```
-Spätere Ordner: `src/services/` (Supabase, KI-Tutor), `public/models/` (GLB-Modelle).
+Später: `src/services/` (Supabase, KI-Tutor).
+
+## 3D-Modelle
+- Die geladene Datei steht in `src/data/modelSource.ts` (`null` = nur Platzhalter).
+- Zuordnung: Knotenname im GLB = `structure.modelNode ?? structure.id`. Alle Meshes unter dem Knoten gehören zur Struktur.
+- Fehlt die Datei oder ein Knoten, zeigt die App automatisch `placeholderMeshes` (mit Konsolenwarnung).
+- Die Struktur-Farbe ersetzt die Materialien des Modells (für einheitliche Hervorhebung).
+- Lizenz beachten: Bei CC-BY-SA-Modellen `attribution` in `modelSource` setzen – sie wird in der Ansicht angezeigt.
+- Aktuell: Test-Modell `placeholder-body.glb`, erzeugt aus den Platzhaltern.
 
 ## Befehle
 - `npm run dev` – Entwicklungsserver (http://localhost:5173)
 - `npm run build` – Typprüfung + Produktions-Build
 - `npm run lint` – oxlint
+- `npm run models:placeholder` – Test-GLB aus den Platzhalter-Daten neu erzeugen
 
 ## Roadmap
 1. ✅ Grundgerüst: 3D-Szene, Kamera-Steuerung, anklickbares Platzhaltermodell mit Infopanel
-2. Echte anatomische Modelle (GLB) laden, Strukturen ein-/ausblenden, Suche
+2. ✅ GLB-Ladestrecke mit Platzhalter-Fallback, Strukturen ein-/ausblenden, Suche
+   - offen: echte anatomische Modelle einbinden (Quelle/Lizenz noch zu klären)
 3. Lernmodus / Quiz
 4. Supabase: Konten & Lernfortschritt
 5. KI-Tutor
