@@ -1,8 +1,15 @@
-import { CLIP_RANGE, type ClipAxis } from '../../utils/sectionView'
+import { CLIP_RANGE, type ClipAxis, type ExplodeScope } from '../../utils/sectionView'
 
 interface SectionControlsProps {
   explode: number
   onExplodeChange: (value: number) => void
+  explodeScope: ExplodeScope
+  onExplodeScopeChange: (scope: ExplodeScope) => void
+  /** true, wenn eine Struktur ausgewählt ist. */
+  hasSelection: boolean
+  /** true, wenn gerade eine Struktur einzeln betrachtet wird. */
+  isolated: boolean
+  onToggleIsolation: () => void
   axis: ClipAxis | 'off'
   onAxisChange: (axis: ClipAxis | 'off') => void
   position: number
@@ -23,6 +30,31 @@ export function SectionControls(p: SectionControlsProps) {
         <input type="range" min={0} max={1} step={0.02} value={p.explode} onChange={(e) => p.onExplodeChange(Number(e.target.value))} />
         <span>{Math.round(p.explode * 100)} %</span>
       </label>
+      <div className="section-controls__row" role="group" aria-label="Auseinanderziehen für">
+        {(['all', 'selected'] as const).map((scope) => (
+          <button
+            key={scope}
+            type="button"
+            className={`section-controls__chip${p.explodeScope === scope ? ' section-controls__chip--on' : ''}`}
+            aria-pressed={p.explodeScope === scope}
+            onClick={() => p.onExplodeScopeChange(scope)}
+          >
+            {scope === 'all' ? 'Alle Strukturen' : 'Nur ausgewählte'}
+          </button>
+        ))}
+        {p.explodeScope === 'selected' && !p.hasSelection && <span>Erst eine Struktur wählen</span>}
+      </div>
+      <div className="section-controls__row">
+        <button
+          type="button"
+          className={`section-controls__chip${p.isolated ? ' section-controls__chip--on' : ''}`}
+          aria-pressed={p.isolated}
+          disabled={!p.hasSelection && !p.isolated}
+          onClick={p.onToggleIsolation}
+        >
+          {p.isolated ? 'Alle wieder anzeigen' : 'Einzeln betrachten'}
+        </button>
+      </div>
       <div className="section-controls__row" role="group" aria-label="Schnittebene">
         Schnitt
         {AXES.map((a) => (

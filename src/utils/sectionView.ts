@@ -36,6 +36,18 @@ export function explodeOffset(center: Vec3, amount: number, origin: Vec3 = BODY_
   return [d[0] * k, d[1] * k, d[2] * k]
 }
 
+/** Welche Strukturen beim Auseinanderziehen wandern: alle oder nur die ausgewählte. */
+export type ExplodeScope = 'all' | 'selected'
+
+/**
+ * Regler-Wert (0–1), der für die Struktur `id` gilt. Im Modus „selected“ bewegt sich nur
+ * die ausgewählte Struktur; ohne Auswahl bleibt alles stehen.
+ */
+export function explodeAmountFor(id: string, amount: number, scope: ExplodeScope, selectedId: string | null): number {
+  if (scope === 'all') return amount
+  return selectedId !== null && id === selectedId ? amount : 0
+}
+
 /** Normale und Konstante der Ebene (Three.js: Punkte mit n·p + c ≥ 0 bleiben sichtbar). */
 export function planeEquation({ axis, position, flip }: SectionPlane): { normal: Vec3; constant: number } {
   const sign = flip ? 1 : -1

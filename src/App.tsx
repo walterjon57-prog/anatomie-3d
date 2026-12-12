@@ -18,7 +18,7 @@ import { useQuiz } from './state/useQuiz'
 import { useTutor } from './state/useTutor'
 import type { PartHighlight } from './types/anatomy'
 import { computeDueWeights, computeReviewSchedule } from './utils/learning'
-import { CLIP_RANGE, type ClipAxis } from './utils/sectionView'
+import { CLIP_RANGE, type ClipAxis, type ExplodeScope } from './utils/sectionView'
 import { SectionControls } from './components/ui/SectionControls'
 import { computeStructureWeights } from './utils/progress'
 import { getQuizHighlights } from './utils/quiz'
@@ -33,6 +33,9 @@ export default function App() {
   const [showLabels, setShowLabels] = useState(false)
   const [opacity, setOpacity] = useState(1)
   const [explode, setExplode] = useState(0)
+  const [explodeScope, setExplodeScope] = useState<ExplodeScope>('all')
+  // Zählt hoch, damit die Kamera beim Einzeln-Betrachten erneut auf die Auswahl fährt.
+  const [refocusKey, setRefocusKey] = useState(0)
   const [clipAxis, setClipAxis] = useState<ClipAxis | 'off'>('off')
   const [clipPos, setClipPos] = useState(1.5)
   const [clipFlip, setClipFlip] = useState(false)
@@ -72,8 +75,28 @@ export default function App() {
   }, [mode, signedIn, progressVersion])
   const quizWeights = signedIn ? (practiceDue ? (dueWeights ?? weights) : weights) : null
 
+  // Esc beendet das Einzeln-Betrachten und stellt die vorherige Sichtbarkeit wieder her.
+  const { isolatedId, exitIsolation } = explore
+  useEffect(() => {
+    if (mode !== 'explore' || isolatedId === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') exitIsolation()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mode, isolatedId, exitIsolation])
+
+  const toggleIsolation = () => {
+    if (explore.isolatedId) explore.exitIsolation()
+    else if (explore.selectedId) {
+      explore.isolate(explore.selectedId)
+      setRefocusKey((k) => k + 1)
+    }
+  }
+
   const changeMode = (next: AppMode, weak = false, due = false) => {
     quiz.reset()
+    explore.exitIsolation()
     explore.select(null)
     setPracticeWeak(weak || due)
     setPracticeDue(due)
@@ -140,6 +163,9 @@ export default function App() {
             showLabels={mode === 'explore' && showLabels}
             opacity={mode === 'explore' ? opacity : 1}
             explode={mode === 'explore' ? explode : 0}
+            explodeScope={explodeScope}
+            selectedId={explore.selectedId}
+            refocusKey={refocusKey}
             section={mode === 'explore' && clipAxis !== 'off' ? { axis: clipAxis, position: clipPos, flip: clipFlip } : null}
           />
           {mode === 'explore' && (
@@ -180,6 +206,11 @@ export default function App() {
             <SectionControls
               explode={explode}
               onExplodeChange={setExplode}
+              explodeScope={explodeScope}
+              onExplodeScopeChange={setExplodeScope}
+              hasSelection={explore.selectedId !== null}
+              isolated={explore.isolatedId !== null}
+              onToggleIsolation={toggleIsolation}
               axis={clipAxis}
               onAxisChange={(a) => {
                 setClipAxis(a)
@@ -195,9 +226,8 @@ export default function App() {
             <InfoPanel
               structure={explore.selected}
               onClose={() => explore.select(null)}
-              onIsolate={explore.isolate}
-              onShowAll={explore.showAll}
-              hasHidden={explore.hiddenIds.size > 0}
+              isolated={explore.isolatedId !== null}
+              onToggleIsolation={toggleIsolation}
             />
           ) : (
             <QuizPanel

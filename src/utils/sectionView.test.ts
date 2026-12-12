@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BODY_CENTER, MAX_EXPLODE_DISTANCE, explodeOffset, planeEquation } from './sectionView'
+import { BODY_CENTER, MAX_EXPLODE_DISTANCE, explodeAmountFor, explodeOffset, planeEquation } from './sectionView'
 
 describe('explodeOffset', () => {
   it('verschiebt vom Mittelpunkt weg, proportional zum Regler', () => {
@@ -10,6 +10,20 @@ describe('explodeOffset', () => {
   it('lässt Teile im Mittelpunkt und bei 0 stehen', () => {
     expect(explodeOffset(BODY_CENTER, 1)).toEqual([0, 0, 0])
     expect(explodeOffset([1, 2, 3], 0)).toEqual([0, 0, 0])
+  })
+})
+
+describe('explodeAmountFor', () => {
+  it('gibt im Modus „all“ allen Strukturen den Reglerwert', () => {
+    expect(explodeAmountFor('a', 0.6, 'all', null)).toBe(0.6)
+    expect(explodeAmountFor('b', 0.6, 'all', 'a')).toBe(0.6)
+  })
+  it('bewegt im Modus „selected“ nur die ausgewählte Struktur', () => {
+    expect(explodeAmountFor('a', 0.6, 'selected', 'a')).toBe(0.6)
+    expect(explodeAmountFor('b', 0.6, 'selected', 'a')).toBe(0)
+  })
+  it('lässt im Modus „selected“ ohne Auswahl alles stehen', () => {
+    expect(explodeAmountFor('a', 1, 'selected', null)).toBe(0)
   })
 })
 

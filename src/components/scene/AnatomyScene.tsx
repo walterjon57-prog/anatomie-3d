@@ -3,7 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { Plane, Vector3 } from 'three'
 import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
-import { planeEquation, type SectionPlane } from '../../utils/sectionView'
+import { planeEquation, type ExplodeScope, type SectionPlane } from '../../utils/sectionView'
 import { AnatomyModel } from './AnatomyModel'
 import { CameraFocus } from './CameraFocus'
 import { LabelProjector } from './LabelProjector'
@@ -24,6 +24,11 @@ interface AnatomySceneProps {
   opacity?: number
   /** Explosionsansicht (0–1). */
   explode?: number
+  explodeScope?: ExplodeScope
+  /** Ausgewählte Struktur (für die Explosion im Modus „Nur ausgewählte“). */
+  selectedId?: string | null
+  /** Ändert sich dieser Wert, fährt die Kamera erneut auf `focusId` zu. */
+  refocusKey?: number
   /** Schnittebene; `null` = kein Schnitt. */
   section?: SectionPlane | null
 }
@@ -39,6 +44,9 @@ export function AnatomyScene({
   showLabels = false,
   opacity = 1,
   explode = 0,
+  explodeScope = 'all',
+  selectedId = null,
+  refocusKey = 0,
   section = null,
 }: AnatomySceneProps) {
   const [labelElements] = useState(() => new Map<string, HTMLElement>())
@@ -66,14 +74,14 @@ export function AnatomyScene({
       <directionalLight position={[-4, 2, -3]} intensity={0.4} />
 
       <group position={[0, -0.2, 0]}>
-        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} opacity={opacity} explode={explode} onSelect={onSelect} />
+        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} opacity={opacity} explode={explode} explodeScope={explodeScope} selectedId={selectedId} onSelect={onSelect} />
         <ContactShadows position={[0, -0.25, 0]} opacity={0.5} scale={6} blur={2.5} far={4} />
       </group>
 
       {/* Maus: Drehen links · Zoomen Mausrad · Verschieben rechts. Touch: ein Finger dreht, zwei Finger zoomen/verschieben (OrbitControls-Standard). */}
       <OrbitControls makeDefault target={[0, 1.5, 0]} minDistance={1.5} maxDistance={10} enableDamping />
       <SectionClip section={section} />
-      <CameraFocus focusId={focusId} />
+      <CameraFocus focusId={focusId} refocusKey={refocusKey} />
       <LabelProjector ids={labelIds} elements={labelElements} enabled={showLabels} priorityId={focusId} />
     </Canvas>
     {showLabels && <StructureLabels structures={structures} register={registerLabel} selectedId={focusId} />}

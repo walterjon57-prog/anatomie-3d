@@ -12,6 +12,8 @@ interface OrbitControlsLike {
 interface CameraFocusProps {
   /** ID der Struktur, auf die die Kamera zufahren soll (null = nichts tun). */
   focusId: string | null
+  /** Ändert sich der Wert, wird erneut auf dieselbe Struktur gefahren. */
+  refocusKey?: number
 }
 
 const box = new Box3()
@@ -22,7 +24,7 @@ const size = new Vector3()
  * Abstand passend zur Größe. Die Blickrichtung bleibt erhalten.
  * Muss innerhalb des <Canvas> mit `<OrbitControls makeDefault />` stehen.
  */
-export function CameraFocus({ focusId }: CameraFocusProps) {
+export function CameraFocus({ focusId, refocusKey = 0 }: CameraFocusProps) {
   const scene = useThree((s) => s.scene)
   const camera = useThree((s) => s.camera) as PerspectiveCamera
   const controls = useThree((s) => s.controls) as OrbitControlsLike | null
@@ -44,7 +46,7 @@ export function CameraFocus({ focusId }: CameraFocusProps) {
     // Etwas Rand lassen; nicht näher als minDistance heranfahren.
     const distance = Math.max((radius / Math.sin(fov / 2)) * 1.3, controls?.minDistance ?? 0)
     goal.current = { target, distance }
-  }, [focusId, scene, camera, controls])
+  }, [focusId, refocusKey, scene, camera, controls])
 
   useFrame((_, delta) => {
     const g = goal.current

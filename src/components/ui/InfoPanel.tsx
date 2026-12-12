@@ -3,16 +3,14 @@ import type { AnatomyStructure } from '../../types/anatomy'
 interface InfoPanelProps {
   structure: AnatomyStructure | null
   onClose: () => void
-  /** Nur diese Struktur zeigen, alle anderen ausblenden. */
-  onIsolate?: (id: string) => void
-  /** Alle Strukturen wieder einblenden. */
-  onShowAll?: () => void
-  /** true, wenn aktuell Strukturen ausgeblendet sind. */
-  hasHidden?: boolean
+  /** true, wenn die Struktur gerade einzeln betrachtet wird. */
+  isolated?: boolean
+  /** Einzeln betrachten ein-/ausschalten. */
+  onToggleIsolation?: () => void
 }
 
 /** Seitliches Panel mit Lerninhalten zur ausgewählten Struktur. */
-export function InfoPanel({ structure, onClose, onIsolate, onShowAll, hasHidden = false }: InfoPanelProps) {
+export function InfoPanel({ structure, onClose, isolated = false, onToggleIsolation }: InfoPanelProps) {
   if (!structure) {
     return (
       <aside className="info-panel info-panel--empty">
@@ -38,13 +36,9 @@ export function InfoPanel({ structure, onClose, onIsolate, onShowAll, hasHidden 
           <li key={fact}>{fact}</li>
         ))}
       </ul>
-      {onIsolate && (
-        <button
-          type="button"
-          className="info-panel__isolate"
-          onClick={() => (hasHidden && onShowAll ? onShowAll() : onIsolate(structure.id))}
-        >
-          {hasHidden ? 'Alle wieder zeigen' : 'Nur diese Struktur zeigen'}
+      {onToggleIsolation && (
+        <button type="button" className="info-panel__isolate" aria-pressed={isolated} onClick={onToggleIsolation}>
+          {isolated ? 'Alle wieder anzeigen' : 'Einzeln betrachten'}
         </button>
       )}
     </aside>
