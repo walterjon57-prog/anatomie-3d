@@ -106,6 +106,7 @@ export default function App() {
             highlights={scene.highlights}
             dimOthers={scene.dimOthers}
             onSelect={handleSelect}
+            focusId={mode === 'explore' ? explore.selectedId : null}
             onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
           />
           {mode === 'explore' ? (

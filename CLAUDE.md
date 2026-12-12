@@ -77,3 +77,4 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
    - Einrichtung: `supabase functions deploy tutor` und `supabase secrets set ANTHROPIC_API_KEY=…` (optional `TUTOR_MODEL`)
 6. ✅ Schwächen üben: Quiz gewichtet Strukturen nach Lernfortschritt (`computeStructureWeights` in `utils/progress.ts`, `weights` in `createQuiz`); Schalter im Quiz-Panel und Button „Schwächen üben“ im Dashboard (nur angemeldet)
 7. ✅ Systemebenen: Chip-Leiste oben in der Seitenleiste (System ein-/ausblenden mit Zähler, „Nur“ = nur dieses System zeigen; `showOnlySystem` in `useAnatomyState`)
+8. ✅ Kamera-Fokus: Bei Auswahl im Erkunden-Modus fährt die Kamera sanft auf die Struktur zu (`CameraFocus` in `components/scene`, Prop `focusId` an `AnatomyScene`; Blickrichtung bleibt, Abstand passt sich der Größe an)

@@ -2,18 +2,21 @@ import { Canvas } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
 import { AnatomyModel } from './AnatomyModel'
+import { CameraFocus } from './CameraFocus'
 
 interface AnatomySceneProps {
   structures: AnatomyStructure[]
   highlights: ReadonlyMap<string, PartHighlight>
   dimOthers: boolean
   onSelect: (id: string) => void
+  /** Struktur, auf die die Kamera zufahren soll (z. B. die Auswahl). */
+  focusId?: string | null
   /** Klick ins Leere (kein Objekt getroffen). */
   onBackgroundClick?: () => void
 }
 
 /** 3D-Ansicht: Kamera, Licht, Steuerung und das Anatomie-Modell. */
-export function AnatomyScene({ structures, highlights, dimOthers, onSelect, onBackgroundClick }: AnatomySceneProps) {
+export function AnatomyScene({ structures, highlights, dimOthers, onSelect, focusId = null, onBackgroundClick }: AnatomySceneProps) {
   return (
     <Canvas
       shadows
@@ -33,6 +36,7 @@ export function AnatomyScene({ structures, highlights, dimOthers, onSelect, onBa
 
       {/* Drehen: linke Maustaste · Zoomen: Mausrad · Verschieben: rechte Maustaste */}
       <OrbitControls makeDefault target={[0, 1.5, 0]} minDistance={1.5} maxDistance={10} enableDamping />
+      <CameraFocus focusId={focusId} />
     </Canvas>
   )
 }
