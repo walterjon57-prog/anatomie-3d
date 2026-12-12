@@ -128,6 +128,12 @@ export default function App() {
     quiz.startWith(list)
   }
 
+  /** Nach einem Lernpfad: Karteikarten nur über dessen Strukturen. */
+  const cardsPath = (list: AnatomyStructure[]) => {
+    changeMode('cards')
+    cards.startWith(list)
+  }
+
   const scene = useMemo(() => {
     if (mode === 'quiz') {
       // Im Quiz sind immer alle Strukturen sichtbar.
@@ -143,11 +149,11 @@ export default function App() {
     if (mode === 'cards') {
       // Karteikarten: nur der Bereich ist sichtbar, die aktuelle Karte hervorgehoben.
       if (cards.cardId) highlights.set(cards.cardId, 'selected')
-      return { structures: getQuizStructures(cards.scope), highlights, dimOthers: cards.cardId !== null }
+      return { structures: cards.custom ?? getQuizStructures(cards.scope), highlights, dimOthers: cards.cardId !== null }
     }
     if (explore.selectedId) highlights.set(explore.selectedId, 'selected')
     return { structures: explore.visibleStructures, highlights, dimOthers: explore.selectedId !== null }
-  }, [mode, paths.path, paths.step, cards.scope, cards.cardId, quiz.scope, quiz.custom, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
+  }, [mode, paths.path, paths.step, cards.scope, cards.custom, cards.cardId, quiz.scope, quiz.custom, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
 
   const handleSelect = (id: string) => {
     if (mode === 'explore') explore.select(id)
@@ -268,7 +274,7 @@ export default function App() {
               onToggleIsolation={toggleIsolation}
             />
           ) : mode === 'paths' ? (
-            <PathPanel paths={paths} onQuiz={quizPath} onExit={() => changeMode('explore')} />
+            <PathPanel paths={paths} onQuiz={quizPath} onCards={cardsPath} onExit={() => changeMode('explore')} />
           ) : mode === 'cards' ? (
             <FlashcardPanel cards={cards} onExit={() => changeMode('explore')} />
           ) : (

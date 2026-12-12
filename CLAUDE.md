@@ -75,6 +75,7 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 - CI: `.github/workflows/ci.yml` führt bei Push auf `main` und bei Pull Requests `npm ci`, Lint, Tests und Build aus (Node-Version aus `.nvmrc`).
 
 ## Roadmap
+26. ✅ „Als Karteikarten“ auf dem letzten Pfad-Schritt: Runde nur über die Pfad-Strukturen (`useFlashcards.startWith`).
 25. ✅ Pfad abfragen: auf dem letzten Pfad-Schritt startet „Pfad abfragen“ ein Quiz nur über die Pfad-Strukturen (`useQuiz.startWith`, `custom` ersetzt den Bereich in der Szene).
 24. ✅ Lernpfad-Fortschritt: erreicht ein Pfad den letzten Schritt, gilt er als abgeschlossen (`completedPaths` in `localStorage` über `usePersistedState`, Haken und Zähler in der Pfadliste).
 23. ✅ Lernpfade (Reiter „Lernpfade“, `AppMode` `paths`): geführte Touren (10 Pfade: Herz und Kreislauf, Atmung, Schulter und Arm, Wirbelsäule und Rücken, Verdauung, Hüfte und Bein, Gehirn und Rückenmark, Becken und Harnwege, Hand und Fuß, Kopf und Hals) in `data/learningPaths.ts` (Schritt = `structureId` + erklärender Satz). Szene zeigt nur die Pfad-Strukturen (`getPathStructures`), aktueller Schritt hervorgehoben, Kamera fährt mit. Hook `usePath`, Panel `PathPanel` (Zurück/Weiter, Pfeiltasten, Schritt-Punkte). Neue Pfade: nur Eintrag in `learningPaths` ergänzen, `data.test.ts` prüft IDs. Nichts wird gespeichert.

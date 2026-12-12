@@ -7,11 +7,12 @@ import type { PathController } from '../../state/usePath'
 interface PathPanelProps {
   paths: PathController
   onQuiz: (structures: AnatomyStructure[]) => void
+  onCards: (structures: AnatomyStructure[]) => void
   onExit: () => void
 }
 
 /** Lernpfade: Auswahl einer geführten Tour, danach Schritt für Schritt durch die Strukturen. */
-export function PathPanel({ paths, onQuiz, onExit }: PathPanelProps) {
+export function PathPanel({ paths, onQuiz, onCards, onExit }: PathPanelProps) {
   const { path, step, index, completedIds, start, next, prev, goTo, reset } = paths
   usePathKeyboard(paths)
 
@@ -87,6 +88,11 @@ export function PathPanel({ paths, onQuiz, onExit }: PathPanelProps) {
         {last && (
           <button type="button" className="btn" onClick={() => onQuiz(getPathStructures(path))}>
             Pfad abfragen
+          </button>
+        )}
+        {last && (
+          <button type="button" className="btn" onClick={() => onCards(getPathStructures(path))}>
+            Als Karteikarten
           </button>
         )}
         <button type="button" className="btn" onClick={reset}>
