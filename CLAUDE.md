@@ -66,6 +66,7 @@ Neue Modi sollen dieselbe Schnittstelle nutzen statt eigene Sonderfälle in der 
 - `npm run models:compress` – GLB vereinfachen (Ziel 50 % der Dreiecke, `--error 0.001`, Knotennamen bleiben erhalten) und mit Meshopt komprimieren (10,2 MB → 5,4 MB, 2,4 → 1,2 Mio. Dreiecke). **Nur einmal direkt nach dem Neubau ausführen** – nicht idempotent, ein zweiter Lauf vereinfacht erneut. drei/drei-drei dekodieren Meshopt automatisch (`useGLTF`), kein eigener Decoder nötig.
 
 ## Roadmap
+15. ✅ Lernmotivation im Dashboard (`utils/learning.ts`, alles aus `quiz_answers` abgeleitet, kein Schema-Update): Lernstreak (Tage in Folge), Tagesziel (5/10/20/30 Fragen, in `localStorage`), Wiederholungsintervalle 1/3/7/14/30 Tage (Fehler → zurück auf 1 Tag); Button „Fällige wiederholen“ startet ein Quiz mit `computeDueWeights`
 14. ✅ Mobil/Touch (Breakpoint 720 px, `pointer: coarse`): Seitenleiste ist mobil eine Schublade (Button „☰ Strukturen“, `sidebarOpen` in `App.tsx`, schließt bei Auswahl), Info-/Quiz-/Tutor-Panel als Karte am unteren Rand, größere Trefferflächen, `100dvh`, `touch-action: none` am Canvas (OrbitControls: ein Finger drehen, zwei Finger zoomen/verschieben), Touch-Hinweise statt Maus-Hinweise
 0b. ✅ Muskel-Quiz: Bereich „Körper“/„Muskeln“ im Quiz-Panel (`QuizScope`, `getQuizStructures` in `data/quizScope.ts`); im Muskel-Quiz zeigt die Szene nur das Muskelsystem (alle 27 Muskeln), ohne Schwierigkeitsstufen
 0. ✅ Muskelmodelle: 25 Muskelgruppen aus BodyParts3D (isa-Satz), anfangs ausgeblendet; über Systemebene „Muskel“ → „Nur“ sichtbar

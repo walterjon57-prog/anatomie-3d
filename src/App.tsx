@@ -17,6 +17,7 @@ import { useAuth } from './state/useAuth'
 import { useQuiz } from './state/useQuiz'
 import { useTutor } from './state/useTutor'
 import type { PartHighlight } from './types/anatomy'
+import { computeDueWeights, computeReviewSchedule } from './utils/learning'
 import { computeStructureWeights } from './utils/progress'
 import { getQuizHighlights } from './utils/quiz'
 
@@ -46,23 +47,30 @@ export default function App() {
 
   // Gewichte fürs gezielte Üben: beim Betreten des Quiz bzw. nach jedem gespeicherten Quiz neu laden.
   const [weights, setWeights] = useState<ReadonlyMap<string, number> | null>(null)
+  const [dueWeights, setDueWeights] = useState<ReadonlyMap<string, number> | null>(null)
   const [practiceWeak, setPracticeWeak] = useState(false)
+  const [practiceDue, setPracticeDue] = useState(false)
   useEffect(() => {
     if (mode !== 'quiz' || !signedIn) return
     let cancelled = false
     fetchAnswerRecords()
-      .then((records) => !cancelled && setWeights(computeStructureWeights(records, structures)))
+      .then((records) => {
+        if (cancelled) return
+        setWeights(computeStructureWeights(records, structures))
+        setDueWeights(computeDueWeights(computeReviewSchedule(records, structures), structures))
+      })
       .catch(() => !cancelled && setWeights(null))
     return () => {
       cancelled = true
     }
   }, [mode, signedIn, progressVersion])
-  const quizWeights = signedIn ? weights : null
+  const quizWeights = signedIn ? (practiceDue ? (dueWeights ?? weights) : weights) : null
 
-  const changeMode = (next: AppMode, weak = false) => {
+  const changeMode = (next: AppMode, weak = false, due = false) => {
     quiz.reset()
     explore.select(null)
-    setPracticeWeak(weak)
+    setPracticeWeak(weak || due)
+    setPracticeDue(due)
     setSidebarOpen(false)
     setMode(next)
   }
@@ -111,7 +119,7 @@ export default function App() {
           <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} aria-hidden="true" />
         )}
         {mode === 'progress' ? (
-          <ProgressDashboard progressVersion={progressVersion} onStartQuiz={(weak) => changeMode('quiz', weak)} />
+          <ProgressDashboard progressVersion={progressVersion} onStartQuiz={(weak, due) => changeMode('quiz', weak, due)} />
         ) : (
         <div className="viewport">
           <AnatomyScene
@@ -172,7 +180,10 @@ export default function App() {
               onExit={() => changeMode('explore')}
               weights={quizWeights}
               practiceWeak={practiceWeak}
-              onPracticeWeakChange={setPracticeWeak}
+              onPracticeWeakChange={(v) => {
+                setPracticeWeak(v)
+                if (!v) setPracticeDue(false)
+              }}
             />
           )}
           {mode === 'explore' && auth.enabled && (

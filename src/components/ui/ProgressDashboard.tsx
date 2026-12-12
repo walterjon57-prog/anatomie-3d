@@ -2,12 +2,21 @@ import { useEffect, useMemo, useState } from 'react'
 import { structures } from '../../data/structures'
 import { fetchAnswerRecords } from '../../services/progress'
 import type { AnswerRecord, Tally } from '../../types/progress'
+import {
+  computeReviewSchedule,
+  computeStreak,
+  countToday,
+  DAILY_GOAL_OPTIONS,
+  getDueItems,
+  loadDailyGoal,
+  saveDailyGoal,
+} from '../../utils/learning'
 import { computeProgressStats } from '../../utils/progress'
 
 interface ProgressDashboardProps {
   /** Ändert sich nach dem Speichern eines Quiz → Daten neu laden. */
   progressVersion: number
-  onStartQuiz: (practiceWeak?: boolean) => void
+  onStartQuiz: (practiceWeak?: boolean, practiceDue?: boolean) => void
 }
 
 const percent = (t: Tally) => (t.total === 0 ? 0 : Math.round((t.correct / t.total) * 100))
@@ -26,6 +35,7 @@ const weekday = new Intl.DateTimeFormat('de-DE', { weekday: 'short' })
 export function ProgressDashboard({ progressVersion, onStartQuiz }: ProgressDashboardProps) {
   const [records, setRecords] = useState<AnswerRecord[] | null>(null)
   const [error, setError] = useState(false)
+  const [goal, setGoal] = useState(loadDailyGoal)
 
   useEffect(() => {
     let cancelled = false
@@ -43,6 +53,17 @@ export function ProgressDashboard({ progressVersion, onStartQuiz }: ProgressDash
 
   const stats = useMemo(() => (records ? computeProgressStats(records, structures) : null), [records])
 
+  const learning = useMemo(() => {
+    if (!records) return null
+    const schedule = computeReviewSchedule(records, structures)
+    return {
+      streak: computeStreak(records),
+      today: countToday(records),
+      due: getDueItems(schedule),
+      scheduled: schedule.length,
+    }
+  }, [records])
+
   if (error) return <section className="dash"><p className="auth__error">Der Lernfortschritt konnte nicht geladen werden.</p></section>
   if (!stats) return <section className="dash"><p>Lade Lernfortschritt …</p></section>
 
@@ -56,11 +77,63 @@ export function ProgressDashboard({ progressVersion, onStartQuiz }: ProgressDash
     )
   }
 
+  const goalReached = learning !== null && learning.today >= goal
   const maxDay = Math.max(1, ...stats.lastDays.map((d) => d.total))
 
   return (
     <section className="dash">
       <h2>Dein Lernfortschritt</h2>
+
+      {learning && (
+        <div className="dash__motivation">
+          <div className="dash__card dash__streak">
+            <h3>Lernstreak</h3>
+            <p className="dash__big">🔥 {learning.streak.current} {learning.streak.current === 1 ? 'Tag' : 'Tage'}</p>
+            <p>
+              {learning.streak.doneToday
+                ? 'Heute schon geübt – Streak gesichert.'
+                : learning.streak.current > 0
+                  ? 'Übe heute, damit dein Streak nicht abreißt.'
+                  : 'Übe heute, um einen Streak zu starten.'}{' '}
+              Bestwert: {learning.streak.best} {learning.streak.best === 1 ? 'Tag' : 'Tage'}.
+            </p>
+          </div>
+
+          <div className="dash__card">
+            <h3>Tagesziel</h3>
+            <p className="dash__big">{Math.min(learning.today, goal)} / {goal} Fragen</p>
+            <Bar value={Math.min(100, Math.round((learning.today / goal) * 100))} label="Tagesziel" />
+            <p>
+              {goalReached ? 'Tagesziel erreicht – stark!' : `Noch ${goal - learning.today} Fragen bis zum Ziel.`}{' '}
+              <label>
+                Ziel:{' '}
+                <select
+                  value={goal}
+                  onChange={(e) => {
+                    const g = Number(e.target.value)
+                    setGoal(g)
+                    saveDailyGoal(g)
+                  }}
+                >
+                  {DAILY_GOAL_OPTIONS.map((g) => (
+                    <option key={g} value={g}>{g} Fragen</option>
+                  ))}
+                </select>
+              </label>
+            </p>
+          </div>
+
+          <div className="dash__card">
+            <h3>Heute zu wiederholen</h3>
+            <p className="dash__big">{learning.due.length} {learning.due.length === 1 ? 'Struktur' : 'Strukturen'}</p>
+            {learning.due.length === 0 ? (
+              <p>Nichts fällig. Wiederholt wird nach 1, 3, 7, 14 und 30 Tagen (bei Fehlern wieder nach 1 Tag).</p>
+            ) : (
+              <p>{learning.due.slice(0, 4).map((i) => i.name).join(', ')}{learning.due.length > 4 ? ' …' : ''}</p>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="dash__tiles">
         <div className="dash__tile"><strong>{percent(stats)} %</strong><span>Trefferquote ({stats.correct} von {stats.total})</span></div>
@@ -112,6 +185,11 @@ export function ProgressDashboard({ progressVersion, onStartQuiz }: ProgressDash
       </div>
 
       <div className="quiz-panel__actions">
+        {learning && learning.due.length > 0 && (
+          <button type="button" className="btn btn--primary" onClick={() => onStartQuiz(true, true)}>
+            Fällige wiederholen ({learning.due.length})
+          </button>
+        )}
         {stats.weakest.length > 0 && (
           <button type="button" className="btn btn--primary" onClick={() => onStartQuiz(true)}>Schwächen üben</button>
         )}

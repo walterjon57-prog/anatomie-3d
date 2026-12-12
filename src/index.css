@@ -1202,3 +1202,16 @@ canvas {
   margin-top: 0.35rem;
   cursor: pointer;
 }
+
+/* Lernmotivation: Streak, Tagesziel, Wiederholungen */
+.dash__motivation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.dash__big {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0.25rem 0 0.5rem;
+}
