@@ -3,6 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { Plane, Vector3 } from 'three'
 import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
+import type { AttachmentZone } from '../../utils/attachments'
 import { planeEquation, type ExplodeScope, type SectionPlane } from '../../utils/sectionView'
 import { AnatomyModel } from './AnatomyModel'
 import { CameraFocus } from './CameraFocus'
@@ -31,6 +32,8 @@ interface AnatomySceneProps {
   refocusKey?: number
   /** Schnittebene; `null` = kein Schnitt. */
   section?: SectionPlane | null
+  /** Ursprungs-/Ansatzzonen je Knochen-ID (bei gewähltem Muskel). */
+  attachmentZones?: ReadonlyMap<string, AttachmentZone[]>
 }
 
 /** 3D-Ansicht: Kamera, Licht, Steuerung und das Anatomie-Modell. */
@@ -48,6 +51,7 @@ export function AnatomyScene({
   selectedId = null,
   refocusKey = 0,
   section = null,
+  attachmentZones,
 }: AnatomySceneProps) {
   const [labelElements] = useState(() => new Map<string, HTMLElement>())
   const registerLabel = useCallback(
@@ -74,7 +78,7 @@ export function AnatomyScene({
       <directionalLight position={[-4, 2, -3]} intensity={0.4} />
 
       <group position={[0, -0.2, 0]}>
-        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} opacity={opacity} explode={explode} explodeScope={explodeScope} selectedId={selectedId} onSelect={onSelect} />
+        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} opacity={opacity} explode={explode} explodeScope={explodeScope} selectedId={selectedId} attachmentZones={attachmentZones} onSelect={onSelect} />
         <ContactShadows position={[0, -0.25, 0]} opacity={0.5} scale={6} blur={2.5} far={4} />
       </group>
 

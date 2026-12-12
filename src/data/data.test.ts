@@ -3,6 +3,7 @@ import type { Difficulty } from '../types/quiz'
 import { createQuiz } from '../utils/quiz'
 import { filterByDifficulty } from './difficulty'
 import { getPathStructures, learningPaths } from './learningPaths'
+import { muscleAttachments } from './muscleAttachments'
 import { getQuizStructures } from './quizScope'
 import { quizStructures, structures } from './structures'
 
@@ -109,5 +110,28 @@ describe('Lernpfade', () => {
 
   it('liefert für jeden Pfad alle Strukturen der Szene', () => {
     for (const p of learningPaths) expect(getPathStructures(p)).toHaveLength(p.steps.length)
+  })
+})
+
+describe('Ursprung und Ansatz', () => {
+  const byId = new Map(structures.map((s) => [s.id, s]))
+
+  it('gehört nur zu vorhandenen Muskeln', () => {
+    for (const id of Object.keys(muscleAttachments)) expect(byId.get(id)?.system, id).toBe('Muskelsystem')
+  })
+
+  it('verweist nur auf vorhandene Knochen und hat Bezeichnungen', () => {
+    for (const [id, att] of Object.entries(muscleAttachments)) {
+      expect(att.origin.length, `${id}: Ursprung`).toBeGreaterThan(0)
+      expect(att.insertion.length, `${id}: Ansatz`).toBeGreaterThan(0)
+      for (const site of [...att.origin, ...att.insertion]) {
+        expect(site.label.trim(), id).not.toBe('')
+        if (site.boneId) {
+          expect(byId.get(site.boneId)?.system, `${id}: ${site.boneId}`).toBe('Skelettsystem')
+          expect(site.point, `${id}: ${site.boneId} braucht eine Position`).toBeDefined()
+        }
+        if (site.radius !== undefined) expect(site.radius, id).toBeGreaterThan(0)
+      }
+    }
   })
 })

@@ -1499,3 +1499,60 @@ canvas {
     transition: none;
   }
 }
+
+/* ---------- Ursprung und Ansatz (Legende im Infopanel) ---------- */
+.attachments {
+  margin-top: 1rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+.attachments__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+.info-panel .attachments h3 {
+  margin: 0.75rem 0 0.4rem;
+}
+.attachments__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.attachments__toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #3b82f6;
+}
+.attachments__group {
+  margin-bottom: 0.4rem;
+  transition: opacity 0.2s ease;
+}
+.attachments__group--off {
+  opacity: 0.45;
+}
+.attachments__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.attachments__swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+}
+.info-panel .attachments ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.4rem;
+  font-size: 0.9rem;
+}
+.info-panel .attachments li {
+  margin-bottom: 0.2rem;
+}

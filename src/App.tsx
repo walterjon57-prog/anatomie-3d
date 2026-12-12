@@ -14,6 +14,7 @@ import { StructureSidebar } from './components/ui/StructureSidebar'
 import { TutorPanel } from './components/ui/TutorPanel'
 import { modelSource } from './data/modelSource'
 import { getPathStructures } from './data/learningPaths'
+import { getMuscleAttachments } from './data/muscleAttachments'
 import { getQuizStructures } from './data/quizScope'
 import { structures } from './data/structures'
 import { fetchAnswerRecords, saveQuizAnswers } from './services/progress'
@@ -28,7 +29,16 @@ import { computeDueWeights, computeReviewSchedule } from './utils/learning'
 import { CLIP_RANGE, type ClipAxis, type ExplodeScope } from './utils/sectionView'
 import { SectionControls } from './components/ui/SectionControls'
 import { computeStructureWeights } from './utils/progress'
+import { attachedBoneIds, zonesByBone, type AttachmentZone } from './utils/attachments'
 import { getQuizHighlights } from './utils/quiz'
+
+/** Was die 3D-Szene zeigt: sichtbare Strukturen, Hervorhebungen und optional Ursprungs-/Ansatzzonen. */
+interface SceneData {
+  structures: AnatomyStructure[]
+  highlights: ReadonlyMap<string, PartHighlight>
+  dimOthers: boolean
+  attachmentZones?: ReadonlyMap<string, AttachmentZone[]>
+}
 
 export default function App() {
   const [requestedMode, setMode] = useState<AppMode>('explore')
@@ -39,6 +49,7 @@ export default function App() {
   const auth = useAuth()
   const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
+  const [showAttachments, setShowAttachments] = usePersistedState('showAttachments', true, (v): v is boolean => typeof v === 'boolean')
   const [showLabels, setShowLabels] = usePersistedState('showLabels', false, (v): v is boolean => typeof v === 'boolean')
   const [opacity, setOpacity] = usePersistedState('opacity', 1, (v): v is number => typeof v === 'number' && v >= 0.1 && v <= 1)
   const [explode, setExplode] = useState(0)
@@ -138,7 +149,13 @@ export default function App() {
     cards.startWith(list)
   }
 
-  const scene = useMemo(() => {
+  const selectedAttachments = useMemo(
+    () => (explore.selectedId ? getMuscleAttachments(explore.selectedId) : null),
+    [explore.selectedId],
+  )
+  const attachmentsShown = mode === 'explore' && showAttachments && selectedAttachments !== null
+
+  const scene = useMemo<SceneData>(() => {
     if (mode === 'quiz') {
       // Im Quiz sind immer alle Strukturen sichtbar.
       return { structures: quiz.custom ?? getQuizStructures(quiz.scope), ...getQuizHighlights(quiz.question, quiz.currentAnswer) }
@@ -155,9 +172,24 @@ export default function App() {
       if (cards.cardId) highlights.set(cards.cardId, 'selected')
       return { structures: cards.custom ?? getQuizStructures(cards.scope), highlights, dimOthers: cards.cardId !== null }
     }
+    if (attachmentsShown && selectedAttachments && explore.selectedId) {
+      // Muskel mit Ursprung/Ansatz: beteiligte Knochen immer zeigen (auch bei Auto-Einzelansicht),
+      // der Muskel selbst wird halbtransparent, damit die Zonen darunter sichtbar bleiben.
+      highlights.set(explore.selectedId, 'selected-ghost')
+      const boneIds = attachedBoneIds(selectedAttachments)
+      const shown = new Set(explore.visibleStructures.map((s) => s.id))
+      const extra = boneIds.filter((id) => !shown.has(id)).flatMap((id) => structures.find((s) => s.id === id) ?? [])
+      for (const id of boneIds) highlights.set(id, 'attachment')
+      return {
+        structures: [...explore.visibleStructures, ...extra],
+        highlights,
+        dimOthers: true,
+        attachmentZones: zonesByBone(selectedAttachments),
+      }
+    }
     if (explore.selectedId) highlights.set(explore.selectedId, 'selected')
     return { structures: explore.visibleStructures, highlights, dimOthers: explore.selectedId !== null }
-  }, [mode, paths.path, paths.step, cards.scope, cards.custom, cards.cardId, quiz.scope, quiz.custom, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
+  }, [attachmentsShown, selectedAttachments, mode, paths.path, paths.step, cards.scope, cards.custom, cards.cardId, quiz.scope, quiz.custom, quiz.question, quiz.currentAnswer, explore.selectedId, explore.visibleStructures])
 
   const handleSelect = (id: string) => {
     if (mode === 'explore') explore.select(id)
@@ -204,6 +236,7 @@ export default function App() {
             dimOthers={scene.dimOthers}
             onSelect={handleSelect}
             focusId={mode === 'explore' ? explore.selectedId : mode === 'cards' ? cards.cardId : mode === 'paths' ? (paths.step?.structureId ?? null) : null}
+            attachmentZones={scene.attachmentZones}
             onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
             showLabels={mode === 'explore' && showLabels}
             opacity={mode === 'explore' ? opacity : 1}
@@ -288,6 +321,9 @@ export default function App() {
               onClose={() => explore.select(null)}
               isolated={singleView}
               onToggleIsolation={toggleIsolation}
+              attachments={selectedAttachments}
+              showAttachments={showAttachments}
+              onShowAttachmentsChange={setShowAttachments}
             />
           ) : mode === 'paths' ? (
             <PathPanel paths={paths} onQuiz={quizPath} onCards={cardsPath} onExit={() => changeMode('explore')} />

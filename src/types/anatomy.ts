@@ -52,7 +52,11 @@ export interface AnatomyStructure {
 }
 
 /** Hervorhebung einer Struktur in der 3D-Ansicht. */
-export type PartHighlight = 'selected' | 'correct' | 'wrong'
+/**
+ * - `selected-ghost`: ausgewählt, aber halbtransparent (Muskel mit sichtbarem Ursprung/Ansatz),
+ * - `attachment`: Knochen mit Ursprungs-/Ansatzzone – bleibt deckend und unverändert in der Farbe.
+ */
+export type PartHighlight = 'selected' | 'selected-ghost' | 'attachment' | 'correct' | 'wrong'
 
 /** Beschreibt die GLB-Datei, aus der die Strukturen geladen werden. */
 export interface ModelSource {

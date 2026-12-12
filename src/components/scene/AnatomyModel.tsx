@@ -3,6 +3,7 @@ import { useGLTF } from '@react-three/drei'
 import type { Object3D } from 'three'
 import { modelSource } from '../../data/modelSource'
 import type { AnatomyStructure, PartHighlight } from '../../types/anatomy'
+import type { AttachmentZone } from '../../utils/attachments'
 import { explodeAmountFor, type ExplodeScope } from '../../utils/sectionView'
 import { AnatomyPart } from './AnatomyPart'
 import { ModelErrorBoundary } from './ModelErrorBoundary'
@@ -21,6 +22,8 @@ interface AnatomyModelProps {
   explodeScope?: ExplodeScope
   /** Ausgewählte Struktur (relevant für `explodeScope = 'selected'`). */
   selectedId?: string | null
+  /** Ursprungs-/Ansatzzonen je Knochen-ID. */
+  attachmentZones?: ReadonlyMap<string, AttachmentZone[]>
   onSelect: (id: string) => void
 }
 
@@ -65,7 +68,7 @@ function GltfParts({ url, ...props }: AnatomyModelProps & { url: string }) {
   return <Parts {...props} nodes={nodes} />
 }
 
-function Parts({ structures, highlights, dimOthers, opacity = 1, explode = 0, explodeScope = 'all', selectedId = null, onSelect, nodes }: AnatomyModelProps & { nodes: NodeMap }) {
+function Parts({ structures, highlights, dimOthers, opacity = 1, explode = 0, explodeScope = 'all', selectedId = null, attachmentZones, onSelect, nodes }: AnatomyModelProps & { nodes: NodeMap }) {
   return (
     <>
       {structures.map((s) => (
@@ -77,6 +80,7 @@ function Parts({ structures, highlights, dimOthers, opacity = 1, explode = 0, ex
           dimmed={dimOthers && !highlights.has(s.id)}
           opacity={opacity}
           explode={explodeAmountFor(s.id, explode, explodeScope, selectedId)}
+          zones={attachmentZones?.get(s.id)}
           onSelect={onSelect}
         />
       ))}
