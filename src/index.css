@@ -1,0 +1,141 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111c33;
+  --border: #23324f;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.app-header__hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.viewport {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-panel {
+  position: relative;
+  width: 340px;
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.info-panel h2 {
+  margin: 0.25rem 0 0;
+}
+
+.info-panel h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.info-panel ul {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.info-panel li {
+  margin-bottom: 0.4rem;
+}
+
+.info-panel--empty {
+  color: var(--muted);
+}
+
+.info-panel__system {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: #93c5fd;
+}
+
+.info-panel__latin {
+  margin: 0 0 0.75rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.info-panel__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.info-panel__close:hover {
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .app-main {
+    flex-direction: column;
+  }
+  .info-panel {
+    width: 100%;
+    max-height: 40%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
