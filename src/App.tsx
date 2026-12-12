@@ -27,6 +27,7 @@ export default function App() {
   const tutor = useTutor()
   const [progressVersion, setProgressVersion] = useState(0)
   const [showLabels, setShowLabels] = useState(false)
+  const [opacity, setOpacity] = useState(1)
   // Nach Abmeldung nicht im Fortschritt-Reiter hängen bleiben.
   const mode: AppMode = requestedMode === 'progress' && auth.user === null ? 'explore' : requestedMode
 
@@ -110,6 +111,7 @@ export default function App() {
             focusId={mode === 'explore' ? explore.selectedId : null}
             onBackgroundClick={mode === 'explore' ? () => explore.select(null) : undefined}
             showLabels={mode === 'explore' && showLabels}
+            opacity={mode === 'explore' ? opacity : 1}
           />
           {mode === 'explore' && (
             <button
@@ -121,8 +123,28 @@ export default function App() {
               Beschriftungen {showLabels ? 'aus' : 'an'}
             </button>
           )}
+          {mode === 'explore' && (
+            <label className="opacity-control">
+              Deckkraft
+              <input
+                type="range"
+                min={0.1}
+                max={1}
+                step={0.05}
+                value={opacity}
+                onChange={(e) => setOpacity(Number(e.target.value))}
+              />
+              <span>{Math.round(opacity * 100)} %</span>
+            </label>
+          )}
           {mode === 'explore' ? (
-            <InfoPanel structure={explore.selected} onClose={() => explore.select(null)} />
+            <InfoPanel
+              structure={explore.selected}
+              onClose={() => explore.select(null)}
+              onIsolate={explore.isolate}
+              onShowAll={explore.showAll}
+              hasHidden={explore.hiddenIds.size > 0}
+            />
           ) : (
             <QuizPanel
               quiz={quiz}

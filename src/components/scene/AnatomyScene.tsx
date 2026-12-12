@@ -18,6 +18,8 @@ interface AnatomySceneProps {
   onBackgroundClick?: () => void
   /** Namen der sichtbaren Strukturen im Modell einblenden. */
   showLabels?: boolean
+  /** Grunddeckkraft (0–1) der nicht hervorgehobenen Strukturen. */
+  opacity?: number
 }
 
 /** 3D-Ansicht: Kamera, Licht, Steuerung und das Anatomie-Modell. */
@@ -29,6 +31,7 @@ export function AnatomyScene({
   focusId = null,
   onBackgroundClick,
   showLabels = false,
+  opacity = 1,
 }: AnatomySceneProps) {
   const [labelElements] = useState(() => new Map<string, HTMLElement>())
   const registerLabel = useCallback(
@@ -54,7 +57,7 @@ export function AnatomyScene({
       <directionalLight position={[-4, 2, -3]} intensity={0.4} />
 
       <group position={[0, -0.2, 0]}>
-        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} onSelect={onSelect} />
+        <AnatomyModel structures={structures} highlights={highlights} dimOthers={dimOthers} opacity={opacity} onSelect={onSelect} />
         <ContactShadows position={[0, -0.25, 0]} opacity={0.5} scale={6} blur={2.5} far={4} />
       </group>
 

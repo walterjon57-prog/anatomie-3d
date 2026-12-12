@@ -39,6 +39,12 @@ export function useAnatomyState() {
 
   const showAll = useCallback(() => setHiddenIds(new Set()), [])
 
+  /** Nur diese Struktur zeigen, alle anderen ausblenden; sie bleibt ausgewählt. */
+  const isolate = useCallback((id: string) => {
+    setHiddenIds(new Set(structures.filter((s) => s.id !== id).map((s) => s.id)))
+    setSelectedId(id)
+  }, [])
+
   /** Struktur einblenden und auswählen (z. B. aus der Suche). */
   const focus = useCallback(
     (id: string) => {
@@ -61,6 +67,7 @@ export function useAnatomyState() {
     setSystemVisibility,
     showOnlySystem,
     showAll,
+    isolate,
     focus,
   }
 }

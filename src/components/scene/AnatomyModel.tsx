@@ -12,6 +12,8 @@ interface AnatomyModelProps {
   highlights: ReadonlyMap<string, PartHighlight>
   /** true → alle nicht hervorgehobenen Strukturen werden abgeblendet. */
   dimOthers: boolean
+  /** Grunddeckkraft (0–1) der nicht hervorgehobenen Strukturen. */
+  opacity?: number
   onSelect: (id: string) => void
 }
 
@@ -56,7 +58,7 @@ function GltfParts({ url, ...props }: AnatomyModelProps & { url: string }) {
   return <Parts {...props} nodes={nodes} />
 }
 
-function Parts({ structures, highlights, dimOthers, onSelect, nodes }: AnatomyModelProps & { nodes: NodeMap }) {
+function Parts({ structures, highlights, dimOthers, opacity = 1, onSelect, nodes }: AnatomyModelProps & { nodes: NodeMap }) {
   return (
     <>
       {structures.map((s) => (
@@ -66,6 +68,7 @@ function Parts({ structures, highlights, dimOthers, onSelect, nodes }: AnatomyMo
           node={nodes.get(s.id) ?? null}
           highlight={highlights.get(s.id) ?? null}
           dimmed={dimOthers && !highlights.has(s.id)}
+          opacity={opacity}
           onSelect={onSelect}
         />
       ))}

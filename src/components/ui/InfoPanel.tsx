@@ -3,10 +3,16 @@ import type { AnatomyStructure } from '../../types/anatomy'
 interface InfoPanelProps {
   structure: AnatomyStructure | null
   onClose: () => void
+  /** Nur diese Struktur zeigen, alle anderen ausblenden. */
+  onIsolate?: (id: string) => void
+  /** Alle Strukturen wieder einblenden. */
+  onShowAll?: () => void
+  /** true, wenn aktuell Strukturen ausgeblendet sind. */
+  hasHidden?: boolean
 }
 
 /** Seitliches Panel mit Lerninhalten zur ausgewählten Struktur. */
-export function InfoPanel({ structure, onClose }: InfoPanelProps) {
+export function InfoPanel({ structure, onClose, onIsolate, onShowAll, hasHidden = false }: InfoPanelProps) {
   if (!structure) {
     return (
       <aside className="info-panel info-panel--empty">
@@ -31,6 +37,15 @@ export function InfoPanel({ structure, onClose }: InfoPanelProps) {
           <li key={fact}>{fact}</li>
         ))}
       </ul>
+      {onIsolate && (
+        <button
+          type="button"
+          className="info-panel__isolate"
+          onClick={() => (hasHidden && onShowAll ? onShowAll() : onIsolate(structure.id))}
+        >
+          {hasHidden ? 'Alle wieder zeigen' : 'Nur diese Struktur zeigen'}
+        </button>
+      )}
     </aside>
   )
 }

@@ -306,6 +306,21 @@ body,
   color: var(--text);
 }
 
+.info-panel__isolate {
+  margin-top: 1rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.info-panel__isolate:hover {
+  border-color: var(--muted);
+}
+
 /* ---------- Moduswahl & Buttons ---------- */
 .app-header__brand {
   display: flex;
@@ -547,6 +562,26 @@ body,
   border: 1px solid var(--border);
   border-radius: 6px;
   cursor: pointer;
+}
+
+.opacity-control {
+  position: absolute;
+  left: 0.75rem;
+  top: 3.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.opacity-control span {
+  min-width: 2.5rem;
+  color: var(--muted);
 }
 
 .labels-toggle--on {

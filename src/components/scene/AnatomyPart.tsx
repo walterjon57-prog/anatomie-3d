@@ -12,6 +12,8 @@ interface AnatomyPartProps {
   highlight: PartHighlight | null
   /** true → Struktur wird halbtransparent abgeblendet. */
   dimmed: boolean
+  /** Grunddeckkraft (0–1) für nicht hervorgehobene Strukturen. */
+  opacity: number
   onSelect: (id: string) => void
 }
 
@@ -28,25 +30,29 @@ interface HighlightState {
   highlight: PartHighlight | null
   hovered: boolean
   dimmed: boolean
+  opacity: number
 }
 
 /** Setzt Farbe, Hervorhebung und Transparenz eines Three.js-Materials (imperativ). */
-function applyHighlight(material: MeshStandardMaterial, { color, highlight, hovered, dimmed }: HighlightState) {
+function applyHighlight(material: MeshStandardMaterial, { color, highlight, hovered, dimmed, opacity }: HighlightState) {
   const style = HIGHLIGHT_STYLE[highlight ?? 'hover']
   const glow = highlight !== null || hovered
   material.color.set(color)
   material.emissive.set(glow ? style.emissive : '#000000')
   material.emissiveIntensity = glow ? style.intensity : 0
-  if (material.transparent !== dimmed) {
-    material.transparent = dimmed
-    material.depthWrite = !dimmed
+  // Hervorgehobene Strukturen bleiben deckend; die übrigen folgen dem Regler.
+  const value = highlight !== null ? 1 : dimmed ? 0.3 * opacity : opacity
+  const transparent = value < 1
+  if (material.transparent !== transparent) {
+    material.transparent = transparent
+    material.depthWrite = !transparent
     material.needsUpdate = true
   }
-  material.opacity = dimmed ? 0.3 : 1
+  material.opacity = value
 }
 
 /** Eine anklickbare Struktur mit Hover- und Auswahl-Hervorhebung. */
-export function AnatomyPart({ structure, node, highlight, dimmed, onSelect }: AnatomyPartProps) {
+export function AnatomyPart({ structure, node, highlight, dimmed, opacity, onSelect }: AnatomyPartProps) {
   const [hovered, setHovered] = useState(false)
   useCursor(hovered)
 
@@ -55,8 +61,8 @@ export function AnatomyPart({ structure, node, highlight, dimmed, onSelect }: An
   useEffect(() => () => material.dispose(), [material])
 
   useLayoutEffect(() => {
-    applyHighlight(material, { color: structure.color, highlight, hovered, dimmed })
-  }, [material, structure.color, highlight, hovered, dimmed])
+    applyHighlight(material, { color: structure.color, highlight, hovered, dimmed, opacity })
+  }, [material, structure.color, highlight, hovered, dimmed, opacity])
 
   // GLB-Meshes auf das Struktur-Material umstellen.
   useLayoutEffect(() => {
